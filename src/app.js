@@ -226,7 +226,7 @@ function show(item, initial=false, targetId=null) {
   } else line.textContent=quote
   $('.question').classList.toggle('long',item.question.length>18 || item.scene.length>17)
   $('#source').href=item.source.url
-  $('#source').title=item.source.title || '查看原帖'
+  $('#source').title=item.source.title || t('查看原帖','View post')
   $('#postLikes').textContent=numberLabel(item.source.likes)
   $('#postSaves').textContent=numberLabel(item.source.saves)
   renderAnswers(item,targetId)
@@ -346,9 +346,9 @@ function openDialog(name) {
       '收录 '+deck.length+' 道题、'+total.length+' 条回复，其中 '+total.filter(r=>r.thousand).length+' 条至少有 1,000 赞。点「只看千赞」可以筛出这些评论。',
       '每篇原帖点赞和收藏都超过 1,000。小红书页面未显示浏览量。黄色题卡下方是帖子数据，白色答卡上的爱心是单条评论的赞数。',
       '优先选千赞以上且贴合题目的回复，补充百赞以上的好答案。每类按赞数降序排列。只找到一种合适回法时，就只展示这一种。玩笑有时带刺，请按场合使用。',
-      '题面按原帖整理，部分回复节选了原句或省略表情。每条都出自本题的原帖。只核对了可读的一级评论，赞数沿用采集时页面的显示方式。',
+      '题面根据原帖或评论中的对话整理，部分回复节选了原句或省略表情。每条都出自本题的原帖。只核对了可读的一级评论，赞数沿用采集时页面的显示方式。',
       '本题采于 '+source.date+'。收藏来自本轮检索，点赞来自'+(source.archivedLikes?'同日首轮':'本轮')+'，评论来自'+(source.archivedComments?'同日首轮保存的记录。':'本轮采集。'),
-      '原帖《'+(source.title||current.question)+'》。回看原帖需要联网，部分链接需要登录。若打不开，可用以上标题在小红书搜索。',
+      (source.title?'原帖《'+source.title+'》。':'未显示原帖标题，可尝试搜索题面“'+current.question+'”。')+'回看原帖需要联网，部分链接需要登录。',
       '笔记、评论归原作者所有。收藏留在当前浏览器。正式站使用 Umami 统计访问和按钮点击，不上传搜索词。'
     ]
     for(const text of paragraphs){
@@ -358,7 +358,7 @@ function openDialog(name) {
     }
     const search=document.createElement('a')
     search.href='https://www.xiaohongshu.com/search_result?keyword='+encodeURIComponent(source.title||window.cards[deck.indexOf(current)].question)
-    search.textContent=t('搜原帖标题 ↗','Search Xiaohongshu ↗')
+    search.textContent=t(source.title?'搜原帖标题 ↗':'搜题面 ↗','Search Xiaohongshu ↗')
     const credit=document.createElement('a')
     credit.href=$('#repo').href+'/issues/new'
     credit.textContent=t('署名、更正或移除 ↗','Credit, corrections or removal ↗')

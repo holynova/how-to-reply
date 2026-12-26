@@ -9,7 +9,7 @@ await import('../dist/cards.js')
 await import('../dist/words.js')
 for(const card of window.cards){
   const translation=window.words.en[card.id]
-  if(!translation || translation.replies.length!==card.replies.length) throw Error('Translation mismatch '+card.id)
+  if(!translation || !translation.scene || !translation.question || translation.advice?.length!==2 || translation.replies.some(reply=>!reply.trim()) || translation.replies.length!==card.replies.length) throw Error('Translation mismatch '+card.id)
 }
 generate(window.cards)
 const version=JSON.parse(readFileSync('package.json')).version

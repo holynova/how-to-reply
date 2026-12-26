@@ -2438,6 +2438,852 @@ window.cards = [
    "archivedLikes": false,
    "archivedComments": false
   }
+ },
+ {
+  "id": "68f39fdc000000000700dd6d",
+  "category": "职场",
+  "scene": "面试官问起上一家公司",
+  "question": "你为什么离职？",
+  "replies": [
+   {
+    "id": "1",
+    "kind": "calm",
+    "text": "由于前公司内部组织架构调整，我从原岗位调动到了新成立的部门。在新岗位上，我发现其工作重心和发展路径，与我对自己职业发展的预期存在偏差。",
+    "likes": "129",
+    "excerpt": true,
+    "thousand": false
+   }
+  ],
+  "source": {
+   "url": "https://www.xiaohongshu.com/explore/68f39fdc000000000700dd6d",
+   "title": "迄今为止，看过最加分的离职原因！！",
+   "date": "2026-12-26",
+   "likes": "8395",
+   "saves": "7176",
+   "views": null,
+   "archivedLikes": false,
+   "archivedComments": false
+  }
+ },
+ {
+  "id": "63e3bad400000000190202f6",
+  "category": "职场",
+  "scene": "求职面试聊到工作时间",
+  "question": "你能接受加班吗？",
+  "replies": [
+   {
+    "id": "1",
+    "kind": "laugh",
+    "text": "只要给够加班费。当牛做马无所谓",
+    "likes": "211",
+    "excerpt": false,
+    "thousand": false
+   },
+   {
+    "id": "2",
+    "kind": "laugh",
+    "text": "你能接受不加班的同事吗？",
+    "likes": "204",
+    "excerpt": true,
+    "thousand": false
+   }
+  ],
+  "source": {
+   "url": "https://www.xiaohongshu.com/explore/63e3bad400000000190202f6",
+   "title": "面试被问接受加班吗？这样答教你反向拿捏🫴",
+   "date": "2026-12-26",
+   "likes": "9014",
+   "saves": "5916",
+   "views": null,
+   "archivedLikes": false,
+   "archivedComments": false
+  }
+ },
+ {
+  "id": "64cb1678000000001700cbe7",
+  "category": "职场",
+  "scene": "面试聊到未来，评论里有人反问",
+  "question": "你的职业规划是什么？",
+  "replies": [
+   {
+    "id": "1",
+    "kind": "laugh",
+    "text": "我连晚餐规划都不知道你让我一下子规划三五年的？",
+    "likes": "2476",
+    "excerpt": true,
+    "thousand": true
+   }
+  ],
+  "source": {
+   "url": "https://www.xiaohongshu.com/explore/64cb1678000000001700cbe7",
+   "title": "空窗期找工作全靠吹牛批😅",
+   "date": "2026-12-26",
+   "likes": "3.6万",
+   "saves": "3万",
+   "views": null,
+   "archivedLikes": false,
+   "archivedComments": false
+  }
+ },
+ {
+  "id": "69b762d9000000002202b253",
+  "category": "职场",
+  "scene": "应届生面试，还不清楚岗位预算",
+  "question": "你的期望薪资是多少？",
+  "replies": [
+   {
+    "id": "1",
+    "kind": "calm",
+    "text": "我想先了解一下，公司对这个岗位的应届生通常有固定的薪资结构吗？",
+    "likes": "134",
+    "excerpt": true,
+    "thousand": false
+   }
+  ],
+  "source": {
+   "url": "https://www.xiaohongshu.com/explore/69b762d9000000002202b253",
+   "title": "面试谈薪避坑指南：从被动回答到主动争取",
+   "date": "2026-12-26",
+   "likes": "6842",
+   "saves": "6854",
+   "views": null,
+   "archivedLikes": false,
+   "archivedComments": false
+  }
+ },
+ {
+  "id": "620b2f0f000000002103d218",
+  "category": "恋爱",
+  "scene": "相亲之后，你确定不想再继续",
+  "question": "怎样把拒绝说清楚？",
+  "replies": [
+   {
+    "id": "1",
+    "kind": "calm",
+    "text": "我不去找任何借口，只是单方面觉得我们不太合适。",
+    "likes": "298",
+    "excerpt": true,
+    "thousand": false
+   },
+   {
+    "id": "2",
+    "kind": "calm",
+    "text": "但我没有想要继续发展的想法，我觉得还是说清楚比较好，希望你能理解，祝你早日找到对的人",
+    "likes": "249",
+    "excerpt": true,
+    "thousand": false
+   }
+  ],
+  "source": {
+   "url": "https://www.xiaohongshu.com/explore/620b2f0f000000002103d218",
+   "title": "如何优雅地拒绝相亲对象（建议收藏）",
+   "date": "2026-12-26",
+   "likes": "8918",
+   "saves": "8416",
+   "views": null,
+   "archivedLikes": false,
+   "archivedComments": false
+  }
+ },
+ {
+  "id": "630200a7000000001b027661",
+  "category": "职场",
+  "scene": "应酬时有人劝酒，你想以茶代酒",
+  "question": "这杯酒，怎么推掉？",
+  "replies": [
+   {
+    "id": "1",
+    "kind": "calm",
+    "text": "虽然这个酒不能喝，但是态度必须有，这杯茶我先干了",
+    "likes": "389",
+    "excerpt": true,
+    "thousand": false
+   }
+  ],
+  "source": {
+   "url": "https://www.xiaohongshu.com/explore/630200a7000000001b027661",
+   "title": "应酬拒酒词干货安排！",
+   "date": "2026-12-26",
+   "likes": "4.4万",
+   "saves": "3.4万",
+   "views": null,
+   "archivedLikes": false,
+   "archivedComments": false
+  }
+ },
+ {
+  "id": "62779f5c000000000102aede",
+  "category": "恋爱",
+  "scene": "暧昧对象问起感情经历",
+  "question": "你谈过几段恋爱？",
+  "replies": [
+   {
+    "id": "1",
+    "kind": "laugh",
+    "text": "反正你不是第一个，想不想成为最后一个要看你本事了",
+    "likes": "4746",
+    "excerpt": false,
+    "thousand": true
+   },
+   {
+    "id": "2",
+    "kind": "laugh",
+    "text": "社会上的事儿少打听",
+    "likes": "3684",
+    "excerpt": false,
+    "thousand": true
+   },
+   {
+    "id": "3",
+    "kind": "calm",
+    "text": "你是想知道一个数字还是想了解我的过去",
+    "likes": "2086",
+    "excerpt": true,
+    "thousand": true
+   }
+  ],
+  "source": {
+   "url": "https://www.xiaohongshu.com/explore/62779f5c000000000102aede",
+   "title": "男生问你谈过几段恋爱，该怎么回❓",
+   "date": "2026-12-26",
+   "likes": "4.1万",
+   "saves": "2.5万",
+   "views": null,
+   "archivedLikes": false,
+   "archivedComments": false
+  }
+ },
+ {
+  "id": "626d2cb50000000001029d86",
+  "category": "恋爱",
+  "scene": "对方想听你说说心动的理由",
+  "question": "你为什么喜欢我？",
+  "replies": [
+   {
+    "id": "1",
+    "kind": "calm",
+    "text": "心决定的东西嘴解释不了",
+    "likes": "1747",
+    "excerpt": false,
+    "thousand": true
+   }
+  ],
+  "source": {
+   "url": "https://www.xiaohongshu.com/explore/626d2cb50000000001029d86",
+   "title": "男生问“你为什么喜欢我”王者级回复",
+   "date": "2026-12-26",
+   "likes": "4.9万",
+   "saves": "2万",
+   "views": null,
+   "archivedLikes": false,
+   "archivedComments": false
+  }
+ },
+ {
+  "id": "63078ed700000000190280da",
+  "category": "恋爱",
+  "scene": "恋人突然提出",
+  "question": "分手吧。",
+  "replies": [
+   {
+    "id": "1",
+    "kind": "laugh",
+    "text": "你们几个当中你是最不安分的一个。",
+    "likes": "3987",
+    "excerpt": false,
+    "thousand": true
+   },
+   {
+    "id": "2",
+    "kind": "laugh",
+    "text": "我们不一直都是朋友吗",
+    "likes": "3476",
+    "excerpt": true,
+    "thousand": true
+   },
+   {
+    "id": "3",
+    "kind": "laugh",
+    "text": "你怎么也要分",
+    "likes": "2276",
+    "excerpt": false,
+    "thousand": true
+   },
+   {
+    "id": "4",
+    "kind": "laugh",
+    "text": "明天分行吗，今天刚分一个，让我缓一缓",
+    "likes": "1988",
+    "excerpt": false,
+    "thousand": true
+   },
+   {
+    "id": "5",
+    "kind": "laugh",
+    "text": "撤回去，换我说",
+    "likes": "611",
+    "excerpt": false,
+    "thousand": false
+   }
+  ],
+  "source": {
+   "url": "https://www.xiaohongshu.com/explore/63078ed700000000190280da",
+   "title": "男生说“分手吧”如何高情商回复‼️",
+   "date": "2026-12-26",
+   "likes": "2279",
+   "saves": "1022",
+   "views": null,
+   "archivedLikes": false,
+   "archivedComments": false
+  }
+ },
+ {
+  "id": "62c2c0e0000000000603b296",
+  "category": "恋爱",
+  "scene": "对方许下一个大承诺",
+  "question": "我养你。",
+  "replies": [
+   {
+    "id": "1",
+    "kind": "laugh",
+    "text": "画饼的时候刷点酱谢谢",
+    "likes": "1784",
+    "excerpt": false,
+    "thousand": true
+   },
+   {
+    "id": "2",
+    "kind": "laugh",
+    "text": "押一付三微信还是支付宝",
+    "likes": "1154",
+    "excerpt": false,
+    "thousand": true
+   },
+   {
+    "id": "3",
+    "kind": "calm",
+    "text": "认识你之前我自立自强，怎么遇见你之后我就不能吗？",
+    "likes": "322",
+    "excerpt": true,
+    "thousand": false
+   }
+  ],
+  "source": {
+   "url": "https://www.xiaohongshu.com/explore/62c2c0e0000000000603b296",
+   "title": "男生说：我养你，如何回⁉️",
+   "date": "2026-12-26",
+   "likes": "1.5万",
+   "saves": "8428",
+   "views": null,
+   "archivedLikes": false,
+   "archivedComments": false
+  }
+ },
+ {
+  "id": "6788dad00000000021001b0b",
+  "category": "职场",
+  "scene": "你是新调来的班主任，家长发来长消息批评你的做法",
+  "question": "无意冒犯，只是客观建议。",
+  "replies": [
+   {
+    "id": "1",
+    "kind": "calm",
+    "text": "感谢你提的建议。你是一个认真负责的家长。给你点赞。",
+    "likes": "6068",
+    "excerpt": false,
+    "thousand": true
+   },
+   {
+    "id": "2",
+    "kind": "laugh",
+    "text": "还是你懂教育",
+    "likes": "2162",
+    "excerpt": true,
+    "thousand": true
+   },
+   {
+    "id": "3",
+    "kind": "calm",
+    "text": "好的",
+    "likes": "1215",
+    "excerpt": true,
+    "thousand": true
+   },
+   {
+    "id": "4",
+    "kind": "laugh",
+    "text": "收到，领导",
+    "likes": "185",
+    "excerpt": true,
+    "thousand": false
+   }
+  ],
+  "source": {
+   "url": "https://www.xiaohongshu.com/explore/6788dad00000000021001b0b",
+   "title": "被家长说了，气的不想说话。。",
+   "date": "2026-12-26",
+   "likes": "2423",
+   "saves": "1018",
+   "views": null,
+   "archivedLikes": false,
+   "archivedComments": false
+  }
+ },
+ {
+  "id": "6864c475000000001001079b",
+  "category": "职场",
+  "scene": "你在班级群里表扬满分学生，一位家长提出异议",
+  "question": "怎么只表扬优秀生？也要多关注后进生。",
+  "replies": [
+   {
+    "id": "1",
+    "kind": "calm",
+    "text": "作为老师，我希望此次获奖的同学勿骄傲，今后的学习能更上一层楼；此次未获奖的同学也勿灰心，向获奖的同学看齐，学习上能更进一步。",
+    "likes": "6522",
+    "excerpt": true,
+    "thousand": true
+   },
+   {
+    "id": "2",
+    "kind": "calm",
+    "text": "孩子不能被定义，更不应该被贴标签，我们班里每一位孩子大家都是努力进步发展中的孩子！",
+    "likes": "383",
+    "excerpt": true,
+    "thousand": false
+   }
+  ],
+  "source": {
+   "url": "https://www.xiaohongshu.com/explore/6864c475000000001001079b",
+   "title": "你敢在群里表扬优秀学生吗",
+   "date": "2026-12-26",
+   "likes": "5184",
+   "saves": "1487",
+   "views": null,
+   "archivedLikes": false,
+   "archivedComments": false
+  }
+ },
+ {
+  "id": "67b5eb3e000000002903d30d",
+  "category": "恋爱",
+  "scene": "喜欢的人终于忙完，给你发来消息",
+  "question": "下班了。",
+  "replies": [
+   {
+    "id": "1",
+    "kind": "laugh",
+    "text": "牛马归栏",
+    "likes": "417",
+    "excerpt": true,
+    "thousand": false
+   }
+  ],
+  "source": {
+   "url": "https://www.xiaohongshu.com/explore/67b5eb3e000000002903d30d",
+   "title": "男生说下班了怎么回，有趣万能的高情商回复",
+   "date": "2026-12-26",
+   "likes": "9491",
+   "saves": "7877",
+   "views": null,
+   "archivedLikes": false,
+   "archivedComments": false
+  }
+ },
+ {
+  "id": "6348e26d000000000601ee80",
+  "category": "职场",
+  "scene": "评论里，一位老员工听到领导抱怨",
+  "question": "这个看不清……",
+  "replies": [
+   {
+    "id": "1",
+    "kind": "laugh",
+    "text": "那你去医院看看眼睛",
+    "likes": "199",
+    "excerpt": true,
+    "thousand": false
+   }
+  ],
+  "source": {
+   "url": "https://www.xiaohongshu.com/explore/6348e26d000000000601ee80",
+   "title": "工作犯错😭挨批怎么回🔥打工人必学！",
+   "date": "2026-12-26",
+   "likes": "9549",
+   "saves": "5608",
+   "views": null,
+   "archivedLikes": false,
+   "archivedComments": false
+  }
+ },
+ {
+  "id": "69facd95000000003502676e",
+  "category": "职场",
+  "scene": "饭局上你感谢领导照顾，他客气地推辞",
+  "question": "怎么把谢意说得更具体？",
+  "replies": [
+   {
+    "id": "1",
+    "kind": "calm",
+    "text": "有机会跟着领导工作，耳濡目染即是栽培。",
+    "likes": "934",
+    "excerpt": false,
+    "thousand": false
+   },
+   {
+    "id": "2",
+    "kind": "calm",
+    "text": "一言一行皆是指引，一举一动皆是榜样",
+    "likes": "844",
+    "excerpt": false,
+    "thousand": false
+   }
+  ],
+  "source": {
+   "url": "https://www.xiaohongshu.com/explore/69facd95000000003502676e",
+   "title": "饭局上 遇到这种情况你怎么回",
+   "date": "2026-12-26",
+   "likes": "3765",
+   "saves": "1069",
+   "views": null,
+   "archivedLikes": false,
+   "archivedComments": false
+  }
+ },
+ {
+  "id": "646f3e160000000013014ea5",
+  "category": "回怼",
+  "scene": "有人拿你的香味开玩笑，扯到了蝴蝶",
+  "question": "被这样调侃，怎么接？",
+  "replies": [
+   {
+    "id": "1",
+    "kind": "laugh",
+    "text": "你是属狗的嘛，鼻子这么灵",
+    "likes": "3010",
+    "excerpt": true,
+    "thousand": true
+   },
+   {
+    "id": "2",
+    "kind": "laugh",
+    "text": "对啊 因为我是你蝶",
+    "likes": "396",
+    "excerpt": false,
+    "thousand": false
+   }
+  ],
+  "source": {
+   "url": "https://www.xiaohongshu.com/explore/646f3e160000000013014ea5",
+   "title": "今日份心眼子练习来喽！该如何回答呢？",
+   "date": "2026-12-26",
+   "likes": "1.4万",
+   "saves": "2209",
+   "views": null,
+   "archivedLikes": false,
+   "archivedComments": false
+  }
+ },
+ {
+  "id": "64cf6ae3000000000800c58d",
+  "category": "回怼",
+  "scene": "对方当众挑剔你的体毛",
+  "question": "你怎么不刮腋毛？",
+  "replies": [
+   {
+    "id": "1",
+    "kind": "laugh",
+    "text": "姐姐你嘴巴好臭，离我远点",
+    "likes": "2040",
+    "excerpt": true,
+    "thousand": true
+   },
+   {
+    "id": "2",
+    "kind": "laugh",
+    "text": "我就不刮，辣瞎你，你报警吧",
+    "likes": "1419",
+    "excerpt": true,
+    "thousand": true
+   },
+   {
+    "id": "3",
+    "kind": "laugh",
+    "text": "你牙上有菜",
+    "likes": "386",
+    "excerpt": true,
+    "thousand": false
+   }
+  ],
+  "source": {
+   "url": "https://www.xiaohongshu.com/explore/64cf6ae3000000000800c58d",
+   "title": "回怼考试开始，请各位考生作答",
+   "date": "2026-12-26",
+   "likes": "7210",
+   "saves": "1063",
+   "views": null,
+   "archivedLikes": false,
+   "archivedComments": false
+  }
+ },
+ {
+  "id": "65e6f26b0000000003035e60",
+  "category": "职场",
+  "scene": "答应清早送领导去机场，上车时递上一杯热饮",
+  "question": "怎么招呼一句，让对方安心休息？",
+  "replies": [
+   {
+    "id": "1",
+    "kind": "calm",
+    "text": "时间太早了，您喝一点暖暖胃休息一下，到了我叫您",
+    "likes": "493",
+    "excerpt": true,
+    "thousand": false
+   }
+  ],
+  "source": {
+   "url": "https://www.xiaohongshu.com/explore/65e6f26b0000000003035e60",
+   "title": "每日高情商，请你来回答",
+   "date": "2026-12-26",
+   "likes": "3545",
+   "saves": "1159",
+   "views": null,
+   "archivedLikes": false,
+   "archivedComments": false
+  }
+ },
+ {
+  "id": "676d8733000000000b00c9c4",
+  "category": "日常",
+  "scene": "过年亲戚把话题转到生孩子上",
+  "question": "什么时候要孩子？",
+  "replies": [
+   {
+    "id": "1",
+    "kind": "laugh",
+    "text": "没钱啊借到了就立刻结/生",
+    "likes": "2848",
+    "excerpt": true,
+    "thousand": true
+   }
+  ],
+  "source": {
+   "url": "https://www.xiaohongshu.com/explore/676d8733000000000b00c9c4",
+   "title": "过年亲戚对话演练！",
+   "date": "2026-12-26",
+   "likes": "1.6万",
+   "saves": "4404",
+   "views": null,
+   "archivedLikes": false,
+   "archivedComments": false
+  }
+ },
+ {
+  "id": "6753d3fe000000000202c29a",
+  "category": "日常",
+  "scene": "别人约你吃饭，你不想去",
+  "question": "不想细说理由，怎么婉拒？",
+  "replies": [
+   {
+    "id": "1",
+    "kind": "calm",
+    "text": "就是有事儿",
+    "likes": "248",
+    "excerpt": true,
+    "thousand": false
+   }
+  ],
+  "source": {
+   "url": "https://www.xiaohongshu.com/explore/6753d3fe000000000202c29a",
+   "title": "别人喊你去饭局，不想去，高情商这样回复",
+   "date": "2026-12-26",
+   "likes": "2395",
+   "saves": "1185",
+   "views": null,
+   "archivedLikes": false,
+   "archivedComments": false
+  }
+ },
+ {
+  "id": "63c37290000000001e03ffc2",
+  "category": "回怼",
+  "scene": "亲戚催婚，用独居的风险吓唬你",
+  "question": "一个人住，走了都没人知道怎么办？",
+  "replies": [
+   {
+    "id": "1",
+    "kind": "laugh",
+    "text": "被别人知道我还能复活啊？",
+    "likes": "2365",
+    "excerpt": true,
+    "thousand": true
+   }
+  ],
+  "source": {
+   "url": "https://www.xiaohongshu.com/explore/63c37290000000001e03ffc2",
+   "title": "提问：如何礼貌回怼催婚？",
+   "date": "2026-12-26",
+   "likes": "1.9万",
+   "saves": "1999",
+   "views": null,
+   "archivedLikes": false,
+   "archivedComments": false
+  }
+ },
+ {
+  "id": "678a1cd1000000000a006cbb",
+  "category": "恋爱",
+  "scene": "对方早上七点多发来早安，你快到中午才看到",
+  "question": "隔了半天，怎么回早安？",
+  "replies": [
+   {
+    "id": "1",
+    "kind": "laugh",
+    "text": "午安",
+    "likes": "130",
+    "excerpt": true,
+    "thousand": false
+   }
+  ],
+  "source": {
+   "url": "https://www.xiaohongshu.com/explore/678a1cd1000000000a006cbb",
+   "title": "惊讶！crush给我发早安了！怎么回？？",
+   "date": "2026-12-26",
+   "likes": "1.2万",
+   "saves": "3186",
+   "views": null,
+   "archivedLikes": false,
+   "archivedComments": false
+  }
+ },
+ {
+  "id": "67ee67bd000000001d0251d8",
+  "category": "恋爱",
+  "scene": "喜欢的人夸你",
+  "question": "你好漂亮！",
+  "replies": [
+   {
+    "id": "1",
+    "kind": "laugh",
+    "text": "那必须的！",
+    "likes": "105",
+    "excerpt": true,
+    "thousand": false
+   }
+  ],
+  "source": {
+   "url": "https://www.xiaohongshu.com/explore/67ee67bd000000001d0251d8",
+   "title": "被 crush 夸“你好漂亮”怎么回",
+   "date": "2026-12-26",
+   "likes": "6500",
+   "saves": "3578",
+   "views": null,
+   "archivedLikes": false,
+   "archivedComments": false
+  }
+ },
+ {
+  "id": "657af6e0000000000700af9f",
+  "category": "日常",
+  "scene": "老同学把借钱说成预支工资",
+  "question": "能在你这里预支两千块吗？",
+  "replies": [
+   {
+    "id": "1",
+    "kind": "calm",
+    "text": "不好意思啊，之前被借过几次钱，最后还影响了朋友感情，所以不想和朋友有任何金钱来往，你开口也很难，我拒绝也很难，抱歉呢，还请理解",
+    "likes": "389",
+    "excerpt": false,
+    "thousand": false
+   }
+  ],
+  "source": {
+   "url": "https://www.xiaohongshu.com/explore/657af6e0000000000700af9f",
+   "title": "我愿称之为拒绝朋友借钱的范本，都学起来",
+   "date": "2026-12-26",
+   "likes": "4334",
+   "saves": "2734",
+   "views": null,
+   "archivedLikes": false,
+   "archivedComments": false
+  }
+ },
+ {
+  "id": "6a802747000000003301b90d",
+  "category": "职场",
+  "scene": "面试时你坦言自己容易忘事",
+  "question": "你怎么弥补这个缺点？",
+  "replies": [
+   {
+    "id": "1",
+    "kind": "calm",
+    "text": "随时用便签写下来，贴在自己目光所及的地方",
+    "likes": "597",
+    "excerpt": true,
+    "thousand": false
+   }
+  ],
+  "source": {
+   "url": "https://www.xiaohongshu.com/explore/6a802747000000003301b90d",
+   "title": "你有什么缺点？3️⃣个回答真诚不做作",
+   "date": "2026-12-26",
+   "likes": "4.1万",
+   "saves": "4万",
+   "views": null,
+   "archivedLikes": false,
+   "archivedComments": false
+  }
+ },
+ {
+  "id": "68e6d4630000000004002fb0",
+  "category": "日常",
+  "scene": "朋友理性地接受了分手，心里还是很难过",
+  "question": "怎么安慰刚分手的朋友？",
+  "replies": [
+   {
+    "id": "1",
+    "kind": "calm",
+    "text": "姐妹，你温和理性，是一个值得尊重女孩，你会遇到一个与你双向奔赴、满眼都是你的好男孩的",
+    "likes": "468",
+    "excerpt": true,
+    "thousand": false
+   }
+  ],
+  "source": {
+   "url": "https://www.xiaohongshu.com/explore/68e6d4630000000004002fb0",
+   "title": "当男朋友发小作文说要分手",
+   "date": "2026-12-26",
+   "likes": "4238",
+   "saves": "1184",
+   "views": null,
+   "archivedLikes": false,
+   "archivedComments": false
+  }
+ },
+ {
+  "id": "62ef81e70000000012037cb7",
+  "category": "恋爱",
+  "scene": "相亲对象说要负担你的生活费，让你开价",
+  "question": "你说个数，只要我有。",
+  "replies": [
+   {
+    "id": "1",
+    "kind": "calm",
+    "text": "你觉得多少能养得起我",
+    "likes": "528",
+    "excerpt": true,
+    "thousand": false
+   }
+  ],
+  "source": {
+   "url": "https://www.xiaohongshu.com/explore/62ef81e70000000012037cb7",
+   "title": "当男友说“我养你”💞拒绝只会说“好呀好呀”❌",
+   "date": "2026-12-26",
+   "likes": "1.9万",
+   "saves": "9953",
+   "views": null,
+   "archivedLikes": false,
+   "archivedComments": false
+  }
  }
 ];
 window.reading = [

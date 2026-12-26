@@ -27,9 +27,9 @@ Choose a topic or swipe through the cards. Search looks inside replies, includin
 
 ## How the deck was selected
 
-On December 26, 2026, 274 candidate Xiaohongshu posts had over 1,000 likes and over 1,000 saves each. The deck features **68 prompts and 152 replies**. 86 replies received at least 1,000 likes. 42 prompts offer multiple answers and 30 have both tactful and funny options. Xiaohongshu did not show view counts.
+On December 26, 2026, 327 candidate Xiaohongshu posts had over 1,000 likes and over 1,000 saves each. The deck features **95 prompts and 197 replies**. 106 replies received at least 1,000 likes. 52 prompts offer multiple answers and 33 have both tactful and funny options. Xiaohongshu did not show view counts.
 
-We read visible top-level text comments, prioritizing those with at least 1,000 likes and including relevant answers with at least 100. Each group is sorted by the original comment’s likes at collection time. Displayed counts may be rounded. Prompts summarize the situation. Some replies are excerpts and some puns are adapted in translation. The selection omits nested and image-only replies. Source posts may require sign-in. If a link fails, search by its original title in Notes.
+We read visible top-level text comments, prioritizing those with at least 1,000 likes and including relevant answers with at least 100. Each group is sorted by the original comment’s likes at collection time. Displayed counts may be rounded. Prompts summarize conversations in posts or comments. Some replies are excerpts and some puns are adapted in translation. The selection omits nested and image-only replies. Source posts may require sign-in. If a link fails, use the Chinese title or prompt in Notes.
 
 ## Run locally
 
