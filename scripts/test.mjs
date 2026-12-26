@@ -15,6 +15,29 @@ for(const file of [...readdirSync('dist').filter(x=>!x.endsWith('.png')).map(x=>
 const offline=pathToFileURL(resolve('接话小抄·高赞版.html')).href
 const entry=pathToFileURL(resolve('dist/index.html')).href
 const verify=readFileSync('scripts/verify.js','utf8')
+// Read before finishing animations. A translating or fading sheet can look stable
+// at rest while still flashing on every tap.
+function checkCardPositions(){
+  const one=selector=>document.querySelector(selector)
+  const anchors=['#index','#scene','#line','.duck','.post-stats','.post-stats span:nth-of-type(2)',
+    '.answers > :first-child','.primary .actions button:last-child','.answers > :nth-child(2)','footer','#forward']
+  const positions=()=>anchors.map(s=>one(s).getBoundingClientRect())
+  const initial=positions()
+  const problems=new Set()
+  for(const high of [false,true]){
+    if(high)one('#popular').click()
+    const count=window.cards.filter(q=>!high||q.replies.some(r=>r.thousand)).length
+    for(let i=0;i<count;i++){
+      one('#forward').click()
+      if(one('#sheet').getAnimations().length)problems.add('sheet animation')
+      for(const [j,rect] of positions().entries()){
+        if(Math.abs(rect.x-initial[j].x)>1||Math.abs(rect.y-initial[j].y)>1)problems.add(anchors[j])
+      }
+    }
+  }
+  one('#popular').click()
+  return [...problems]
+}
 const browser=await chromium.launch(existsSync('/Applications/Google Chrome.app')?{channel:'chrome'}:{})
 const errors=[]
 const qrOf=(buf,card=false)=>{
@@ -49,7 +72,11 @@ try {
     const stats=await page.evaluate(verify)
     assert.deepEqual(stats.issues,[],JSON.stringify([width,stats.issues]))
     assert.equal(stats.copies,stats.answers+stats.highAnswers)
+    const drift=await page.evaluate(checkCardPositions)
+    assert.deepEqual(drift,[],JSON.stringify({width,drift}))
     await page.goto(entry+'?lang=en')
+    const englishDrift=await page.evaluate(checkCardPositions)
+    assert.deepEqual(englishDrift,[],JSON.stringify({width,englishDrift}))
     const clipped=await page.evaluate(()=>{
       const fail=[]
       const top=()=>document.querySelector('#forward').getBoundingClientRect().top
@@ -69,7 +96,7 @@ try {
     })
     assert.deepEqual(clipped,[],JSON.stringify({width,clipped}))
   }
-  console.log('Both languages, seven widths, all prompts, counts, filters, search and copy passed')
+  console.log('Both languages, seven widths, all prompts, stable card positions, counts, filters, search and copy passed')
   // Exercise actual hit targets and scrolling, including short and landscape screens.
   const buttons=()=>page.locator('.controls button').evaluateAll(items=>items.map(el=>{
     const {x,y,width,height}=el.getBoundingClientRect()

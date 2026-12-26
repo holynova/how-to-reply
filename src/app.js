@@ -162,7 +162,7 @@ function replyLine(entry, label, targetId) {
 }
 
 function renderAnswers(item, targetId) {
-  $('.answers').replaceChildren()
+  const panels=document.createDocumentFragment()
   const replies=visibleReplies(item)
   for(const [type,label] of kinds) {
     const entries=replies.filter(r=>r.kind===type)
@@ -180,7 +180,11 @@ function renderAnswers(item, targetId) {
     const line=replyLine(entries[0],label,targetId)
     const actions=document.createElement('div')
     actions.className='actions'
-    panel.append(row,line.text,actions)
+    const primary=document.createElement('div')
+    primary.className='primary'
+    if(entries[0].text.length>(en?96:46))primary.classList.add('verbose')
+    primary.append(row,line.text,actions)
+    panel.append(primary)
     if(entries.length>1){
       const more=document.createElement('button')
       more.className='expand'
@@ -208,8 +212,24 @@ function renderAnswers(item, targetId) {
       panel.append(rest)
     }
     actions.append(line.copy)
-    $('.answers').append(panel)
+    panels.append(panel)
   }
+  if(panels.childElementCount===1){
+    // Use the existing editorial note in the second slot, separate from sourced replies.
+    const tip=document.createElement('aside')
+    tip.className='advice box'
+    const row=document.createElement('div')
+    row.className='row'
+    const img=document.createElement('img')
+    img.src='logo.svg'
+    img.alt=''
+    const heading=document.createElement('h3')
+    heading.textContent=popular?t('整题提示','Tip for the full prompt'):t('接话提示','Conversation tip')
+    row.append(img,heading)
+    tip.append(row,window.words.en[item.id].advice[en?1:0])
+    panels.append(tip)
+  }
+  $('.answers').replaceChildren(panels)
 }
 
 function show(item, initial=false, targetId=null) {
@@ -225,7 +245,7 @@ function show(item, initial=false, targetId=null) {
     tail.textContent=clauses[2]
     line.replaceChildren(clauses[1],tail)
   } else line.textContent=quote
-  $('.question').classList.toggle('long',item.question.length>18 || item.scene.length>17)
+  $('.question').classList.toggle('long',item.question.length>(en?42:15))
   $('#source').href=item.source.url
   $('#source').title=item.source.title || t('查看原帖','View post')
   $('#postLikes').textContent=numberLabel(item.source.likes)
@@ -234,10 +254,7 @@ function show(item, initial=false, targetId=null) {
   updateStar()
   if (!initial) {
     try { history.replaceState(null,'','#'+item.id) } catch {}
-    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      $('#sheet').animate([{opacity:0.55,transform:'translateY(5px)'},{opacity:1,transform:'none'}],{duration:175,easing:'ease-out'})
-    }
-    window.scrollTo(0,0)
+    if(window.scrollY) window.scrollTo(0,0)
     // Search can open a reply below several expanded answers.
     if(targetId) $('.answer .match')?.scrollIntoView({block:'nearest'})
   }
