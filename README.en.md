@@ -16,7 +16,12 @@ That reply earned **over 100,000 likes** in Chinese. It turns the printer into t
 
 <img src="assets/qr.png" width="144" alt="QR code for Reply Deck">
 
-Choose a topic or swipe through the cards. Prev, Shuffle and Next stay at the bottom of the screen as you scroll through longer replies. All selected replies appear in editorial order and are individually searchable and copyable. The 1k+ filter narrows both the prompts and their answers. Use the bookmark on a card to save it in this browser. Share a direct link or download an illustrated PNG with a QR code for that prompt. The language switch keeps your place.
+Swipe between prompts or use Prev, Shuffle and Next at the bottom of the screen. Each reply has its own Copy button.
+
+- **Browse by topic.** The index follows your topic and the 1k+ likes filter. Switching languages keeps your prompt and filters.
+- **Find a line.** Search checks the full deck. Selecting a reply takes you to its Copy button. If a filter hides the match, the app tells you which filter it turned off.
+- **Keep a prompt.** Tap the bookmark on the card. Saved prompts stay in this browser.
+- **Share a prompt.** Scroll through the image to review the visible replies. The link and QR code open the full prompt on the live site. Share the image for prompts that are still local.
 
 <details>
 <summary>Watch the nine-second walkthrough in Chinese</summary>

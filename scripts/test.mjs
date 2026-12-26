@@ -6,6 +6,7 @@ import {pathToFileURL} from 'node:url'
 import {PNG} from 'pngjs'
 import jsQR from 'jsqr'
 import {home} from './qr.mjs'
+import {journeys} from './journeys.mjs'
 
 const html=readFileSync('dist/index.html','utf8')
 assert.equal(html.match(/data-website-id=/g)?.length,1)
@@ -24,6 +25,7 @@ function checkCardPositions(){
     '#back','#random','#forward']
   const positions=()=>anchors.map(s=>one(s).getBoundingClientRect())
   const initial=positions()
+  const exact=innerWidth===390 && CSS.supports('line-height','round(nearest,1em,1px)')
   const problems=new Set()
   for(const high of [false,true]){
     if(high)one('#popular').click()
@@ -32,7 +34,8 @@ function checkCardPositions(){
       one('#forward').click()
       if(one('#sheet').getAnimations().length)problems.add('sheet animation')
       for(const [j,rect] of positions().entries()){
-        if(Math.abs(rect.x-initial[j].x)>1||Math.abs(rect.y-initial[j].y)>1)problems.add(anchors[j])
+        const tolerance=exact||['#back','#random','#forward'].includes(anchors[j])?0:1
+        if(Math.abs(rect.x-initial[j].x)>tolerance||Math.abs(rect.y-initial[j].y)>tolerance)problems.add(anchors[j])
       }
     }
   }
@@ -50,10 +53,17 @@ const qrOf=(buf,card=false)=>{
  return jsQR(new Uint8ClampedArray(img.data),img.width,img.height)?.data
 }
 try {
+  await journeys(browser)
   const page=await browser.newPage({viewport:{width:390,height:844}})
   page.setDefaultTimeout(4500)
   page.on('pageerror',e=>errors.push(e.message))
-  page.on('requestfailed',r=>errors.push(r.url().split('/').pop()))
+  page.on('requestfailed',r=>{
+    // Chrome cancels file favicons during rapid navigation. The in-page SVG
+    // still has to decode in verify.js, and HTTP failures always count.
+    const failure=r.failure()?.errorText
+    if(r.url()===new URL('logo.svg',entry).href&&r.resourceType()==='other'&&failure==='net::ERR_ABORTED')return
+    errors.push([r.url().split('/').pop(),r.resourceType(),failure])
+  })
   await page.addInitScript(()=>{
     window.clips=[]
     Object.defineProperty(navigator,'clipboard',{configurable:true,value:{async writeText(v){window.clips.push(v)}}})
@@ -64,6 +74,7 @@ try {
     CanvasRenderingContext2D.prototype.fillText=function(s,x,y,...args){
       if(/^(Tactful|Playful|高情商回复|搞笑神回复)/.test(s)&&this.font.includes('41px'))window.renderedReplies++
       const width=this.measureText(s).width
+      if((x===110||x===115)&&(x+width>980||/^[，。？！、”’）】》」.,!?:;；：)]/u.test(s)||/[“‘（《「【(]$/u.test(s)))window.overruns.push(s)
       if((this.textAlign==='right'?x-width<0:x+width>this.canvas.width)||y>this.canvas.height)window.overruns.push([x,y,width])
       return putText.call(this,s,x,y,...args)
     }

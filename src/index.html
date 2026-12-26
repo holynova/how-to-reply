@@ -19,6 +19,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="logo.svg">
 <link rel="stylesheet" href="style.css">
+<script defer src="boot.js"></script>
 <script defer src="cards.js"></script>
 <script defer src="words.js"></script>
 <script defer src="qr.js"></script>
@@ -46,7 +47,12 @@
 <symbol id="fire" viewBox="0 0 24 24"><path d="M9 2c6 1 8 6 7 10 2-1 3-2 3-4 5 7 1 14-7 14S1 15 5 9c0 2 1 3 2 3C10 9 11 6 9 2Z"/><path d="M12 15c-5 5-2 7 0 7s5-3 0-7Z" fill="#ffdb5a"/></symbol>
 </defs></svg>
 <template id="analytics"><script defer src="https://cloud.umami.is/script.js" data-website-id="e01c9f78-4607-4e60-b01c-77c8190b12b4" data-domains="reply.xiaosang.cc" data-exclude-search="true" data-exclude-hash="true" data-before-send="protectMetrics"></script></template>
-<section class="lost shell" id="loadError" role="alert"><img src="duck.svg" alt=""><h1>接话小抄</h1><p>题库未能载入，请刷新重试。<br>Couldn't load the deck. Please reload.</p><a href="">重新加载 · Reload</a><noscript>请启用 JavaScript · Enable JavaScript</noscript></section>
+<section class="lost shell" id="loadError">
+  <img src="duck.svg" alt=""><h1>接话小抄</h1>
+  <noscript><p>请启用 JavaScript 后再试。<br><span lang="en">Enable JavaScript to open the deck.</span></p></noscript>
+  <p role="status">正在载入题库… <span lang="en">Loading prompts…</span></p>
+  <a href="">重新加载 · Reload</a>
+</section>
 <div id="app" class="shell" hidden>
 <header>
   <h1><img src="logo.svg" alt="">接话小抄<span class="stamp">精选版</span></h1>
@@ -90,7 +96,7 @@
     <div class="under">
       <button id="language" lang="en">English</button>
       <a id="repo" href="https://github.com/holynova/how-to-reply" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-      <span id="release">v2.1.0</span>
+      <span id="release">v2.1.1</span>
     </div>
   </footer>
 </main>
@@ -98,16 +104,20 @@
 <dialog id="modal" aria-labelledby="dialog-title">
   <div class="head"><h2 id="dialog-title"></h2><button id="dismiss" aria-label="关闭"><svg><use href="#close"/></svg></button></div>
   <div id="switcher" role="group" aria-label="目录范围" hidden>
-    <button id="ready">已选问答</button><button id="pending">待看原帖</button>
+    <button id="ready">已选问答</button><button id="allPrompts" hidden>全部</button><button id="pending">待看原帖</button>
   </div>
   <div id="lookup"><svg><use href="#search"/></svg><input type="search" aria-label="搜索题目和回复" placeholder="搜题目、场景或回复" enterkeyhint="search"></div>
   <div id="matches"></div>
 </dialog>
 <dialog id="shareSheet" aria-labelledby="shareTitle">
   <div class="head"><h2 id="shareTitle">分享本题</h2><button id="closeShare" aria-label="关闭"><svg><use href="#close"/></svg></button></div>
-  <div class="art"><img loading="lazy" id="poster" alt="本题分享图"></div>
-  <p role="status" id="shareStatus"></p>
-  <input id="shareUrl" readonly inputmode="none" aria-label="分享链接">
+  <div class="art" tabindex="0" role="region" aria-label="分享图预览">
+    <div id="imageError" hidden><p role="alert"></p><button id="retryPNG">重新生成</button></div>
+  </div>
+  <div class="share-notice">
+    <p role="status" id="shareStatus"></p>
+    <input id="shareUrl" readonly hidden inputmode="none" aria-label="分享链接">
+  </div>
   <div class="sends"><button id="native">分享</button><button id="savePNG">保存图片</button><button id="copyLink">复制链接</button></div>
 </dialog>
 <div id="toast" role="status"></div>

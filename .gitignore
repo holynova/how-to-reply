@@ -20,3 +20,4 @@ scripts/*
 
 /dist/
 !scripts/demo.mjs
+!scripts/journeys.mjs

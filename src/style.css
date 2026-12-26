@@ -51,6 +51,10 @@ h1 img{width:51px;aspect-ratio:56/50;transform:rotate(-5deg)}
 .prompt,.answer p,.advice,#matches{line-break:strict;word-break:normal;overflow-wrap:break-word;white-space:normal}
 #scene{font-size:.9375rem;line-height:1.5;font-weight:500;color:#473c1d}
 #line{font-size:clamp(1.25rem,5.6vw,1.625rem);line-height:1.33;font-weight:800;text-indent:-.46em;margin-top:5px;min-height:2lh}
+/* Keep the two-line reserve and real line boxes on the same pixel grid. */
+@supports (line-height:round(nearest,1em,1px)){
+  #line{line-height:round(nearest,1.33em,1px)}
+}
 .answers{margin-top:14px;padding-inline:18px}
 .answer{padding:3px 0 14px}
 .answer+.answer{border-top:1px dashed #cbc6b9}
@@ -247,17 +251,32 @@ header,h1,#saved{white-space:nowrap}
 .lost{text-align:center;padding-top:10vh}
 .lost img{max-width:180px}
 .lost h1{display:block;margin:18px 0}
+#loadError:has(noscript p) [role=status]{display:none}
 .lost a,.note a{display:inline-flex;align-items:center;min-height:44px;color:#294bcc;text-underline-offset:4px}
 .note .guide{padding:12px 16px;border-radius:14px;background:#ffedaa}
 .note a{margin-right:14px}
-#shareSheet{max-height:min(92dvh,100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 20px);max-width:480px;overflow:auto;padding-bottom:18px;overscroll-behavior:contain}
-.art{min-height:0;display:flex;justify-content:center}
-#poster{display:block;width:100%;object-fit:contain;max-height:54dvh;border-radius:14px}
-#poster:not([src]){display:none}
-#shareStatus{font-size:.87rem;color:#635c53;line-height:1.45;text-align:center;margin:9px 0}
-#shareUrl{box-sizing:border-box;flex:none;padding:9px;width:100%;margin-bottom:12px;border-radius:10px;border:1px solid #c9c6bf;background:#fff;font-size:1rem;min-width:0;min-height:44px}
-.sends{gap:10px;flex-wrap:wrap;flex:none}
-.sends button{flex:1;min-height:44px;border:2px solid;border-radius:13px;background:#fff;box-shadow:2px 2px var(--ink);font-size:.93rem}
+/* Keep the original image available for long-press while the actions stay in view. */
+#shareSheet{
+  height:min(92dvh,840px,100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 20px);
+  max-height:none;max-width:480px;overflow:auto;overscroll-behavior:contain;padding:0 16px 16px;
+}
+#shareTitle{font-size:min(1.35rem,7vw)}
+#closeShare{flex:none}
+#closeShare svg{width:24px;height:24px}
+#shareSheet :is(.art,#shareUrl):focus-visible{outline-offset:-3px}
+.art{
+  flex:1;min-height:76px;overflow:auto;overscroll-behavior:contain;
+  display:grid;grid-template-columns:minmax(0,1fr);align-content:safe center;
+  background:var(--paper);border:1px solid #ddd8cc;border-radius:14px;
+}
+#poster{display:block;width:100%;height:auto}
+#imageError{text-align:center;padding:12px;line-height:1.5}
+#retryPNG{min-height:44px;padding:0 12px;color:var(--blue);text-decoration:underline;text-underline-offset:4px}
+.share-notice{min-height:0;overflow:auto;max-height:32dvh;margin:10px 0}
+#shareStatus{font-size:min(.9rem,7vw,6.6dvh);color:#554f43;line-height:1.45;text-align:center;text-wrap:pretty}
+#shareUrl{display:block;margin-top:6px;padding:8px;width:100%;border-radius:10px;border:1px solid #aaa398;background:white;font-size:1rem;min-height:44px}
+.sends{gap:8px;flex-wrap:wrap;flex:none}
+.sends button{flex:1 0 auto;white-space:nowrap;min-height:44px;border:2px solid;border-radius:13px;background:#fff;box-shadow:2px 2px 0 var(--ink);font-size:.93rem}
 #savePNG{background:var(--gold)}
 #native{background:var(--blue);color:white;border-color:var(--ink)}
 html:lang(en) #topics button{padding-inline:12px}
@@ -281,7 +300,7 @@ html:lang(en) .post-stats span:first-of-type{min-width:7.5em}
   html:lang(en) .controls{gap:9px}
   html:lang(en) #random{flex:1}
   html:lang(en) #saved{font-size:.8rem;padding-inline:9px}
-  html:lang(en) .sends button{font-size:.78rem}
+  html:lang(en) .sends button{font-size:.86rem}
 }
 @media(max-width:389px){
   h1{font-size:1.3rem;gap:5px}
@@ -294,7 +313,8 @@ html:lang(en) .post-stats span:first-of-type{min-width:7.5em}
   h1{font-size:1.15rem;gap:4px}
   h1 img{width:30px}
   html:lang(en) .post-stats{font-size:.66rem}
-  .sends button{font-size:.78rem}
+  #shareSheet{padding:0 11px 12px}
+  .sends{gap:6px}
 }
 .gloss{display:none}
 @media(max-width:760px){
@@ -330,16 +350,14 @@ html:lang(en) .post-stats span:first-of-type{min-width:7.5em}
 }
 @media(min-width:560px) and (max-height:530px){
   #shareSheet[open]{
-    display:grid;
-    width:min(680px,100% - 2 * var(--side));
-    max-width:none;
-    grid-template-columns:32% minmax(0,1fr);
-    column-gap:18px;
-    align-items:center;
-    padding:10px 18px 14px;
+    display:grid;width:min(800px,100% - 2 * var(--side));max-width:none;
+    grid-template-columns:minmax(0,1fr) minmax(238px,46%);grid-template-rows:auto minmax(0,1fr) auto;
+    column-gap:16px;padding:8px 16px 14px;
   }
-  .art{grid-row:1/5}
-  #poster{max-height:72dvh}
+  #shareSheet .head{padding-block:0}
+  #shareTitle{font-size:min(1.35rem,4.4vw)}
+  .art{grid-row:1/4}
+  .share-notice{align-self:safe center;max-height:100%;margin:0;padding-block:6px}
   #shareStatus{text-align:left}
 }
 
@@ -359,3 +377,12 @@ header .tools{margin-left:auto}
   #saved,html:lang(en) #saved{width:44px;padding:0;gap:0;font-size:0}
   #saved svg{width:20px;height:20px}
 }
+
+/* Keep the search field anchored while the result count changes. */
+#modal{max-width:calc(100% - 24px);overscroll-behavior:contain}
+#modal:has(#lookup:not([hidden])){height:min(88dvh,42rem)}
+#modal:has(#lookup:not([hidden])) #matches{flex:1;max-height:none;min-height:60px}
+#modal #switcher{flex-wrap:wrap}
+#modal #switcher button{flex:1 0 auto;padding-inline:4px}
+#modal #dismiss{flex:none}
+#modal #matches button[aria-current]{background:#fff3c8;border-radius:10px}

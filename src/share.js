@@ -6,11 +6,18 @@
   const ink='#202023',yellow='#ffdf58',paper='#fbf9f2'
   const font='system-ui, "PingFang SC", "Microsoft YaHei", sans-serif'
   const lineBreak=(ctx,text,max)=>{
-    const lines=[]
+    const lines=[],chunks=[]
+    // Keep short asides intact. Bind punctuation before measuring so a final
+    // quote cannot spill over the edge of the yellow panel.
+    for(const token of text.match(/（[^（）]{1,8}）|[a-zA-Z0-9’'-]+|./gu)||[]){
+      if(chunks.length&&(/^[，。？！、”’）】》」.,!?:;；：)]/u.test(token)||/[“‘（《「【(]$/u.test(chunks.at(-1)))){
+        chunks[chunks.length-1]+=token
+      }else chunks.push(token)
+    }
     let line=''
-    for(const token of text.match(/[a-zA-Z0-9’'-]+|./gu)||[]){
+    for(const token of chunks){
       const next=line+token
-      if(line&&ctx.measureText(next).width>max && !/^[，。？！、”.,!?:]$/u.test(token)){
+      if(line&&ctx.measureText(next).width>max){
         lines.push(line.trimEnd())
         line=token.trimStart()
       }else line=next
@@ -32,11 +39,21 @@
     canvas.width=1080
     const c=canvas.getContext('2d')
     const face=(n,b=600)=>{c.font=b+' '+n+'px '+font}
-    const wrap=(text,n,w)=>{face(n,750);return lineBreak(c,text,w)}
-    const title=wrap('“'+card.question+'”',66,848)
-    const scene=wrap(card.scene,39,850)
+    const wrap=(text,size,width,weight)=>{
+      face(size,weight)
+      const lines=lineBreak(c,text,width)
+      // Rebalance a short last line only if it will not make the image taller.
+      if(lines.length>1&&c.measureText(lines.at(-1)).width<width*.45){
+        const target=c.measureText(text).width/lines.length+size
+        const balanced=lineBreak(c,text,Math.min(width,target))
+        if(balanced.length===lines.length)return balanced
+      }
+      return lines
+    }
+    const title=wrap('“'+card.question+'”',66,848,850)
+    const scene=wrap(card.scene,39,850,650)
     const blocks=replies.map(r=>{
-      const lines=wrap(r.text,48,850)
+      const lines=wrap(r.text,48,850,650)
       return {r,lines,h:151+lines.length*68}
     })
     const head=124+scene.length*55+title.length*88
@@ -96,8 +113,10 @@
   }
   function clearPreview(){
     serial++
-    $('#poster').removeAttribute('src')
+    $('#poster')?.remove()
     if(previewUrl)URL.revokeObjectURL(previewUrl)
+    previewUrl=null
+    for(const id of ['#native','#savePNG','#copyLink','#retryPNG'])$(id).onclick=null
   }
   // A queued close event must not discard a newly opened prompt's image.
   dialog.onclose=()=>{if(!dialog.open)clearPreview()}
@@ -105,65 +124,115 @@
     clearPreview()
     const t=(a,b)=>en?b:a
     const url='https://reply.xiaosang.cc/'+(en?'?lang=en':'')+'#'+card.id
-    const active=++serial
-    const status=text=>{$('#shareStatus').textContent=text}
-    const field=$('#shareUrl'),save=$('#savePNG'),native=$('#native')
+    const active=serial
+    const current=()=>active===serial&&dialog.open
+    const field=$('#shareUrl'),save=$('#savePNG'),native=$('#native'),poster=new Image()
+    const art=$('#shareSheet .art'),error=$('#imageError'),retry=$('#retryPNG')
+    const notice=$('#shareStatus')
+    const filtered=replies.length!==card.replies.length
+    const preview=location.origin!=='https://reply.xiaosang.cc'
+    const hint=filtered
+      ? t('图片只含千赞回复，链接和二维码打开整题。','Image shows 1k+ replies. Link and QR open the full prompt.')
+      : t('长按图片可保存。','Long-press the image to save it.')
+    const previewHint=filtered
+      ? t('图片只含千赞回复，链接和二维码指向线上整题。新题建议发图。','Image shows 1k+ replies. Link and QR open all online. Send new prompts as images.')
+      : t('链接和二维码指向正式站，新题建议发图。','Link and QR open the live site. Send new prompts as images.')
+    // Ignore completions for a dismissed prompt or an action the user superseded.
+    let action=0
+    const feedback=text=>{
+      notice.textContent=text
+      notice.parentElement.scrollTop=0
+    }
+    field.hidden=true
     field.value=url
     field.onclick=()=>field.select()
     field.setAttribute('aria-label',t('本题链接','Prompt link'))
-    $('#poster').alt=t('本题分享图','Share card')
+    art.setAttribute('aria-label',t('分享图预览，可上下滚动','Share preview, scroll to view'))
+    poster.id='poster'
+    poster.alt=t('本题分享图','Share card')
     $('#shareTitle').textContent=t('分享本题','Share prompt')
     $('#closeShare').setAttribute('aria-label',t('关闭','Close'))
+    retry.textContent=t('重新生成','Try again')
     save.textContent=t('保存图片','Save PNG')
     native.textContent=t('分享','Share')
     $('#copyLink').textContent=t('复制链接','Copy link')
-    native.hidden=true;save.disabled=true
-    status(t('正在生成分享图…','Preparing the image…'))
+    native.hidden=true
     dialog.showModal()
     track('share_card_open')
     $('#copyLink').onclick=async()=>{
+      const request=++action
       try{
         await navigator.clipboard.writeText(url)
-        status(t('已复制本题链接','Link copied'))
+        if(!current()||request!==action)return
+        field.hidden=true
+        feedback(t('已复制本题链接','Link copied'))
         track('share_link_copy')
       }catch{
-        field.focus();field.select()
-        status(t('已选中链接，请手动复制','Link selected. Copy it manually.'))
+        if(!current()||request!==action)return
+        feedback(t('已选中链接，请手动复制。','Link selected. Copy it manually.'))
+        field.hidden=false
+        field.focus()
+        field.select()
       }
     }
-    try{
-      await document.fonts.ready
-      const blob=await render(card,replies,url,en)
-      if(active!==serial)return
-      previewUrl=URL.createObjectURL(blob)
-      $('#poster').src=previewUrl
+    async function prepare(){
+      const request=action
+      save.disabled=true
+      error.hidden=true
+      art.scrollTop=0
+      feedback(t('正在生成分享图…','Preparing the image…'))
+      let blob
+      try{
+        await document.fonts.ready
+        if(!current())return
+        blob=await render(card,replies,url,en)
+        if(!current())return
+        previewUrl=URL.createObjectURL(blob)
+        poster.src=previewUrl
+        await poster.decode()
+        if(!current())return
+        art.prepend(poster)
+      }catch{
+        if(!current())return
+        if(previewUrl)URL.revokeObjectURL(previewUrl)
+        previewUrl=null
+        error.hidden=false
+        error.querySelector('p').textContent=t('图片生成失败','Image unavailable')
+        if(request===action)feedback(t('可以重试或复制链接。','Try again or copy the link.'))
+        return
+      }
+      art.scrollTop=0
       save.disabled=false
-      status(t('长按图片保存，也可以复制链接。','Save the image or copy the link.'))
+      if(request===action)feedback(preview?previewHint:hint)
       const name='reply-'+card.id+'.png'
       save.onclick=()=>{
+        ++action
         const a=document.createElement('a')
         a.href=URL.createObjectURL(blob);a.download=name
         document.body.append(a);a.click();a.remove()
         setTimeout(()=>URL.revokeObjectURL(a.href),30000)
         track('share_card_download')
-        status(t('已请求下载。如未保存，请长按图片。','Download requested. You can also long-press the image.'))
+        feedback(t('已请求下载。如未保存，请长按图片。','Download requested. You can also long-press the image.'))
       }
       if(window.File&&navigator.share&&navigator.canShare){
         const files=[new File([blob],name,{type:blob.type})]
-        if(!navigator.canShare({files}))return
+        try{if(!navigator.canShare({files}))return}catch{return}
         native.hidden=false
         native.onclick=async()=>{
+          const request=++action
           try{
             await navigator.share({files,title:document.title,url})
+            if(!current()||request!==action)return
             track('share_card_native')
-            status(t('已分享','Shared'))
+            feedback(t('已分享','Shared'))
           }catch(e){
-            status(e.name==='AbortError'?t('已取消分享','Sharing canceled'):t('请保存图片或复制链接','Save the image or copy the link.'))
+            if(!current()||request!==action)return
+            feedback(e?.name==='AbortError'?t('已取消分享','Sharing canceled'):t('请保存图片或复制链接','Save the image or copy the link.'))
           }
         }
       }
-    }catch{
-      if(active===serial&&save.disabled)status(t('图片生成失败，仍可复制链接。','Image unavailable. Copy the link instead.'))
     }
+    retry.onclick=()=>{art.focus();prepare()}
+    await prepare()
   }
 })()

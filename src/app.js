@@ -49,25 +49,36 @@ $('#language').onclick=()=>{
   const url=new URL(location.href)
   if(en) url.searchParams.delete('lang')
   else url.searchParams.set('lang','en')
-  url.hash=current.id
+  // Pass only the two filter values across the language change. restoreView
+  // immediately keeps them on this history entry and restores the public hash.
+  url.hash=current.id+(popular||topic!==categories[0]?'~'+categories.indexOf(topic)+'~'+Number(popular):'')
   location.assign(url.href)
 }
 const categories = [t('全部','All'), ...new Set(deck.map(c=>c.category))]
 const byId = new Map(deck.map(item=>[item.id,item]))
 const key = 'jiehua:hot:v2'
-let favorites = new Set()
-try { favorites = new Set(JSON.parse(localStorage.getItem(key)||'[]').filter(id=>byId.has(id))) } catch {}
+function readSaved() {
+  try {
+    const ids=JSON.parse(localStorage.getItem(key)||'[]')
+    return new Set(Array.isArray(ids)?ids:[])
+  } catch { return null }
+}
+const knownSaved=ids=>new Set([...ids].filter(id=>byId.has(id)))
+let favorites=knownSaved(readSaved()||[])
+let temporary=false
 let topic = t('全部','All')
 let list = deck
-let current = byId.get(location.hash.slice(1)) || deck[0]
+let current
 let mode
 let timer
+let feedback=0
 
-function toast(text) {
+function toast(text,delay=1800) {
+  feedback++
   $('#toast').textContent=text
   $('#toast').classList.add('show')
   clearTimeout(timer)
-  timer=setTimeout(()=>$('#toast').classList.remove('show'),1800)
+  timer=setTimeout(()=>$('#toast').classList.remove('show'),delay)
 }
 
 function updateStar() {
@@ -77,21 +88,51 @@ function updateStar() {
   $('#saved').classList.toggle('has-items', favorites.size>0)
 }
 
-$('#star').onclick=()=>{
-  if(favorites.has(current.id)) favorites.delete(current.id)
-  else favorites.add(current.id)
+function syncSaved() {
+  if(temporary)return
+  const ids=readSaved()
+  if(!ids)return
+  favorites=knownSaved(ids)
   updateStar()
-  try {
-    localStorage.setItem(key, JSON.stringify([...favorites]))
-    toast(favorites.has(current.id)?t('已加入我的收藏','Saved'):t('已取消收藏','Removed'))
-  } catch { toast(t('浏览器未允许保存，收藏仅本次有效','Storage is off. Saved for this visit only.')) }
+  if(modal.open&&mode==='我的收藏'){
+    const focused=document.activeElement.dataset.id
+    const top=results.scrollTop
+    updateMatches()
+    results.scrollTop=top
+    if(focused)(results.querySelector('[data-id="'+focused+'"]')||$('#dismiss')).focus()
+  }
+}
+window.addEventListener('storage',e=>{if(e.key===key||e.key===null)syncSaved()})
+window.addEventListener('pageshow',e=>{if(e.persisted)syncSaved()})
+
+$('#star').onclick=()=>{
+  // Apply the user's intent to the latest set, even before a second tab's
+  // storage event arrives. Preserve IDs added by a newer version of the deck.
+  const save=!favorites.has(current.id)
+  const ids=temporary?null:readSaved()
+  const next=ids||favorites
+  if(save)next.add(current.id)
+  else next.delete(current.id)
+  favorites=knownSaved(next)
+  updateStar()
+  if(ids){
+    try {
+      localStorage.setItem(key, JSON.stringify([...ids]))
+      toast(save?t('已加入我的收藏','Saved'):t('已取消收藏','Removed'))
+      return
+    } catch {}
+  }
+  temporary=true
+  toast(t('无法保存到浏览器，收藏变更仅在本页有效','Storage unavailable. Changes last only on this page.'),3600)
 }
 
 async function copyReply(reply) {
+  const request=++feedback
   try {
     await navigator.clipboard.writeText(reply.textContent)
-    toast(t('已复制回复','Reply copied'))
+    if(request===feedback)toast(t('已复制回复','Reply copied'))
   } catch {
+    if(request!==feedback)return
     const range = document.createRange()
     range.selectNodeContents(reply)
     const selection = window.getSelection()
@@ -190,7 +231,12 @@ function renderAnswers(item, targetId) {
   $('#advice').textContent=window.words.en[item.id].advice[en?1:0]
 }
 
+function rememberView() {
+  try { history.replaceState({id:current.id,category:categories.indexOf(topic),popular},'','#'+current.id) } catch {}
+}
 function show(item, initial=false, targetId=null) {
+  feedback++
+  $('#toast').classList.remove('show')
   current=item
   $('#tag').textContent=item.category
   $('#index').textContent=String(list.indexOf(item)+1).padStart(2,'0')+' / '+list.length
@@ -203,7 +249,7 @@ function show(item, initial=false, targetId=null) {
   renderAnswers(item,targetId)
   updateStar()
   if (!initial) {
-    try { history.replaceState(null,'','#'+item.id) } catch {}
+    rememberView()
     if(window.scrollY) window.scrollTo(0,0)
     // Search can open a reply near the end of a long list.
     if(targetId) $('.answer .match')?.scrollIntoView({block:'nearest'})
@@ -219,18 +265,18 @@ $('#random').onclick=()=>move(1+Math.floor(Math.random()*(list.length-1)))
 const modal=$('#modal')
 const input=$('#lookup input')
 const results=$('#matches')
-let pending=false
+let section='ready'
 function switchCatalog(next) {
-  pending=next
-  $('#ready').setAttribute('aria-pressed',!next)
-  $('#pending').setAttribute('aria-pressed',next)
-  input.placeholder=next?t('搜原帖标题','Search posts'):t('搜题目、场景或回复','Search prompts or replies')
-  input.setAttribute('aria-label',input.placeholder)
-  input.value=''
+  const posts=next==='pending'
+  // Keep the query when broadening a filtered result set. Posts use a different search field.
+  if(posts!==(section==='pending'))input.value=''
+  section=next
+  for(const button of $('#switcher').children) button.setAttribute('aria-pressed',button.id===section)
+  input.placeholder=posts?t('搜原帖标题','Search posts'):t('搜题目、场景或回复','Prompt or reply')
+  input.setAttribute('aria-label',posts?input.placeholder:t('搜题目、场景或回复','Search prompts, scenes or replies'))
   updateMatches()
 }
-$('#ready').onclick=()=>switchCatalog(false)
-$('#pending').onclick=()=>switchCatalog(true)
+for(const button of $('#switcher').children)button.onclick=()=>switchCatalog(button.id)
 
 function showReading(query) {
   const items=window.reading.map(r=>({...r,title:en?window.words.titles[r.id]:r.title})).filter(r=>r.title.toLowerCase().includes(query))
@@ -252,50 +298,95 @@ function showReading(query) {
   results.scrollTop=0
 }
 
+function openMatch(item,answer) {
+  modal.close()
+  // Search and Saved can reach outside either filter. Keep every compatible filter.
+  const reset=section==='allPrompts'
+  const clearTopic=topic!==categories[0] && (reset||item.category!==topic)
+  const clearPopular=popular && (reset||!visibleReplies(item).length||(answer&&!answer.thousand))
+  if(clearPopular) popular=false
+  if(clearTopic||clearPopular)setTopic(clearTopic?categories[0]:topic)
+  show(item,false,answer?.id)
+  if(clearTopic&&clearPopular) toast(t('已切换到全部题目和回复','Showing all prompts and replies'))
+  else if(clearTopic) toast(t('已切换到全部分类','Showing all topics'))
+  else if(clearPopular) toast(t('已关闭「只看千赞」','1k+ likes filter turned off'))
+
+  // Closing a dialog restores focus to the opener, often far from the selected text.
+  const match=$('.answer .match')
+  if(!match){
+    $('#line').tabIndex=-1
+    $('#line').focus({preventScroll:true})
+    return
+  }
+  const copy=match.closest('.answer').querySelector('button')
+  match.id='matchedReply'
+  copy.setAttribute('aria-describedby',match.id)
+  copy.focus({preventScroll:true})
+  const notice=$('#toast.show')
+  if(notice){
+    match.style.scrollMarginBottom=notice.offsetHeight+12+'px'
+    match.scrollIntoView({block:'nearest'})
+  }
+  if(copy.getBoundingClientRect().top<0)copy.scrollIntoView({block:'start'})
+}
+
 function updateMatches() {
   const query=input.value.trim().toLowerCase()
-  if(pending)return showReading(query)
-  const all=mode==='我的收藏'?[...favorites].reverse().map(id=>byId.get(id)):visibleDeck()
-  const inScope=item=>mode==='我的收藏'?item.replies:visibleReplies(item)
-  const matching=all.filter(item=>[item.scene,item.category,item.question,...inScope(item).map(r=>r.text)].some(t=>t.toLowerCase().includes(query)))
-  results.replaceChildren()
-  if (!matching.length) {
-    const empty = document.createElement('p')
-    empty.className='empty'
-    empty.textContent=all.length?t('没找到这句话，换个词试试。','Try another word.'):t('还没有收藏。点题目右上角的书签，把喜欢的题留在这里。','Tap the bookmark on a prompt to save it here.')
-    results.append(empty)
-  }
-  for (const item of matching) {
+  if(section==='pending')return showReading(query)
+  const saved=mode==='我的收藏'
+  const catalog=mode==='题目目录'
+  const filtered=catalog && section==='ready'
+  const pool=saved?[...favorites].reverse().map(id=>byId.get(id)):filtered?list:deck
+  $('#lookup').hidden=saved&&!pool.length
+  const rows=document.createDocumentFragment()
+  const matches=text=>text.toLowerCase().includes(query)
+  const matchingReply=r=>matches(r.text)
+  for (const [index,item] of pool.entries()) {
+    const replies=filtered?visibleReplies(item):item.replies
+    const answer=query && ((popular&&!catalog&&visibleReplies(item).find(matchingReply))||replies.find(matchingReply))
+    if(query&&!answer&&![item.scene,item.category,item.question].some(matches))continue
     const row=document.createElement('button')
+    row.dataset.id=item.id
+    if(catalog&&item===current)row.setAttribute('aria-current','true')
     const meta=document.createElement('span')
-    meta.textContent=String(deck.indexOf(item)+1).padStart(2,'0')+' · '+item.category+' · '+inScope(item).length+t(' 条　',' replies · ')+item.scene
+    const count=replies.length+t(' 条',replies.length===1?' reply':' replies')
+    const details=catalog?[String(index+1).padStart(2,'0'),item.category,count]:[item.category]
+    meta.textContent=[...details,item.scene].join(' · ')
     row.append(meta,document.createTextNode(item.question))
-    const answer=query && inScope(item).find(r=>r.text.toLowerCase().includes(query))
     if(answer){
       const excerpt=document.createElement('small')
       excerpt.textContent=answer.text
       row.append(excerpt)
     }
-    row.onclick=()=>{
-      modal.close()
-      if(mode==='我的收藏' && popular && (!visibleReplies(item).length || (answer && !answer.thousand))){
-        popular=false
-        setTopic(t('全部','All'))
-      }
-      if(!list.includes(item)) setTopic(t('全部','All'))
-      show(item,false,answer?.id)
-    }
-    results.append(row)
+    row.onclick=()=>openMatch(item,answer)
+    rows.append(row)
   }
+  if (!rows.childElementCount) {
+    const empty=document.createElement('p')
+    empty.className='empty'
+    empty.setAttribute('role','status')
+    if(!pool.length)empty.textContent=t('还没有收藏。点题目右上角的书签，把喜欢的题留在这里。','Tap the bookmark on a prompt to save it here.')
+    else if(filtered&&!$('#allPrompts').hidden)empty.textContent=t('当前筛选下没有匹配。点「全部」搜整个题库。','No matches here. Select All to search the full deck.')
+    else empty.textContent=t('没找到这句话，换个词试试。','No matches. Try another word.')
+    rows.append(empty)
+  }
+  results.replaceChildren(rows)
   results.scrollTop=0
 }
 function openDialog(name) {
   mode=name
-  $('#dialog-title').textContent=en?{'选评说明':'Notes','我的收藏':'Saved','搜索':'Search','题目目录':'Index'}[name]:name
-  $('#switcher').hidden=name!=='题目目录'||!window.reading.length
-  $('#ready').textContent=(popular?t('千赞问答 ','1k+ likes '):t('已选问答 ','Selected '))+visibleDeck().length
+  const limited=popular||topic!==categories[0]
+  const all=t('全部 ','All ')+deck.length
+  $('#dialog-title').textContent=en?{'选评说明':'Notes','我的收藏':'Saved','搜索':'Search all','题目目录':'Index'}[name]:name==='搜索'?'全库搜索':name
+  $('#switcher').hidden=name!=='题目目录'||(!limited&&!window.reading.length)
+  const scope=[topic!==categories[0]&&topic,popular&&t('千赞','1k+')].filter(Boolean).join(' · ')
+  $('#ready').textContent=limited?scope+' '+list.length:all
+  $('#allPrompts').textContent=all
+  $('#allPrompts').hidden=!limited
+  $('#pending').hidden=!window.reading.length
   $('#pending').textContent=t('待看原帖 ','To read ')+window.reading.length
   $('#lookup').hidden=name==='选评说明'
+  input.value=''
   if(name==='选评说明') {
     const note=document.createElement('div')
     note.className='note'
@@ -336,8 +427,10 @@ function openDialog(name) {
     for(const a of [search,credit]){a.target='_blank';a.rel='noreferrer noopener';note.append(a)}
     results.replaceChildren(note)
     results.scrollTop=0
-  } else switchCatalog(false)
+  } else switchCatalog('ready')
   modal.showModal()
+  modal.scrollTop=results.scrollTop=0
+  $('#matches [aria-current]')?.scrollIntoView({block:'nearest'})
   if(name==='搜索') input.focus({preventScroll:true})
   else $('#dismiss').focus()
 }
@@ -367,14 +460,31 @@ $('#sheet').addEventListener('touchend',e=>{
   if(Math.abs(dx)>65&&Math.abs(dx)>Math.abs(touch.clientY-end.clientY)*2)move(Math.sign(dx))
   touch=null
 },{passive:true})
+function restoreView() {
+  const hash=location.hash.slice(1)
+  const transfer=hash.match(/^(.+)~(\d+)~([01])$/)
+  const id=transfer?transfer[1]:hash
+  const item=byId.get(id)
+  const view=transfer?{id,category:Number(transfer[2]),popular:transfer[3]==='1'}:history.state
+  const restore=item&&view?.id===id
+  popular=!!(restore&&view.popular&&item.replies.some(r=>r.thousand))
+  setTopic(restore&&categories[view.category]===item.category?item.category:categories[0])
+  show(item||deck[0],true)
+  if(transfer||(hash&&!item))rememberView()
+  if(hash&&!item)toast(t('链接里的题目找不到了，已打开第一题','Prompt unavailable. Showing the first prompt.'),5000)
+}
 window.addEventListener('hashchange',()=>{
-  const item=byId.get(location.hash.slice(1))
-  popular=false;setTopic(t('全部','All'));show(item||deck[0],true)
+  restoreView()
   window.scrollTo(0,0)
 })
-setTopic(t('全部','All'))
-show(current,true)
+restoreView()
 
-$('#share').onclick=()=>window.openShare(current,visibleReplies(current),en,track)
+$('#share').onclick=()=>{
+  if(typeof window.openShare!=='function'){
+    toast(t('分享功能未能载入，请刷新后重试','Sharing unavailable. Reload to try again.'),3600)
+    return
+  }
+  window.openShare(current,visibleReplies(current),en,track)
+}
 $('#loadError').hidden=true
 $('#app').hidden=false
