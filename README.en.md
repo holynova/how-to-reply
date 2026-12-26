@@ -8,7 +8,7 @@ The printer jams on your first day. A colleague says, “Funny how the printer b
 
 That reply earned **over 100,000 likes** in Chinese. It turns the printer into the troublemaker and gives everyone a way to laugh. Open Notes for a tip on when each response fits.
 
-<img src="assets/screenshot-en.png" width="330" alt="Mobile screenshot of the printer prompt and two ways to respond">
+<img src="assets/screenshot-en.png" width="330" alt="Mobile screenshot of the printer prompt and selected replies">
 
 ## Read on your phone
 
@@ -16,7 +16,7 @@ That reply earned **over 100,000 likes** in Chinese. It turns the printer into t
 
 <img src="assets/qr.png" width="144" alt="QR code for Reply Deck">
 
-Choose a topic or swipe through the cards. Prev, Shuffle and Next stay at the bottom of the screen as you scroll through longer replies. Search looks inside replies, including collapsed ones. The 1k+ filter narrows both the prompts and their answers. Use the bookmark on a card to save it in this browser. Share a direct link or download an illustrated PNG with a QR code for that prompt. The language switch keeps your place.
+Choose a topic or swipe through the cards. Prev, Shuffle and Next stay at the bottom of the screen as you scroll through longer replies. All selected replies appear in editorial order and are individually searchable and copyable. The 1k+ filter narrows both the prompts and their answers. Use the bookmark on a card to save it in this browser. Share a direct link or download an illustrated PNG with a QR code for that prompt. The language switch keeps your place.
 
 <details>
 <summary>Watch the nine-second walkthrough in Chinese</summary>
@@ -27,9 +27,11 @@ Choose a topic or swipe through the cards. Prev, Shuffle and Next stay at the bo
 
 ## How the deck was selected
 
-On December 26, 2026, 327 candidate Xiaohongshu posts had over 1,000 likes and over 1,000 saves each. The deck features **95 prompts and 197 replies**. 106 replies received at least 1,000 likes. 52 prompts offer multiple answers and 33 have both tactful and funny options. Xiaohongshu did not show view counts.
+On December 26, 2026, 328 candidate Xiaohongshu posts had over 1,000 likes and 1,000 saves each. The deck includes **96 prompts and 315 replies**. 87 prompts have multiple replies and 61 have both tactful and playful options. 97 replies have at least 1,000 likes. View counts were unavailable.
 
-We read visible top-level text comments, prioritizing those with at least 1,000 likes and including relevant answers with at least 100. Each group is sorted by the original comment’s likes at collection time. Displayed counts may be rounded. Prompts summarize conversations in posts or comments. Some replies are excerpts and some puns are adapted in translation. The selection omits nested and image-only replies. Source posts may require sign-in. If a link fails, use the Chinese title or prompt in Notes.
+AI reviewed the Chinese wording and the situation before considering likes. Tactful responses leave room for the other person and set boundaries. Playful responses use timing, wordplay or a twist. Busy discussions are worth reading, even when the opening comment has few likes. The deck keeps distinct approaches in editorial order, with no minimum number of likes or quota per prompt. All selections are stored locally and work offline.
+
+For 51 prompts, review included a sample of the threads, with 16 nested replies selected. The other 45 currently use top-level comments only. Hearts show likes on the comment, and speech bubbles show the size of its discussion. Missing numbers are omitted. Some quotes are excerpts, and translations adapt wordplay. If the original post requires sign-in, try searching the Chinese title or prompt in Notes.
 
 ## Run locally
 

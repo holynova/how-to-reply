@@ -11,23 +11,26 @@ window.cards = [
     "text": "拍拍打印机说：看来这老东西只会欺负新来的。",
     "likes": "10万+",
     "excerpt": false,
-    "thousand": true
+    "thousand": true,
+    "discussions": "2788"
    },
    {
     "id": "2",
-    "kind": "laugh",
-    "text": "你也是因为我来才变坏的吗？",
-    "likes": "4.3万",
-    "excerpt": false,
-    "thousand": true
-   },
-   {
-    "id": "3",
     "kind": "calm",
     "text": "我克它呗，以后打印的活儿还得你来，它就认你",
     "likes": "3.3万",
     "excerpt": false,
-    "thousand": true
+    "thousand": true,
+    "discussions": "86"
+   },
+   {
+    "id": "3",
+    "kind": "calm",
+    "text": "你的意思是说是我弄坏的吗？（真诚脸）",
+    "likes": "5997",
+    "excerpt": true,
+    "thousand": true,
+    "discussions": "66"
    },
    {
     "id": "4",
@@ -35,23 +38,35 @@ window.cards = [
     "text": "真奇怪，你一说话我就背锅",
     "likes": "1.4万",
     "excerpt": false,
-    "thousand": true
+    "thousand": true,
+    "discussions": "54"
    },
    {
     "id": "5",
     "kind": "laugh",
-    "text": "那可真是一台阴阳怪气的打印机呢",
-    "likes": "7646",
+    "text": "你也是因为我来才变坏的吗？",
+    "likes": "4.3万",
     "excerpt": false,
-    "thousand": true
+    "thousand": true,
+    "discussions": "361"
    },
    {
     "id": "6",
-    "kind": "calm",
-    "text": "你的意思是说是我弄坏的吗？（真诚脸）",
-    "likes": "5997",
-    "excerpt": true,
-    "thousand": true
+    "kind": "laugh",
+    "text": "那可真是一台阴阳怪气的打印机呢",
+    "likes": "7646",
+    "excerpt": false,
+    "thousand": true,
+    "discussions": "52"
+   },
+   {
+    "id": "7",
+    "kind": "laugh",
+    "text": "可能也是欠修理了吧。",
+    "likes": "2291",
+    "excerpt": false,
+    "thousand": true,
+    "discussions": "17"
    }
   ],
   "source": {
@@ -62,7 +77,8 @@ window.cards = [
    "saves": "1.3万",
    "views": null,
    "archivedLikes": false,
-   "archivedComments": true
+   "archivedComments": true,
+   "threadsReviewed": true
   }
  },
  {
@@ -73,11 +89,12 @@ window.cards = [
   "replies": [
    {
     "id": "1",
-    "kind": "calm",
-    "text": "那就给他按啊",
-    "likes": "1.2万",
-    "excerpt": true,
-    "thousand": true
+    "kind": "laugh",
+    "text": "压低声音说“你怎么看得到我？”",
+    "likes": "3470",
+    "excerpt": false,
+    "thousand": true,
+    "discussions": "52"
    },
    {
     "id": "2",
@@ -85,15 +102,17 @@ window.cards = [
     "text": "按就按呗，他八层是有点喜欢我",
     "likes": "4682",
     "excerpt": false,
-    "thousand": true
+    "thousand": true,
+    "discussions": "176"
    },
    {
     "id": "3",
     "kind": "laugh",
-    "text": "压低声音说“你怎么看得到我？”",
-    "likes": "3470",
-    "excerpt": false,
-    "thousand": true
+    "text": "感觉我们俩有点四层相识",
+    "likes": "3023",
+    "excerpt": true,
+    "thousand": true,
+    "nested": true
    },
    {
     "id": "4",
@@ -112,7 +131,8 @@ window.cards = [
    "saves": "1303",
    "views": null,
    "archivedLikes": false,
-   "archivedComments": true
+   "archivedComments": true,
+   "threadsReviewed": true
   }
  },
  {
@@ -123,35 +143,39 @@ window.cards = [
   "replies": [
    {
     "id": "1",
-    "kind": "laugh",
-    "text": "饭不请了，我在攒攒，给你们一人买一套房",
-    "likes": "3.6万",
-    "excerpt": false,
-    "thousand": true
-   },
-   {
-    "id": "2",
-    "kind": "laugh",
-    "text": "你管这么宽 给大家修条路呗",
-    "likes": "2.2万",
-    "excerpt": false,
-    "thousand": true
-   },
-   {
-    "id": "3",
     "kind": "calm",
     "text": "我工作那么多，也分大家一点呗",
     "likes": "1.5万",
     "excerpt": false,
-    "thousand": true
+    "thousand": true,
+    "discussions": "83"
+   },
+   {
+    "id": "2",
+    "kind": "laugh",
+    "text": "饭不请了，我在攒攒，给你们一人买一套房",
+    "likes": "3.6万",
+    "excerpt": false,
+    "thousand": true,
+    "discussions": "1018"
+   },
+   {
+    "id": "3",
+    "kind": "laugh",
+    "text": "好呀 我请客你掏钱何乐而不为",
+    "likes": "33",
+    "excerpt": true,
+    "thousand": false,
+    "nested": true
    },
    {
     "id": "4",
     "kind": "laugh",
-    "text": "你工资那么少，还有心思吃饭呢？",
-    "likes": "1.2万",
+    "text": "你管这么宽 给大家修条路呗",
+    "likes": "2.2万",
     "excerpt": false,
-    "thousand": true
+    "thousand": true,
+    "discussions": "307"
    }
   ],
   "source": {
@@ -162,13 +186,14 @@ window.cards = [
    "saves": "4956",
    "views": null,
    "archivedLikes": false,
-   "archivedComments": true
+   "archivedComments": true,
+   "threadsReviewed": true
   }
  },
  {
   "id": "65fa619e00000000130258f8",
   "category": "职场",
-  "scene": "领导问你有没有车，你说有，他接着说",
+  "scene": "你说自己有车，领导接着问",
   "question": "那你明早六点送我去机场。",
   "replies": [
    {
@@ -177,23 +202,26 @@ window.cards = [
     "text": "那我回去充电，领导您有头盔吧。我怕明天交警抓。",
     "likes": "1.4万",
     "excerpt": true,
-    "thousand": true
+    "thousand": true,
+    "discussions": "360"
    },
    {
     "id": "2",
-    "kind": "laugh",
-    "text": "那咱们先说好，去的时候您蹬，回来的时候我蹬。",
-    "likes": "2970",
-    "excerpt": false,
-    "thousand": true
-   },
-   {
-    "id": "3",
     "kind": "calm",
     "text": "好的领导 明早我一定准时在楼下等您。",
     "likes": "847",
     "excerpt": true,
-    "thousand": false
+    "thousand": false,
+    "discussions": "15"
+   },
+   {
+    "id": "3",
+    "kind": "laugh",
+    "text": "那咱们先说好，去的时候您蹬，回来的时候我蹬。",
+    "likes": "2970",
+    "excerpt": false,
+    "thousand": true,
+    "discussions": "51"
    }
   ],
   "source": {
@@ -204,7 +232,8 @@ window.cards = [
    "saves": "2464",
    "views": null,
    "archivedLikes": false,
-   "archivedComments": true
+   "archivedComments": true,
+   "threadsReviewed": true
   }
  },
  {
@@ -219,15 +248,35 @@ window.cards = [
     "text": "可是您看上去最多18岁",
     "likes": "1万",
     "excerpt": false,
-    "thousand": true
+    "thousand": true,
+    "discussions": "334"
    },
    {
     "id": "2",
+    "kind": "calm",
+    "text": "不好意思刚刚没注意",
+    "likes": "49",
+    "excerpt": true,
+    "thousand": false,
+    "discussions": "10"
+   },
+   {
+    "id": "3",
     "kind": "laugh",
     "text": "我妈一直给我让座",
     "likes": "2251",
     "excerpt": false,
-    "thousand": true
+    "thousand": true,
+    "discussions": "26"
+   },
+   {
+    "id": "4",
+    "kind": "laugh",
+    "text": "行，我说说她",
+    "likes": "116",
+    "excerpt": false,
+    "thousand": false,
+    "discussions": "3"
    }
   ],
   "source": {
@@ -238,7 +287,8 @@ window.cards = [
    "saves": "1578",
    "views": null,
    "archivedLikes": true,
-   "archivedComments": true
+   "archivedComments": true,
+   "threadsReviewed": true
   }
  },
  {
@@ -249,35 +299,39 @@ window.cards = [
   "replies": [
    {
     "id": "1",
-    "kind": "laugh",
-    "text": "“嘿嘿”腼腆一笑",
-    "likes": "8356",
-    "excerpt": false,
-    "thousand": true
-   },
-   {
-    "id": "2",
-    "kind": "calm",
-    "text": "内向只是我的性格，而不是我的工作态度。而且我认为倾听也是一种表达，先了解对方诉求我才能精准的给出回应",
-    "likes": "3401",
-    "excerpt": false,
-    "thousand": true
-   },
-   {
-    "id": "3",
     "kind": "calm",
     "text": "领导您放心安排我，我嘴严",
     "likes": "1755",
     "excerpt": true,
-    "thousand": true
+    "thousand": true,
+    "discussions": "34"
    },
    {
-    "id": "4",
+    "id": "2",
+    "kind": "laugh",
+    "text": "“嘿嘿”腼腆一笑",
+    "likes": "8356",
+    "excerpt": false,
+    "thousand": true,
+    "discussions": "221"
+   },
+   {
+    "id": "3",
     "kind": "laugh",
     "text": "因人而E",
     "likes": "651",
     "excerpt": false,
-    "thousand": false
+    "thousand": false,
+    "discussions": "17"
+   },
+   {
+    "id": "4",
+    "kind": "calm",
+    "text": "内向只是我的性格，而不是我的工作态度。而且我认为倾听也是一种表达，先了解对方诉求我才能精准的给出回应",
+    "likes": "3401",
+    "excerpt": false,
+    "thousand": true,
+    "discussions": "81"
    }
   ],
   "source": {
@@ -288,7 +342,8 @@ window.cards = [
    "saves": "1288",
    "views": null,
    "archivedLikes": false,
-   "archivedComments": true
+   "archivedComments": true,
+   "threadsReviewed": true
   }
  },
  {
@@ -300,34 +355,29 @@ window.cards = [
    {
     "id": "1",
     "kind": "laugh",
-    "text": "个人情绪就没必要向我汇报了",
-    "likes": "1917",
+    "text": "（说了很多安徽话）（你感觉好多了）",
+    "likes": "80",
     "excerpt": false,
-    "thousand": true
+    "thousand": false,
+    "discussions": "9"
    },
    {
     "id": "2",
     "kind": "laugh",
-    "text": "（说了很多安慰你的话）",
-    "likes": "770",
+    "text": "有什么不会的哭的地方就问我",
+    "likes": "145",
     "excerpt": true,
-    "thousand": false
+    "thousand": false,
+    "discussions": "2"
    },
    {
     "id": "3",
     "kind": "laugh",
-    "text": "有什么不会的哭的地方就问我",
-    "likes": "145",
+    "text": "（说了很多安慰你的话）",
+    "likes": "770",
     "excerpt": true,
-    "thousand": false
-   },
-   {
-    "id": "4",
-    "kind": "calm",
-    "text": "我真的特别爱你，为什么你会流泪",
-    "likes": "120",
-    "excerpt": false,
-    "thousand": false
+    "thousand": false,
+    "discussions": "25"
    }
   ],
   "source": {
@@ -338,7 +388,8 @@ window.cards = [
    "saves": "8678",
    "views": null,
    "archivedLikes": false,
-   "archivedComments": true
+   "archivedComments": true,
+   "threadsReviewed": true
   }
  },
  {
@@ -353,7 +404,8 @@ window.cards = [
     "text": "确实有点脏，你先拖你那里吧，我过会儿忙完自己拖",
     "likes": "2万",
     "excerpt": true,
-    "thousand": true
+    "thousand": true,
+    "discussions": "267"
    },
    {
     "id": "2",
@@ -361,23 +413,26 @@ window.cards = [
     "text": "我以为你在跟保洁打电话",
     "likes": "6694",
     "excerpt": true,
-    "thousand": true
+    "thousand": true,
+    "discussions": "99"
    },
    {
     "id": "3",
-    "kind": "laugh",
-    "text": "你出去就干净了",
-    "likes": "6137",
-    "excerpt": false,
-    "thousand": true
+    "kind": "calm",
+    "text": "好的，忙完手头上的事，我都会把自己这块的卫生收拾一下的。你要是不忙，先弄着吧。",
+    "likes": "259",
+    "excerpt": true,
+    "thousand": false,
+    "nested": true
    },
    {
     "id": "4",
     "kind": "laugh",
-    "text": "再脏也没有我的心脏，我竟然觉得你是在职场霸凌我，无端恶意我，摆弄我，欺负我",
-    "likes": "5563",
+    "text": "你出去就干净了",
+    "likes": "6137",
     "excerpt": false,
-    "thousand": true
+    "thousand": true,
+    "discussions": "77"
    }
   ],
   "source": {
@@ -388,7 +443,8 @@ window.cards = [
    "saves": "4353",
    "views": null,
    "archivedLikes": false,
-   "archivedComments": true
+   "archivedComments": true,
+   "threadsReviewed": true
   }
  },
  {
@@ -399,25 +455,44 @@ window.cards = [
   "replies": [
    {
     "id": "1",
-    "kind": "calm",
-    "text": "我并不会去捞这杯牛奶，因为付出与回报远远不成正比",
-    "likes": "1023",
-    "excerpt": true,
-    "thousand": true
+    "kind": "laugh",
+    "text": "出海钓鱼🎣，卖掉，去超市买牛奶",
+    "likes": "5",
+    "excerpt": false,
+    "thousand": false,
+    "discussions": "2"
    },
    {
     "id": "2",
     "kind": "calm",
-    "text": "把杯子扔到大海，整个海都在杯子里。",
-    "likes": "242",
+    "text": "我并不会去捞这杯牛奶，因为付出与回报远远不成正比",
+    "likes": "1023",
     "excerpt": true,
-    "thousand": false
+    "thousand": true,
+    "discussions": "15"
    },
    {
     "id": "3",
     "kind": "laugh",
     "text": "Ctrl＋Z撤回一杯牛奶",
     "likes": "137",
+    "excerpt": false,
+    "thousand": false,
+    "discussions": "3"
+   },
+   {
+    "id": "4",
+    "kind": "laugh",
+    "text": "稍等，面试官，我发个小红书求助",
+    "likes": "22",
+    "excerpt": false,
+    "thousand": false
+   },
+   {
+    "id": "5",
+    "kind": "laugh",
+    "text": "简历给我，停车场超过30分钟要收费了",
+    "likes": "18",
     "excerpt": false,
     "thousand": false
    }
@@ -430,7 +505,8 @@ window.cards = [
    "saves": "1347",
    "views": null,
    "archivedLikes": false,
-   "archivedComments": true
+   "archivedComments": true,
+   "threadsReviewed": true
   }
  },
  {
@@ -445,15 +521,25 @@ window.cards = [
     "text": "生容易教养难，教养不好以后对着人家屁股开玩笑",
     "likes": "1.4万",
     "excerpt": false,
-    "thousand": true
+    "thousand": true,
+    "discussions": "112"
    },
    {
     "id": "2",
     "kind": "laugh",
-    "text": "你是不是因为自卑，所以看什么都很大呀哈哈哈哈哈哈哈",
-    "likes": "1681",
+    "text": "我屁股再大也没你脸大",
+    "likes": "79",
+    "excerpt": false,
+    "thousand": false,
+    "discussions": "3"
+   },
+   {
+    "id": "3",
+    "kind": "laugh",
+    "text": "你的嘴真大呀",
+    "likes": "33",
     "excerpt": true,
-    "thousand": true
+    "thousand": false
    }
   ],
   "source": {
@@ -464,7 +550,8 @@ window.cards = [
    "saves": "3295",
    "views": null,
    "archivedLikes": false,
-   "archivedComments": true
+   "archivedComments": true,
+   "threadsReviewed": true
   }
  },
  {
@@ -475,11 +562,29 @@ window.cards = [
   "replies": [
    {
     "id": "1",
+    "kind": "calm",
+    "text": "心理年龄18",
+    "likes": "12",
+    "excerpt": false,
+    "thousand": false,
+    "discussions": "2"
+   },
+   {
+    "id": "2",
+    "kind": "laugh",
+    "text": "应该是比去年大一岁",
+    "likes": "15",
+    "excerpt": true,
+    "thousand": false
+   },
+   {
+    "id": "3",
     "kind": "laugh",
     "text": "你要多大的",
     "likes": "1045",
     "excerpt": true,
-    "thousand": true
+    "thousand": true,
+    "discussions": "25"
    }
   ],
   "source": {
@@ -490,7 +595,8 @@ window.cards = [
    "saves": "2.6万",
    "views": null,
    "archivedLikes": false,
-   "archivedComments": true
+   "archivedComments": true,
+   "threadsReviewed": true
   }
  },
  {
@@ -505,7 +611,8 @@ window.cards = [
     "text": "就因为是自己的长辈领导才有心意和祝福，外人我就不带了",
     "likes": "781",
     "excerpt": false,
-    "thousand": false
+    "thousand": false,
+    "discussions": "23"
    },
    {
     "id": "2",
@@ -513,15 +620,17 @@ window.cards = [
     "text": "您都把我当家人了 我带点礼物给自家人也是应该的",
     "likes": "230",
     "excerpt": false,
-    "thousand": false
+    "thousand": false,
+    "discussions": "3"
    },
    {
     "id": "3",
-    "kind": "calm",
-    "text": "您不仅是我的领导，还是我的长辈，这东西也不仅是礼物，更是心意和祝福，我来看自己的长辈，带心意和祝福不是应该的嘛",
-    "likes": "151",
+    "kind": "laugh",
+    "text": "别担心，这点还不够判的！",
+    "likes": "9",
     "excerpt": false,
-    "thousand": false
+    "thousand": false,
+    "discussions": "1"
    }
   ],
   "source": {
@@ -532,7 +641,8 @@ window.cards = [
    "saves": "5505",
    "views": null,
    "archivedLikes": true,
-   "archivedComments": true
+   "archivedComments": true,
+   "threadsReviewed": true
   }
  },
  {
@@ -547,15 +657,26 @@ window.cards = [
     "text": "哈哈，跟你一样管不住嘴。",
     "likes": "740",
     "excerpt": false,
-    "thousand": false
+    "thousand": false,
+    "discussions": "14"
    },
    {
     "id": "2",
     "kind": "laugh",
     "text": "同事:你好胖啊 我:还不是因为你 同事:关我啥事 我:对啊，关你屁事",
     "likes": "365",
-    "excerpt": false,
-    "thousand": false
+    "excerpt": true,
+    "thousand": false,
+    "discussions": "8"
+   },
+   {
+    "id": "3",
+    "kind": "laugh",
+    "text": "你没脸没皮，当然轻了",
+    "likes": "197",
+    "excerpt": true,
+    "thousand": false,
+    "nested": true
    }
   ],
   "source": {
@@ -566,7 +687,8 @@ window.cards = [
    "saves": "1295",
    "views": null,
    "archivedLikes": false,
-   "archivedComments": true
+   "archivedComments": true,
+   "threadsReviewed": true
   }
  },
  {
@@ -578,10 +700,29 @@ window.cards = [
    {
     "id": "1",
     "kind": "laugh",
-    "text": "我说 开视频 然后就真的开视频了",
-    "likes": "296",
+    "text": "差评，洗澡不带我",
+    "likes": "2",
     "excerpt": false,
-    "thousand": false
+    "thousand": false,
+    "nested": true
+   },
+   {
+    "id": "2",
+    "kind": "laugh",
+    "text": "要不要帮忙？给你搓背？",
+    "likes": "2",
+    "excerpt": true,
+    "thousand": false,
+    "nested": true
+   },
+   {
+    "id": "3",
+    "kind": "laugh",
+    "text": "我说 开视频 然后就真的开视频了",
+    "likes": "300",
+    "excerpt": false,
+    "thousand": false,
+    "discussions": "21"
    }
   ],
   "source": {
@@ -592,7 +733,8 @@ window.cards = [
    "saves": "1.4万",
    "views": null,
    "archivedLikes": false,
-   "archivedComments": true
+   "archivedComments": true,
+   "threadsReviewed": true
   }
  },
  {
@@ -607,7 +749,17 @@ window.cards = [
     "text": "既然贵司能让我进行到面试这一步，那就证明学历并不是贵司择人的唯一标准",
     "likes": "864",
     "excerpt": true,
-    "thousand": false
+    "thousand": false,
+    "discussions": "15"
+   },
+   {
+    "id": "2",
+    "kind": "laugh",
+    "text": "没事，我素质更低",
+    "likes": "2",
+    "excerpt": false,
+    "thousand": false,
+    "discussions": "1"
    }
   ],
   "source": {
@@ -618,7 +770,8 @@ window.cards = [
    "saves": "2091",
    "views": null,
    "archivedLikes": false,
-   "archivedComments": true
+   "archivedComments": true,
+   "threadsReviewed": true
   }
  },
  {
@@ -633,7 +786,26 @@ window.cards = [
     "text": "谢谢你没有针对我，但也不要针对别人哈。",
     "likes": "485",
     "excerpt": false,
-    "thousand": false
+    "thousand": false,
+    "discussions": "3"
+   },
+   {
+    "id": "2",
+    "kind": "laugh",
+    "text": "那你盯着我说这事干嘛？",
+    "likes": null,
+    "excerpt": true,
+    "thousand": false,
+    "nested": true
+   },
+   {
+    "id": "3",
+    "kind": "calm",
+    "text": "已经严重到影响工作的程度了吗？",
+    "likes": "3",
+    "excerpt": true,
+    "thousand": false,
+    "discussions": "1"
    }
   ],
   "source": {
@@ -644,7 +816,8 @@ window.cards = [
    "saves": "7715",
    "views": null,
    "archivedLikes": false,
-   "archivedComments": true
+   "archivedComments": true,
+   "threadsReviewed": true
   }
  },
  {
@@ -655,11 +828,21 @@ window.cards = [
   "replies": [
    {
     "id": "1",
+    "kind": "calm",
+    "text": "你想要一个机会还是一个答案",
+    "likes": "84",
+    "excerpt": false,
+    "thousand": false,
+    "discussions": "4"
+   },
+   {
+    "id": "2",
     "kind": "laugh",
     "text": "大冒险输了？",
     "likes": "102",
     "excerpt": false,
-    "thousand": false
+    "thousand": false,
+    "discussions": "3"
    }
   ],
   "source": {
@@ -670,7 +853,8 @@ window.cards = [
    "saves": "6235",
    "views": null,
    "archivedLikes": false,
-   "archivedComments": true
+   "archivedComments": true,
+   "threadsReviewed": true
   }
  },
  {
@@ -685,7 +869,8 @@ window.cards = [
     "text": "辛苦是肯定的，但很值得",
     "likes": "130",
     "excerpt": true,
-    "thousand": false
+    "thousand": false,
+    "discussions": "3"
    }
   ],
   "source": {
@@ -696,7 +881,8 @@ window.cards = [
    "saves": "8231",
    "views": null,
    "archivedLikes": false,
-   "archivedComments": true
+   "archivedComments": true,
+   "threadsReviewed": true
   }
  },
  {
@@ -707,11 +893,37 @@ window.cards = [
   "replies": [
    {
     "id": "1",
+    "kind": "calm",
+    "text": "玩笑双方都觉得好笑那才是玩笑",
+    "likes": null,
+    "excerpt": false,
+    "thousand": false
+   },
+   {
+    "id": "2",
+    "kind": "laugh",
+    "text": "谁笑了？",
+    "likes": "3",
+    "excerpt": false,
+    "thousand": false,
+    "discussions": "2"
+   },
+   {
+    "id": "3",
+    "kind": "laugh",
+    "text": "原来是开玩笑啊我以为你在自我介绍呢",
+    "likes": "18",
+    "excerpt": false,
+    "thousand": false
+   },
+   {
+    "id": "4",
     "kind": "laugh",
     "text": "其实你不用开玩笑的，你本来就挺招笑的",
     "likes": "7120",
     "excerpt": false,
-    "thousand": true
+    "thousand": true,
+    "discussions": "17"
    }
   ],
   "source": {
@@ -722,7 +934,8 @@ window.cards = [
    "saves": "4.9万",
    "views": null,
    "archivedLikes": false,
-   "archivedComments": false
+   "archivedComments": false,
+   "threadsReviewed": true
   }
  },
  {
@@ -734,34 +947,37 @@ window.cards = [
    {
     "id": "1",
     "kind": "laugh",
-    "text": "哦哦，那怎么办呀宝宝",
-    "likes": "2316",
+    "text": "有什么用，还不是跟我上一个班？",
+    "likes": "887",
     "excerpt": true,
-    "thousand": true
+    "thousand": false,
+    "discussions": "3"
    },
    {
     "id": "2",
     "kind": "laugh",
-    "text": "有什么用，还不是跟我上一个班？",
-    "likes": "887",
-    "excerpt": true,
+    "text": "哪个蚊子咬的这么贵",
+    "likes": null,
+    "excerpt": false,
     "thousand": false
    },
    {
     "id": "3",
     "kind": "laugh",
-    "text": "什么包，富贵包？",
-    "likes": "425",
+    "text": "那你可以包养我吗？",
+    "likes": "227",
     "excerpt": false,
-    "thousand": false
+    "thousand": false,
+    "discussions": "4"
    },
    {
     "id": "4",
     "kind": "laugh",
-    "text": "那你可以包养我吗？",
-    "likes": "227",
+    "text": "什么包，富贵包？",
+    "likes": "425",
     "excerpt": false,
-    "thousand": false
+    "thousand": false,
+    "discussions": "4"
    }
   ],
   "source": {
@@ -772,7 +988,8 @@ window.cards = [
    "saves": "1.5万",
    "views": null,
    "archivedLikes": false,
-   "archivedComments": false
+   "archivedComments": false,
+   "threadsReviewed": true
   }
  },
  {
@@ -783,17 +1000,18 @@ window.cards = [
   "replies": [
    {
     "id": "1",
-    "kind": "laugh",
-    "text": "羡慕醒",
-    "likes": "1268",
-    "excerpt": true,
-    "thousand": true
-   },
-   {
-    "id": "2",
     "kind": "calm",
     "text": "起床第一件事就找我吗 ？",
     "likes": "694",
+    "excerpt": true,
+    "thousand": false,
+    "discussions": "7"
+   },
+   {
+    "id": "2",
+    "kind": "laugh",
+    "text": "梦到我了吗？没梦到重睡。",
+    "likes": "1",
     "excerpt": true,
     "thousand": false
    },
@@ -803,7 +1021,8 @@ window.cards = [
     "text": "会睡醒的男孩子真的很加分好吧",
     "likes": "140",
     "excerpt": true,
-    "thousand": false
+    "thousand": false,
+    "discussions": "5"
    },
    {
     "id": "4",
@@ -811,6 +1030,15 @@ window.cards = [
     "text": "有什么不会醒的问我",
     "likes": "100",
     "excerpt": true,
+    "thousand": false,
+    "discussions": "1"
+   },
+   {
+    "id": "5",
+    "kind": "laugh",
+    "text": "你终于醒了，该我睡了",
+    "likes": "1",
+    "excerpt": false,
     "thousand": false
    }
   ],
@@ -822,7 +1050,8 @@ window.cards = [
    "saves": "1.6万",
    "views": null,
    "archivedLikes": false,
-   "archivedComments": false
+   "archivedComments": false,
+   "threadsReviewed": true
   }
  },
  {
@@ -834,9 +1063,34 @@ window.cards = [
    {
     "id": "1",
     "kind": "laugh",
+    "text": "是通知还是邀请",
+    "likes": "1",
+    "excerpt": true,
+    "thousand": false
+   },
+   {
+    "id": "2",
+    "kind": "laugh",
     "text": "Zz…Zzz…ZZz……",
     "likes": "768",
     "excerpt": true,
+    "thousand": false,
+    "discussions": "8"
+   },
+   {
+    "id": "3",
+    "kind": "laugh",
+    "text": "觉是谁？",
+    "likes": "3",
+    "excerpt": true,
+    "thousand": false
+   },
+   {
+    "id": "4",
+    "kind": "laugh",
+    "text": "睡得明白吗你就睡",
+    "likes": null,
+    "excerpt": false,
     "thousand": false
    }
   ],
@@ -848,7 +1102,8 @@ window.cards = [
    "saves": "2.6万",
    "views": null,
    "archivedLikes": false,
-   "archivedComments": false
+   "archivedComments": false,
+   "threadsReviewed": true
   }
  },
  {
@@ -860,10 +1115,19 @@ window.cards = [
    {
     "id": "1",
     "kind": "calm",
-    "text": "年轻人自己说好。双方都同意了父母走个过场",
-    "likes": "142",
-    "excerpt": false,
+    "text": "阿姨，多少都看一个心意，多少都行，根据能力来定",
+    "likes": "1",
+    "excerpt": true,
     "thousand": false
+   },
+   {
+    "id": "2",
+    "kind": "calm",
+    "text": "年轻人自己说好。双方都同意了父母走个过场",
+    "likes": "143",
+    "excerpt": false,
+    "thousand": false,
+    "discussions": "4"
    }
   ],
   "source": {
@@ -874,7 +1138,8 @@ window.cards = [
    "saves": "6851",
    "views": null,
    "archivedLikes": false,
-   "archivedComments": false
+   "archivedComments": false,
+   "threadsReviewed": true
   }
  },
  {
@@ -885,25 +1150,36 @@ window.cards = [
   "replies": [
    {
     "id": "1",
-    "kind": "calm",
-    "text": "不要把个人的情绪带到工作上来。",
-    "likes": "1626",
-    "excerpt": true,
-    "thousand": true
-   },
-   {
-    "id": "2",
     "kind": "laugh",
     "text": "收到",
     "likes": "1268",
     "excerpt": true,
-    "thousand": true
+    "thousand": true,
+    "discussions": "16"
    },
    {
-    "id": "3",
+    "id": "2",
     "kind": "laugh",
     "text": "力的作用是相互的",
     "likes": "103",
+    "excerpt": true,
+    "thousand": false,
+    "discussions": "4"
+   },
+   {
+    "id": "3",
+    "kind": "calm",
+    "text": "不要把个人的情绪带到工作上来。",
+    "likes": "1626",
+    "excerpt": true,
+    "thousand": true,
+    "discussions": "12"
+   },
+   {
+    "id": "4",
+    "kind": "laugh",
+    "text": "好的，然后呢",
+    "likes": null,
     "excerpt": true,
     "thousand": false
    }
@@ -916,7 +1192,8 @@ window.cards = [
    "saves": "1.8万",
    "views": null,
    "archivedLikes": false,
-   "archivedComments": false
+   "archivedComments": false,
+   "threadsReviewed": true
   }
  },
  {
@@ -927,43 +1204,45 @@ window.cards = [
   "replies": [
    {
     "id": "1",
-    "kind": "laugh",
-    "text": "那你可别偷我的",
-    "likes": "3.3万",
-    "excerpt": false,
-    "thousand": true
-   },
-   {
-    "id": "2",
-    "kind": "laugh",
-    "text": "谁把她的口红偷了，偷了她的可不能偷我的了",
-    "likes": "2.1万",
-    "excerpt": true,
-    "thousand": true
-   },
-   {
-    "id": "3",
-    "kind": "laugh",
-    "text": "是吗？可别过几天我的丢了，你的又找到了。",
-    "likes": "1.8万",
-    "excerpt": false,
-    "thousand": true
-   },
-   {
-    "id": "4",
     "kind": "calm",
     "text": "是么？你眼光不错啊，咱俩审美一致",
     "likes": "6789",
     "excerpt": false,
-    "thousand": true
+    "thousand": true,
+    "discussions": "36"
+   },
+   {
+    "id": "2",
+    "kind": "laugh",
+    "text": "是吗？可别过几天我的丢了，你的又找到了。",
+    "likes": "1.8万",
+    "excerpt": false,
+    "thousand": true,
+    "discussions": "147"
+   },
+   {
+    "id": "3",
+    "kind": "laugh",
+    "text": "啊？是吗？昨天晚上刚纹的唇",
+    "likes": null,
+    "excerpt": false,
+    "thousand": false
+   },
+   {
+    "id": "4",
+    "kind": "laugh",
+    "text": "那我以后不用这支了，免得你看到了想起来丢了的那支伤心",
+    "likes": null,
+    "excerpt": false,
+    "thousand": false
    },
    {
     "id": "5",
     "kind": "laugh",
-    "text": "你说话小心点，我再练习心眼子",
-    "likes": "3228",
+    "text": "你的也是假的？",
+    "likes": null,
     "excerpt": false,
-    "thousand": true
+    "thousand": false
    }
   ],
   "source": {
@@ -974,7 +1253,8 @@ window.cards = [
    "saves": "4348",
    "views": null,
    "archivedLikes": false,
-   "archivedComments": false
+   "archivedComments": false,
+   "threadsReviewed": true
   }
  },
  {
@@ -986,26 +1266,36 @@ window.cards = [
    {
     "id": "1",
     "kind": "laugh",
-    "text": "没错啊，你怎么知道的，谢谢，不要给别人说，要不然我开除你",
-    "likes": "1.9万",
-    "excerpt": false,
-    "thousand": true
-   },
-   {
-    "id": "2",
-    "kind": "laugh",
-    "text": "不是啊，怎么，你靠关系进来的",
-    "likes": "1325",
-    "excerpt": false,
-    "thousand": true
-   },
-   {
-    "id": "3",
-    "kind": "laugh",
     "text": "我坐地铁过来的",
     "likes": "150",
     "excerpt": false,
     "thousand": false
+   },
+   {
+    "id": "2",
+    "kind": "calm",
+    "text": "我们在坐的哪位不是靠领导的赏识进来的呢",
+    "likes": "45",
+    "excerpt": false,
+    "thousand": false,
+    "discussions": "1"
+   },
+   {
+    "id": "3",
+    "kind": "laugh",
+    "text": "咱这正经单位，还能靠关系？你咋知道的，细说说",
+    "likes": "2",
+    "excerpt": false,
+    "thousand": false
+   },
+   {
+    "id": "4",
+    "kind": "laugh",
+    "text": "没错啊，你怎么知道的，谢谢，不要给别人说，要不然我开除你",
+    "likes": "1.9万",
+    "excerpt": false,
+    "thousand": true,
+    "discussions": "1062"
    }
   ],
   "source": {
@@ -1016,7 +1306,8 @@ window.cards = [
    "saves": "2335",
    "views": null,
    "archivedLikes": false,
-   "archivedComments": false
+   "archivedComments": false,
+   "threadsReviewed": true
   }
  },
  {
@@ -1028,26 +1319,45 @@ window.cards = [
    {
     "id": "1",
     "kind": "calm",
-    "text": "每个人都会随着时间的推移慢慢变老，可并不是每个人都能达到您的境界和智慧。",
-    "likes": "4136",
+    "text": "论阅历您经验丰富，论心理状态您永远年轻",
+    "likes": "8",
     "excerpt": false,
-    "thousand": true
+    "thousand": false
    },
    {
     "id": "2",
     "kind": "laugh",
     "text": "我情商低，别说这种为难我的话",
-    "likes": "2691",
+    "likes": "2692",
     "excerpt": true,
-    "thousand": true
+    "thousand": true,
+    "discussions": "82"
    },
    {
     "id": "3",
+    "kind": "calm",
+    "text": "每个人都会随着时间的推移慢慢变老，可并不是每个人都能达到您的境界和智慧。",
+    "likes": "4136",
+    "excerpt": false,
+    "thousand": true,
+    "discussions": "86"
+   },
+   {
+    "id": "4",
+    "kind": "laugh",
+    "text": "您这岁数进政治局那都是年轻干部！",
+    "likes": "477",
+    "excerpt": false,
+    "thousand": false
+   },
+   {
+    "id": "5",
     "kind": "laugh",
     "text": "套上犁您还能耕3亩地的！",
-    "likes": "2242",
+    "likes": "2243",
     "excerpt": false,
-    "thousand": true
+    "thousand": true,
+    "discussions": "83"
    }
   ],
   "source": {
@@ -1058,7 +1368,8 @@ window.cards = [
    "saves": "1530",
    "views": null,
    "archivedLikes": false,
-   "archivedComments": false
+   "archivedComments": false,
+   "threadsReviewed": true
   }
  },
  {
@@ -1070,18 +1381,36 @@ window.cards = [
    {
     "id": "1",
     "kind": "calm",
-    "text": "如果你能主动给 我还会开口要吗？",
-    "likes": "3655",
+    "text": "我要不说你能知道吗",
+    "likes": "1",
     "excerpt": false,
-    "thousand": true
+    "thousand": false
    },
    {
     "id": "2",
     "kind": "laugh",
+    "text": "我可以不用你买，但你不能问哪来的",
+    "likes": "44",
+    "excerpt": false,
+    "thousand": false
+   },
+   {
+    "id": "3",
+    "kind": "calm",
+    "text": "如果你能主动给 我还会开口要吗？",
+    "likes": "3655",
+    "excerpt": true,
+    "thousand": true,
+    "discussions": "23"
+   },
+   {
+    "id": "4",
+    "kind": "laugh",
     "text": "人爱人无非就是关心加上舍得花钱,不然比谁打字快吗",
     "likes": "1256",
     "excerpt": false,
-    "thousand": true
+    "thousand": true,
+    "discussions": "22"
    }
   ],
   "source": {
@@ -1092,7 +1421,8 @@ window.cards = [
    "saves": "7152",
    "views": null,
    "archivedLikes": false,
-   "archivedComments": false
+   "archivedComments": false,
+   "threadsReviewed": true
   }
  },
  {
@@ -1107,15 +1437,33 @@ window.cards = [
     "text": "有空 刚刚不小心推掉了原本的事",
     "likes": "1.8万",
     "excerpt": true,
-    "thousand": true
+    "thousand": true,
+    "discussions": "426"
    },
    {
     "id": "2",
     "kind": "laugh",
+    "text": "不小心的就算了吧，下次故意的我考虑一下",
+    "likes": null,
+    "excerpt": true,
+    "thousand": false
+   },
+   {
+    "id": "3",
+    "kind": "calm",
+    "text": "如果是和你看，那我有空",
+    "likes": null,
+    "excerpt": false,
+    "thousand": false
+   },
+   {
+    "id": "4",
+    "kind": "laugh",
     "text": "下次小心点",
     "likes": "1万",
     "excerpt": false,
-    "thousand": true
+    "thousand": true,
+    "discussions": "311"
    }
   ],
   "source": {
@@ -1126,7 +1474,8 @@ window.cards = [
    "saves": "1354",
    "views": null,
    "archivedLikes": false,
-   "archivedComments": false
+   "archivedComments": false,
+   "threadsReviewed": true
   }
  },
  {
@@ -1139,17 +1488,53 @@ window.cards = [
     "id": "1",
     "kind": "calm",
     "text": "在想一个问题",
-    "likes": "2517",
+    "likes": "2518",
     "excerpt": true,
-    "thousand": true
+    "thousand": true,
+    "discussions": "138"
    },
    {
     "id": "2",
+    "kind": "calm",
+    "text": "是不是每个人在想对方的时候都会问一句你在干嘛",
+    "likes": "2837",
+    "excerpt": true,
+    "thousand": true,
+    "nested": true
+   },
+   {
+    "id": "3",
     "kind": "laugh",
     "text": "在擦我们的聊天框",
     "likes": "130",
     "excerpt": false,
+    "thousand": false,
+    "discussions": "5"
+   },
+   {
+    "id": "4",
+    "kind": "calm",
+    "text": "好巧，我刚想问你在干嘛",
+    "likes": "3",
+    "excerpt": false,
     "thousand": false
+   },
+   {
+    "id": "5",
+    "kind": "laugh",
+    "text": "在算卦，算到你在想我了",
+    "likes": "2",
+    "excerpt": false,
+    "thousand": false
+   },
+   {
+    "id": "6",
+    "kind": "calm",
+    "text": "在等你的消息",
+    "likes": null,
+    "excerpt": true,
+    "thousand": false,
+    "nested": true
    }
   ],
   "source": {
@@ -1160,7 +1545,8 @@ window.cards = [
    "saves": "2135",
    "views": null,
    "archivedLikes": false,
-   "archivedComments": false
+   "archivedComments": false,
+   "threadsReviewed": true
   }
  },
  {
@@ -1172,21 +1558,13 @@ window.cards = [
    {
     "id": "1",
     "kind": "calm",
-    "text": "53岁了吗，真看不出来啊，岁月在您身上真是一点也没有留下痕迹啊",
-    "likes": "533",
+    "text": "我要是53岁时有您这样的状态，那简直太开心了",
+    "likes": "110",
     "excerpt": false,
     "thousand": false
    },
    {
     "id": "2",
-    "kind": "laugh",
-    "text": "真是英雄不问出处，美女无关岁数",
-    "likes": "311",
-    "excerpt": false,
-    "thousand": false
-   },
-   {
-    "id": "3",
     "kind": "calm",
     "text": "岁月对您可真偏心",
     "likes": "246",
@@ -1194,10 +1572,19 @@ window.cards = [
     "thousand": false
    },
    {
+    "id": "3",
+    "kind": "laugh",
+    "text": "真是英雄不问出处，美女无关岁数",
+    "likes": "311",
+    "excerpt": false,
+    "thousand": false,
+    "discussions": "1"
+   },
+   {
     "id": "4",
     "kind": "calm",
-    "text": "我要是53岁时有您这样的状态，那简直太开心了",
-    "likes": "110",
+    "text": "53吗？您看着像35的，有什么保养秘诀让我学习一下",
+    "likes": null,
     "excerpt": false,
     "thousand": false
    }
@@ -1210,7 +1597,8 @@ window.cards = [
    "saves": "4121",
    "views": null,
    "archivedLikes": false,
-   "archivedComments": false
+   "archivedComments": false,
+   "threadsReviewed": true
   }
  },
  {
@@ -1221,19 +1609,20 @@ window.cards = [
   "replies": [
    {
     "id": "1",
-    "kind": "laugh",
-    "text": "求求你不要这样说我心眼子还没有练好不知道怎么回答！！",
-    "likes": "1.9万",
-    "excerpt": true,
-    "thousand": true
-   },
-   {
-    "id": "2",
     "kind": "calm",
     "text": "被你爱才可爱",
     "likes": "4896",
     "excerpt": false,
-    "thousand": true
+    "thousand": true,
+    "discussions": "25"
+   },
+   {
+    "id": "2",
+    "kind": "calm",
+    "text": "那我这么可爱的脸可不是随便捏的 周三陪我出去玩",
+    "likes": "25",
+    "excerpt": true,
+    "thousand": false
    },
    {
     "id": "3",
@@ -1242,6 +1631,15 @@ window.cards = [
     "likes": "755",
     "excerpt": false,
     "thousand": false
+   },
+   {
+    "id": "4",
+    "kind": "laugh",
+    "text": "求求你不要这样说我心眼子还没有练好不知道怎么回答！！",
+    "likes": "1.9万",
+    "excerpt": true,
+    "thousand": true,
+    "discussions": "350"
    }
   ],
   "source": {
@@ -1252,7 +1650,8 @@ window.cards = [
    "saves": "2798",
    "views": null,
    "archivedLikes": false,
-   "archivedComments": false
+   "archivedComments": false,
+   "threadsReviewed": true
   }
  },
  {
@@ -1263,18 +1662,28 @@ window.cards = [
   "replies": [
    {
     "id": "1",
-    "kind": "laugh",
-    "text": "我更不厚道",
-    "likes": "1866",
-    "excerpt": true,
-    "thousand": true
-   },
-   {
-    "id": "2",
     "kind": "calm",
     "text": "你说的那个老刘呀?",
     "likes": "692",
     "excerpt": true,
+    "thousand": false,
+    "discussions": "11"
+   },
+   {
+    "id": "2",
+    "kind": "laugh",
+    "text": "我更不厚道",
+    "likes": "1866",
+    "excerpt": true,
+    "thousand": true,
+    "discussions": "34"
+   },
+   {
+    "id": "3",
+    "kind": "calm",
+    "text": "啊 为什么啊？",
+    "likes": null,
+    "excerpt": false,
     "thousand": false
    }
   ],
@@ -1286,7 +1695,8 @@ window.cards = [
    "saves": "1.2万",
    "views": null,
    "archivedLikes": false,
-   "archivedComments": false
+   "archivedComments": false,
+   "threadsReviewed": true
   }
  },
  {
@@ -1298,26 +1708,53 @@ window.cards = [
    {
     "id": "1",
     "kind": "calm",
-    "text": "这次不是谁谁谁的主场嘛，我就不凑热闹了，找时间我请大家",
-    "likes": "1445",
+    "text": "我可不敢邀功呀，大家可都是看着你的面子来的",
+    "likes": "228",
     "excerpt": false,
-    "thousand": true
+    "thousand": false
    },
    {
     "id": "2",
     "kind": "laugh",
-    "text": "我在想怎么高情商回复你，识趣的话别惹我",
-    "likes": "294",
-    "excerpt": true,
+    "text": "路上都有人堵我了，没想到你还在这里堵我呢",
+    "likes": "102",
+    "excerpt": false,
     "thousand": false
    },
    {
     "id": "3",
     "kind": "calm",
-    "text": "我可不敢邀功呀，大家可都是看着你的面子来的",
-    "likes": "228",
+    "text": "我迟到就已经喧宾夺主了，再买单不就抢你的头彩了吗？",
+    "likes": "173",
     "excerpt": false,
+    "thousand": false,
+    "discussions": "12"
+   },
+   {
+    "id": "4",
+    "kind": "laugh",
+    "text": "怪不得每次都来这么早，原来是怕买单",
+    "likes": "151",
+    "excerpt": true,
     "thousand": false
+   },
+   {
+    "id": "5",
+    "kind": "calm",
+    "text": "这次不是谁谁谁的主场嘛，我就不凑热闹了，找时间我请大家",
+    "likes": "1445",
+    "excerpt": false,
+    "thousand": true,
+    "discussions": "16"
+   },
+   {
+    "id": "6",
+    "kind": "laugh",
+    "text": "迟到了，买单不成敬意，买双吧我自罚两杯",
+    "likes": "610",
+    "excerpt": false,
+    "thousand": false,
+    "discussions": "6"
    }
   ],
   "source": {
@@ -1328,7 +1765,8 @@ window.cards = [
    "saves": "6144",
    "views": null,
    "archivedLikes": false,
-   "archivedComments": false
+   "archivedComments": false,
+   "threadsReviewed": true
   }
  },
  {
@@ -1340,10 +1778,11 @@ window.cards = [
    {
     "id": "1",
     "kind": "laugh",
-    "text": "6＝5+2+0-1-3-1+4表白？婉拒",
-    "likes": "1784",
+    "text": "6的二进制是110，不好，快报警。",
+    "likes": "9",
     "excerpt": false,
-    "thousand": true
+    "thousand": false,
+    "discussions": "1"
    },
    {
     "id": "2",
@@ -1351,7 +1790,26 @@ window.cards = [
     "text": "邻居家的孩子都能数到10了",
     "likes": "970",
     "excerpt": false,
-    "thousand": false
+    "thousand": false,
+    "discussions": "18"
+   },
+   {
+    "id": "3",
+    "kind": "laugh",
+    "text": "6＝5+2+0-1-3-1+4表白？婉拒",
+    "likes": "1784",
+    "excerpt": false,
+    "thousand": true,
+    "discussions": "117"
+   },
+   {
+    "id": "4",
+    "kind": "laugh",
+    "text": "别说6，我怕听成love you",
+    "likes": "245",
+    "excerpt": false,
+    "thousand": false,
+    "nested": true
    }
   ],
   "source": {
@@ -1362,7 +1820,8 @@ window.cards = [
    "saves": "1995",
    "views": null,
    "archivedLikes": false,
-   "archivedComments": false
+   "archivedComments": false,
+   "threadsReviewed": true
   }
  },
  {
@@ -1374,26 +1833,45 @@ window.cards = [
    {
     "id": "1",
     "kind": "calm",
-    "text": "轉正了加倍回饋大家 謝謝指教",
-    "likes": "2989",
+    "text": "没有您的大气哪来我的福气",
+    "likes": "113",
     "excerpt": false,
-    "thousand": true
+    "thousand": false,
+    "discussions": "5"
    },
    {
     "id": "2",
     "kind": "laugh",
-    "text": "抱歉，只顾着收红包，忘记收拾你了",
-    "likes": "1765",
+    "text": "您这意思要给我提前转正吗？",
+    "likes": null,
     "excerpt": false,
-    "thousand": true
+    "thousand": false
    },
    {
     "id": "3",
     "kind": "calm",
-    "text": "没有您的大气哪来我的福气",
-    "likes": "113",
+    "text": "轉正了加倍回饋大家 謝謝指教",
+    "likes": "2989",
+    "excerpt": false,
+    "thousand": true,
+    "discussions": "74"
+   },
+   {
+    "id": "4",
+    "kind": "calm",
+    "text": "谢谢主管的福利 我请大家喝蜜雪冰城",
+    "likes": null,
     "excerpt": false,
     "thousand": false
+   },
+   {
+    "id": "5",
+    "kind": "laugh",
+    "text": "抱歉，只顾着收红包，忘记收拾你了",
+    "likes": "1765",
+    "excerpt": false,
+    "thousand": true,
+    "discussions": "34"
    }
   ],
   "source": {
@@ -1404,13 +1882,14 @@ window.cards = [
    "saves": "1498",
    "views": null,
    "archivedLikes": false,
-   "archivedComments": false
+   "archivedComments": false,
+   "threadsReviewed": true
   }
  },
  {
   "id": "67850762000000001903617c",
   "category": "回怼",
-  "scene": "讨论事情时，对方把话题转到你的情绪上",
+  "scene": "讨论工作时，对方开始评价你的情绪",
   "question": "你太激动了，你先冷静一下。",
   "replies": [
    {
@@ -1419,15 +1898,33 @@ window.cards = [
     "text": "你回避了我们的讨论内容，还给我扣了个情绪的帽子。咱们还是回到正题吧",
     "likes": "740",
     "excerpt": false,
-    "thousand": false
+    "thousand": false,
+    "discussions": "12"
    },
    {
     "id": "2",
+    "kind": "calm",
+    "text": "我没有激动 你慢慢说",
+    "likes": null,
+    "excerpt": false,
+    "thousand": false
+   },
+   {
+    "id": "3",
     "kind": "calm",
     "text": "你先别评价我的情绪，你先听懂我说话",
     "likes": "133",
     "excerpt": true,
     "thousand": false
+   },
+   {
+    "id": "4",
+    "kind": "laugh",
+    "text": "“真的吗？好吧，你说什么就是什么”（配合包容无奈的眼神）",
+    "likes": "15",
+    "excerpt": false,
+    "thousand": false,
+    "nested": true
    }
   ],
   "source": {
@@ -1438,7 +1935,8 @@ window.cards = [
    "saves": "6190",
    "views": null,
    "archivedLikes": false,
-   "archivedComments": false
+   "archivedComments": false,
+   "threadsReviewed": true
   }
  },
  {
@@ -1452,7 +1950,16 @@ window.cards = [
     "kind": "laugh",
     "text": "别生气嘛 宝宝 你看他 还不如我前男友的朋友 我前男友的朋友就不会这样",
     "likes": "876",
-    "excerpt": false,
+    "excerpt": true,
+    "thousand": false,
+    "discussions": "10"
+   },
+   {
+    "id": "2",
+    "kind": "laugh",
+    "text": "对不起对不起我不该来吃饭是我不配您找他前任来吧",
+    "likes": null,
+    "excerpt": true,
     "thousand": false
    }
   ],
@@ -1464,7 +1971,8 @@ window.cards = [
    "saves": "3014",
    "views": null,
    "archivedLikes": false,
-   "archivedComments": false
+   "archivedComments": false,
+   "threadsReviewed": true
   }
  },
  {
@@ -1476,18 +1984,19 @@ window.cards = [
    {
     "id": "1",
     "kind": "laugh",
-    "text": "不知道 我的身材很曼妙",
-    "likes": "1770",
-    "excerpt": false,
-    "thousand": true
-   },
-   {
-    "id": "2",
-    "kind": "laugh",
     "text": "对啊，因为你刚刚张嘴了。",
     "likes": "697",
     "excerpt": false,
     "thousand": false
+   },
+   {
+    "id": "2",
+    "kind": "laugh",
+    "text": "不知道 我的身材很曼妙",
+    "likes": "1770",
+    "excerpt": false,
+    "thousand": true,
+    "discussions": "17"
    }
   ],
   "source": {
@@ -1498,22 +2007,24 @@ window.cards = [
    "saves": "2421",
    "views": null,
    "archivedLikes": false,
-   "archivedComments": false
+   "archivedComments": false,
+   "threadsReviewed": true
   }
  },
  {
   "id": "66167245000000001b01004f",
   "category": "职场",
-  "scene": "饭局上，你帮领导盛饭，他接过碗说",
+  "scene": "饭局上，你给领导盛了碗饭",
   "question": "盛这么多，喂猪呢？",
   "replies": [
    {
     "id": "1",
-    "kind": "laugh",
-    "text": "小傻瓜，就是喂你这个可爱的小猪猪呀～",
-    "likes": "2824",
-    "excerpt": true,
-    "thousand": true
+    "kind": "calm",
+    "text": "您大人有大量嘛",
+    "likes": "188",
+    "excerpt": false,
+    "thousand": false,
+    "discussions": "8"
    },
    {
     "id": "2",
@@ -1525,11 +2036,20 @@ window.cards = [
    },
    {
     "id": "3",
-    "kind": "calm",
-    "text": "您大人有大量嘛",
-    "likes": "188",
+    "kind": "laugh",
+    "text": "多吃点，快过年了",
+    "likes": "346",
     "excerpt": false,
     "thousand": false
+   },
+   {
+    "id": "4",
+    "kind": "laugh",
+    "text": "小傻瓜，就是喂你这个可爱的小猪猪呀～",
+    "likes": "2824",
+    "excerpt": true,
+    "thousand": true,
+    "discussions": "131"
    }
   ],
   "source": {
@@ -1540,7 +2060,8 @@ window.cards = [
    "saves": "1518",
    "views": null,
    "archivedLikes": false,
-   "archivedComments": false
+   "archivedComments": false,
+   "threadsReviewed": true
   }
  },
  {
@@ -1551,14 +2072,6 @@ window.cards = [
   "replies": [
    {
     "id": "1",
-    "kind": "laugh",
-    "text": "好事成双再来一个",
-    "likes": "2920",
-    "excerpt": false,
-    "thousand": true
-   },
-   {
-    "id": "2",
     "kind": "calm",
     "text": "谢谢，我会很珍惜花的",
     "likes": "1295",
@@ -1566,7 +2079,33 @@ window.cards = [
     "thousand": true
    },
    {
+    "id": "2",
+    "kind": "laugh",
+    "text": "钱财乃身外之物，但是我不介意我的身外都是你的钱财",
+    "likes": "23",
+    "excerpt": false,
+    "thousand": false
+   },
+   {
     "id": "3",
+    "kind": "laugh",
+    "text": "你的钱是我的 你的人也是我的",
+    "likes": "369",
+    "excerpt": false,
+    "thousand": false,
+    "nested": true
+   },
+   {
+    "id": "4",
+    "kind": "laugh",
+    "text": "好事成双再来一个",
+    "likes": "2952",
+    "excerpt": false,
+    "thousand": true,
+    "discussions": "30"
+   },
+   {
+    "id": "5",
     "kind": "laugh",
     "text": "谢谢老公下辈子还跟你",
     "likes": "1114",
@@ -1582,7 +2121,8 @@ window.cards = [
    "saves": "1.6万",
    "views": null,
    "archivedLikes": false,
-   "archivedComments": false
+   "archivedComments": false,
+   "threadsReviewed": true
   }
  },
  {
@@ -1593,11 +2133,30 @@ window.cards = [
   "replies": [
    {
     "id": "1",
+    "kind": "calm",
+    "text": "没有受着的义务！",
+    "likes": "26",
+    "excerpt": false,
+    "thousand": false,
+    "discussions": "4"
+   },
+   {
+    "id": "2",
+    "kind": "laugh",
+    "text": "你让我受着，我不受着，你就受着呗",
+    "likes": "13",
+    "excerpt": true,
+    "thousand": false,
+    "nested": true
+   },
+   {
+    "id": "3",
     "kind": "laugh",
     "text": "你受着我攻着呗",
     "likes": "4064",
     "excerpt": false,
-    "thousand": true
+    "thousand": true,
+    "discussions": "45"
    }
   ],
   "source": {
@@ -1608,7 +2167,8 @@ window.cards = [
    "saves": "10万+",
    "views": null,
    "archivedLikes": false,
-   "archivedComments": false
+   "archivedComments": false,
+   "threadsReviewed": true
   }
  },
  {
@@ -1623,7 +2183,17 @@ window.cards = [
     "text": "还没邀请其他人，我先确定您的时间先，您看你这边几个人？或者需要邀请谁一起我来通知他们",
     "likes": "1016",
     "excerpt": true,
-    "thousand": true
+    "thousand": true,
+    "discussions": "5"
+   },
+   {
+    "id": "2",
+    "kind": "laugh",
+    "text": "谁来你就不去了？",
+    "likes": "4",
+    "excerpt": true,
+    "thousand": false,
+    "discussions": "1"
    }
   ],
   "source": {
@@ -1634,7 +2204,8 @@ window.cards = [
    "saves": "5264",
    "views": null,
    "archivedLikes": false,
-   "archivedComments": false
+   "archivedComments": false,
+   "threadsReviewed": true
   }
  },
  {
@@ -1645,19 +2216,47 @@ window.cards = [
   "replies": [
    {
     "id": "1",
-    "kind": "laugh",
-    "text": "干嘛，要借钱啊？",
-    "likes": "3841",
+    "kind": "calm",
+    "text": "没算过反正赚的都花完了 就够自己房租吃喝",
+    "likes": "45",
     "excerpt": true,
-    "thousand": true
+    "thousand": false
    },
    {
     "id": "2",
     "kind": "calm",
+    "text": "谢谢关心 心意收到啦",
+    "likes": "963",
+    "excerpt": true,
+    "thousand": false,
+    "nested": true
+   },
+   {
+    "id": "3",
+    "kind": "laugh",
+    "text": "干嘛，要借钱啊？",
+    "likes": "3841",
+    "excerpt": true,
+    "thousand": true,
+    "discussions": "39"
+   },
+   {
+    "id": "4",
+    "kind": "laugh",
+    "text": "关心我就给我打钱，嘘寒问暖不如打笔巨款",
+    "likes": "6",
+    "excerpt": false,
+    "thousand": false,
+    "nested": true
+   },
+   {
+    "id": "5",
+    "kind": "calm",
     "text": "我不回答你会生气吗",
     "likes": "2310",
     "excerpt": true,
-    "thousand": true
+    "thousand": true,
+    "discussions": "32"
    }
   ],
   "source": {
@@ -1668,7 +2267,8 @@ window.cards = [
    "saves": "5560",
    "views": null,
    "archivedLikes": false,
-   "archivedComments": false
+   "archivedComments": false,
+   "threadsReviewed": true
   }
  },
  {
@@ -1683,7 +2283,16 @@ window.cards = [
     "text": "老了还不知道谁照顾谁呢",
     "likes": "2431",
     "excerpt": false,
-    "thousand": true
+    "thousand": true,
+    "discussions": "16"
+   },
+   {
+    "id": "2",
+    "kind": "laugh",
+    "text": "不生孩子可以安心养老，生了孩子老了可以爬起来给另外俩做饭",
+    "likes": "101",
+    "excerpt": false,
+    "thousand": false
    }
   ],
   "source": {
@@ -1694,7 +2303,8 @@ window.cards = [
    "saves": "1万",
    "views": null,
    "archivedLikes": false,
-   "archivedComments": false
+   "archivedComments": false,
+   "threadsReviewed": true
   }
  },
  {
@@ -1705,11 +2315,36 @@ window.cards = [
   "replies": [
    {
     "id": "1",
+    "kind": "calm",
+    "text": "我的想念已发货，请注意查收呀~",
+    "likes": null,
+    "excerpt": false,
+    "thousand": false
+   },
+   {
+    "id": "2",
+    "kind": "laugh",
+    "text": "嗯保持保持",
+    "likes": "1",
+    "excerpt": true,
+    "thousand": false
+   },
+   {
+    "id": "3",
+    "kind": "calm",
+    "text": "心有灵犀，你怎么知道，我想你",
+    "likes": null,
+    "excerpt": true,
+    "thousand": false
+   },
+   {
+    "id": "4",
     "kind": "laugh",
     "text": "他们几个，就你事多",
     "likes": "220",
     "excerpt": true,
-    "thousand": false
+    "thousand": false,
+    "discussions": "2"
    }
   ],
   "source": {
@@ -1720,7 +2355,8 @@ window.cards = [
    "saves": "1万",
    "views": null,
    "archivedLikes": false,
-   "archivedComments": false
+   "archivedComments": false,
+   "threadsReviewed": true
   }
  },
  {
@@ -1735,7 +2371,17 @@ window.cards = [
     "text": "狗咬我我能不急吗？我还要急着去打狂犬疫苗呢？",
     "likes": "188",
     "excerpt": true,
-    "thousand": false
+    "thousand": false,
+    "discussions": "8"
+   },
+   {
+    "id": "2",
+    "kind": "laugh",
+    "text": "你没急吧",
+    "likes": "1",
+    "excerpt": false,
+    "thousand": false,
+    "discussions": "1"
    }
   ],
   "source": {
@@ -1746,7 +2392,8 @@ window.cards = [
    "saves": "4.4万",
    "views": null,
    "archivedLikes": false,
-   "archivedComments": false
+   "archivedComments": false,
+   "threadsReviewed": true
   }
  },
  {
@@ -1757,11 +2404,28 @@ window.cards = [
   "replies": [
    {
     "id": "1",
+    "kind": "calm",
+    "text": "太辛苦了，必须让你老板给你涨工资！",
+    "likes": null,
+    "excerpt": false,
+    "thousand": false
+   },
+   {
+    "id": "2",
+    "kind": "laugh",
+    "text": "看广告给你复活",
+    "likes": null,
+    "excerpt": false,
+    "thousand": false
+   },
+   {
+    "id": "3",
     "kind": "laugh",
     "text": "人民说累了吗",
     "likes": "825",
     "excerpt": true,
-    "thousand": false
+    "thousand": false,
+    "discussions": "3"
    }
   ],
   "source": {
@@ -1772,7 +2436,8 @@ window.cards = [
    "saves": "7934",
    "views": null,
    "archivedLikes": false,
-   "archivedComments": false
+   "archivedComments": false,
+   "threadsReviewed": true
   }
  },
  {
@@ -1784,18 +2449,29 @@ window.cards = [
    {
     "id": "1",
     "kind": "laugh",
-    "text": "呦~哪里来的稀客，今儿个终于轮到我了？",
-    "likes": "1486",
+    "text": "不早了，到底什么时候在一起",
+    "likes": "920",
     "excerpt": false,
-    "thousand": true
+    "thousand": false,
+    "discussions": "31"
    },
    {
     "id": "2",
     "kind": "laugh",
-    "text": "不早了，到底什么时候在一起",
-    "likes": "920",
+    "text": "不早了，我已经插完五亩地的水稻了",
+    "likes": "47",
     "excerpt": false,
-    "thousand": false
+    "thousand": false,
+    "discussions": "2"
+   },
+   {
+    "id": "3",
+    "kind": "laugh",
+    "text": "呦~哪里来的稀客，今儿个终于轮到我了？",
+    "likes": "1486",
+    "excerpt": false,
+    "thousand": true,
+    "discussions": "20"
    }
   ],
   "source": {
@@ -1806,7 +2482,8 @@ window.cards = [
    "saves": "1.2万",
    "views": null,
    "archivedLikes": false,
-   "archivedComments": false
+   "archivedComments": false,
+   "threadsReviewed": true
   }
  },
  {
@@ -1817,11 +2494,37 @@ window.cards = [
   "replies": [
    {
     "id": "1",
+    "kind": "calm",
+    "text": "你是推荐，还是自荐",
+    "likes": "6",
+    "excerpt": false,
+    "thousand": false
+   },
+   {
+    "id": "2",
     "kind": "laugh",
     "text": "别管他们，你可以插队",
     "likes": "1288",
     "excerpt": false,
-    "thousand": true
+    "thousand": true,
+    "discussions": "30"
+   },
+   {
+    "id": "3",
+    "kind": "laugh",
+    "text": "有 但不多",
+    "likes": null,
+    "excerpt": false,
+    "thousand": false
+   },
+   {
+    "id": "4",
+    "kind": "laugh",
+    "text": "信则有不信则无",
+    "likes": null,
+    "excerpt": true,
+    "thousand": false,
+    "nested": true
    }
   ],
   "source": {
@@ -1832,7 +2535,8 @@ window.cards = [
    "saves": "5413",
    "views": null,
    "archivedLikes": false,
-   "archivedComments": false
+   "archivedComments": false,
+   "threadsReviewed": true
   }
  },
  {
@@ -1843,6 +2547,30 @@ window.cards = [
   "replies": [
    {
     "id": "1",
+    "kind": "calm",
+    "text": "先说晚安的人要明天先说早安哦～",
+    "likes": "17",
+    "excerpt": false,
+    "thousand": false
+   },
+   {
+    "id": "2",
+    "kind": "calm",
+    "text": "那意思是今天困了，明天继续想我咯",
+    "likes": "11",
+    "excerpt": false,
+    "thousand": false
+   },
+   {
+    "id": "3",
+    "kind": "laugh",
+    "text": "晚安，明早别忘了给我请安",
+    "likes": "5",
+    "excerpt": false,
+    "thousand": false
+   },
+   {
+    "id": "4",
     "kind": "laugh",
     "text": "睡吧，我跟别人聊了",
     "likes": "315",
@@ -1858,7 +2586,8 @@ window.cards = [
    "saves": "2577",
    "views": null,
    "archivedLikes": false,
-   "archivedComments": false
+   "archivedComments": false,
+   "threadsReviewed": false
   }
  },
  {
@@ -1874,6 +2603,22 @@ window.cards = [
     "likes": "838",
     "excerpt": true,
     "thousand": false
+   },
+   {
+    "id": "2",
+    "kind": "laugh",
+    "text": "你喜欢我什么，我改",
+    "likes": "1",
+    "excerpt": false,
+    "thousand": false
+   },
+   {
+    "id": "3",
+    "kind": "laugh",
+    "text": "不好意思啊，你挡到我考清华北大了！",
+    "likes": null,
+    "excerpt": true,
+    "thousand": false
    }
   ],
   "source": {
@@ -1884,7 +2629,8 @@ window.cards = [
    "saves": "1.8万",
    "views": null,
    "archivedLikes": false,
-   "archivedComments": false
+   "archivedComments": false,
+   "threadsReviewed": false
   }
  },
  {
@@ -1896,8 +2642,32 @@ window.cards = [
    {
     "id": "1",
     "kind": "laugh",
+    "text": "怀民亦未寝",
+    "likes": null,
+    "excerpt": false,
+    "thousand": false
+   },
+   {
+    "id": "2",
+    "kind": "laugh",
     "text": "啊对对对，原本快要睡着了，然后被你这个铃声吵醒了",
     "likes": "100",
+    "excerpt": false,
+    "thousand": false
+   },
+   {
+    "id": "3",
+    "kind": "laugh",
+    "text": "第二天回：刚醒！",
+    "likes": "35",
+    "excerpt": false,
+    "thousand": false
+   },
+   {
+    "id": "4",
+    "kind": "calm",
+    "text": "拍一张旁边空枕头的照片发过去，然后说，没有，因为旁边缺了点东西",
+    "likes": "3",
     "excerpt": false,
     "thousand": false
    }
@@ -1910,7 +2680,8 @@ window.cards = [
    "saves": "2640",
    "views": null,
    "archivedLikes": false,
-   "archivedComments": false
+   "archivedComments": false,
+   "threadsReviewed": false
   }
  },
  {
@@ -1937,18 +2708,18 @@ window.cards = [
    },
    {
     "id": "3",
-    "kind": "laugh",
-    "text": "我喜欢不爱搭理我的",
-    "likes": "366",
-    "excerpt": false,
-    "thousand": false
-   },
-   {
-    "id": "4",
     "kind": "calm",
     "text": "对待感情认真，专一，偏爱我，人品好，性格脾气好，情绪稳定",
     "likes": "103",
     "excerpt": true,
+    "thousand": false
+   },
+   {
+    "id": "4",
+    "kind": "laugh",
+    "text": "我喜欢的类型啊～大概是～没你不行",
+    "likes": "1",
+    "excerpt": false,
     "thousand": false
    }
   ],
@@ -1960,7 +2731,8 @@ window.cards = [
    "saves": "1.6万",
    "views": null,
    "archivedLikes": false,
-   "archivedComments": false
+   "archivedComments": false,
+   "threadsReviewed": false
   }
  },
  {
@@ -1971,6 +2743,22 @@ window.cards = [
   "replies": [
    {
     "id": "1",
+    "kind": "laugh",
+    "text": "咋的搁这买菜呢",
+    "likes": "49",
+    "excerpt": true,
+    "thousand": false
+   },
+   {
+    "id": "2",
+    "kind": "laugh",
+    "text": "健身房推销？",
+    "likes": "162",
+    "excerpt": true,
+    "thousand": false
+   },
+   {
+    "id": "3",
     "kind": "laugh",
     "text": "你有多大啊",
     "likes": "3416",
@@ -1986,7 +2774,8 @@ window.cards = [
    "saves": "1049",
    "views": null,
    "archivedLikes": false,
-   "archivedComments": false
+   "archivedComments": false,
+   "threadsReviewed": false
   }
  },
  {
@@ -1997,22 +2786,6 @@ window.cards = [
   "replies": [
    {
     "id": "1",
-    "kind": "laugh",
-    "text": "会给粉丝留言的明星不多了",
-    "likes": "322",
-    "excerpt": false,
-    "thousand": false
-   },
-   {
-    "id": "2",
-    "kind": "laugh",
-    "text": "♡亲密度₊₅+5⁺⁵",
-    "likes": "243",
-    "excerpt": false,
-    "thousand": false
-   },
-   {
-    "id": "3",
     "kind": "calm",
     "text": "宝宝呀 这是因为漂亮的眼睛看什么都漂亮",
     "likes": "235",
@@ -2020,10 +2793,34 @@ window.cards = [
     "thousand": false
    },
    {
+    "id": "2",
+    "kind": "laugh",
+    "text": "会给粉丝留言的明星不多了",
+    "likes": "322",
+    "excerpt": false,
+    "thousand": false
+   },
+   {
+    "id": "3",
+    "kind": "calm",
+    "text": "被宝宝夸了 我今天会给所有人好脸色看",
+    "likes": "78",
+    "excerpt": true,
+    "thousand": false
+   },
+   {
     "id": "4",
     "kind": "laugh",
     "text": "我本来长这样OvO 被你夸之后我变成了这样♡v♡",
     "likes": "163",
+    "excerpt": false,
+    "thousand": false
+   },
+   {
+    "id": "5",
+    "kind": "laugh",
+    "text": "♡亲密度₊₅+5⁺⁵",
+    "likes": "243",
     "excerpt": false,
     "thousand": false
    }
@@ -2036,7 +2833,8 @@ window.cards = [
    "saves": "4.6万",
    "views": null,
    "archivedLikes": false,
-   "archivedComments": false
+   "archivedComments": false,
+   "threadsReviewed": false
   }
  },
  {
@@ -2047,9 +2845,33 @@ window.cards = [
   "replies": [
    {
     "id": "1",
+    "kind": "calm",
+    "text": "问别人名字前，你是不是应该先来个自我介绍啊",
+    "likes": "5",
+    "excerpt": false,
+    "thousand": false
+   },
+   {
+    "id": "2",
     "kind": "laugh",
-    "text": "沃斯尼蝶",
-    "likes": "190",
+    "text": "咱俩还不熟，你姑且可以叫我美女",
+    "likes": "39",
+    "excerpt": false,
+    "thousand": false
+   },
+   {
+    "id": "3",
+    "kind": "laugh",
+    "text": "我告诉你名字，你会不会拿出银角大王的紫金葫芦“嗖”的一下把我收了",
+    "likes": "5",
+    "excerpt": false,
+    "thousand": false
+   },
+   {
+    "id": "4",
+    "kind": "laugh",
+    "text": "经我掐指一算今日不易透露姓名，再见",
+    "likes": "11",
     "excerpt": false,
     "thousand": false
    }
@@ -2062,7 +2884,8 @@ window.cards = [
    "saves": "2491",
    "views": null,
    "archivedLikes": false,
-   "archivedComments": false
+   "archivedComments": false,
+   "threadsReviewed": false
   }
  },
  {
@@ -2074,24 +2897,24 @@ window.cards = [
    {
     "id": "1",
     "kind": "calm",
+    "text": "哎呀这么熟了你突然客气什么",
+    "likes": null,
+    "excerpt": true,
+    "thousand": false
+   },
+   {
+    "id": "2",
+    "kind": "calm",
     "text": "没事儿",
     "likes": "1812",
     "excerpt": true,
     "thousand": true
    },
    {
-    "id": "2",
-    "kind": "calm",
-    "text": "我收到你的感谢",
-    "likes": "434",
-    "excerpt": true,
-    "thousand": false
-   },
-   {
     "id": "3",
-    "kind": "calm",
-    "text": "客气",
-    "likes": "249",
+    "kind": "laugh",
+    "text": "谢谢你谢谢我",
+    "likes": "1",
     "excerpt": true,
     "thousand": false
    }
@@ -2104,7 +2927,8 @@ window.cards = [
    "saves": "3.3万",
    "views": null,
    "archivedLikes": false,
-   "archivedComments": false
+   "archivedComments": false,
+   "threadsReviewed": false
   }
  },
  {
@@ -2115,10 +2939,26 @@ window.cards = [
   "replies": [
    {
     "id": "1",
+    "kind": "calm",
+    "text": "我要的不是你的道歉而是你的态度你懂吗",
+    "likes": "3",
+    "excerpt": false,
+    "thousand": false
+   },
+   {
+    "id": "2",
     "kind": "laugh",
     "text": "对不起的事情都做了，对不起就不用说了",
     "likes": "148",
     "excerpt": false,
+    "thousand": false
+   },
+   {
+    "id": "3",
+    "kind": "calm",
+    "text": "我不接受谢谢",
+    "likes": "1",
+    "excerpt": true,
     "thousand": false
    }
   ],
@@ -2130,7 +2970,8 @@ window.cards = [
    "saves": "3731",
    "views": null,
    "archivedLikes": false,
-   "archivedComments": false
+   "archivedComments": false,
+   "threadsReviewed": false
   }
  },
  {
@@ -2141,17 +2982,17 @@ window.cards = [
   "replies": [
    {
     "id": "1",
-    "kind": "laugh",
-    "text": "不辛苦命苦",
-    "likes": "3万",
+    "kind": "calm",
+    "text": "没事，老板能看到我的努力就够了",
+    "likes": "7",
     "excerpt": false,
-    "thousand": true
+    "thousand": false
    },
    {
     "id": "2",
     "kind": "laugh",
-    "text": "没事 我活该",
-    "likes": "2.2万",
+    "text": "不辛苦命苦",
+    "likes": "3万",
     "excerpt": false,
     "thousand": true
    },
@@ -2180,7 +3021,8 @@ window.cards = [
    "saves": "8.5万",
    "views": null,
    "archivedLikes": false,
-   "archivedComments": false
+   "archivedComments": false,
+   "threadsReviewed": false
   }
  },
  {
@@ -2196,6 +3038,22 @@ window.cards = [
     "likes": "157",
     "excerpt": true,
     "thousand": false
+   },
+   {
+    "id": "2",
+    "kind": "laugh",
+    "text": "谢谢宝宝⌯>ᴗo⌯ಣ(滑铲)(单膝跪) (叼玫瑰花)",
+    "likes": "1",
+    "excerpt": false,
+    "thousand": false
+   },
+   {
+    "id": "3",
+    "kind": "calm",
+    "text": "谢谢你呀◕ᴗ< .ᐟ",
+    "likes": "5",
+    "excerpt": false,
+    "thousand": false
    }
   ],
   "source": {
@@ -2206,7 +3064,8 @@ window.cards = [
    "saves": "1312",
    "views": null,
    "archivedLikes": false,
-   "archivedComments": false
+   "archivedComments": false,
+   "threadsReviewed": false
   }
  },
  {
@@ -2217,17 +3076,17 @@ window.cards = [
   "replies": [
    {
     "id": "1",
-    "kind": "laugh",
-    "text": "感谢你，你还是第一个觉得我有钱能借的",
-    "likes": "1万",
+    "kind": "calm",
+    "text": "我从来不借钱给别人，无论是谁",
+    "likes": "1984",
     "excerpt": true,
     "thousand": true
    },
    {
     "id": "2",
-    "kind": "calm",
-    "text": "我从来不借钱给别人，无论是谁",
-    "likes": "1984",
+    "kind": "laugh",
+    "text": "感谢你，你还是第一个觉得我有钱能借的",
+    "likes": "1万",
     "excerpt": true,
     "thousand": true
    }
@@ -2240,7 +3099,8 @@ window.cards = [
    "saves": "3.1万",
    "views": null,
    "archivedLikes": false,
-   "archivedComments": false
+   "archivedComments": false,
+   "threadsReviewed": false
   }
  },
  {
@@ -2256,6 +3116,14 @@ window.cards = [
     "likes": "1.5万",
     "excerpt": true,
     "thousand": true
+   },
+   {
+    "id": "2",
+    "kind": "calm",
+    "text": "我太忙了，忙完再回你。",
+    "likes": "436",
+    "excerpt": true,
+    "thousand": false
    }
   ],
   "source": {
@@ -2266,13 +3134,14 @@ window.cards = [
    "saves": "2.3万",
    "views": null,
    "archivedLikes": false,
-   "archivedComments": false
+   "archivedComments": false,
+   "threadsReviewed": false
   }
  },
  {
   "id": "64f72f42000000001f005465",
   "category": "职场",
-  "scene": "同事盯上了你的车，评论区有人遇到这样的邀约",
+  "scene": "同事想搭你的车，开口约你",
   "question": "我们周末一起去玩吧，你有车。",
   "replies": [
    {
@@ -2292,7 +3161,8 @@ window.cards = [
    "saves": "1.5万",
    "views": null,
    "archivedLikes": false,
-   "archivedComments": false
+   "archivedComments": false,
+   "threadsReviewed": false
   }
  },
  {
@@ -2316,6 +3186,14 @@ window.cards = [
     "likes": "2097",
     "excerpt": true,
     "thousand": true
+   },
+   {
+    "id": "3",
+    "kind": "calm",
+    "text": "喔喔，要等等。还在忙，迟点找您。",
+    "likes": null,
+    "excerpt": true,
+    "thousand": false
    }
   ],
   "source": {
@@ -2326,13 +3204,14 @@ window.cards = [
    "saves": "1612",
    "views": null,
    "archivedLikes": false,
-   "archivedComments": false
+   "archivedComments": false,
+   "threadsReviewed": false
   }
  },
  {
   "id": "67515596000000000202ae73",
   "category": "职场",
-  "scene": "领导转来 50 元，说剩下的钱请你喝咖啡",
+  "scene": "领导给你 50 元，余钱请你喝咖啡",
   "question": "从明天开始帮我带一周的早饭吧。",
   "replies": [
    {
@@ -2346,16 +3225,24 @@ window.cards = [
    {
     "id": "2",
     "kind": "laugh",
+    "text": "50一顿太多了领导，二十就行",
+    "likes": "1.4万",
+    "excerpt": true,
+    "thousand": true
+   },
+   {
+    "id": "3",
+    "kind": "laugh",
     "text": "谢谢领导，我今天已经买咖啡了，35块钱，就当是您请的，剩下的我每天给你带一个鸡蛋",
     "likes": "2.2万",
     "excerpt": false,
     "thousand": true
    },
    {
-    "id": "3",
+    "id": "4",
     "kind": "laugh",
-    "text": "50一顿太多了领导，二十就行",
-    "likes": "1.4万",
+    "text": "咖啡钱收到了 早饭钱呢？",
+    "likes": "3401",
     "excerpt": true,
     "thousand": true
    }
@@ -2368,13 +3255,14 @@ window.cards = [
    "saves": "2366",
    "views": null,
    "archivedLikes": false,
-   "archivedComments": false
+   "archivedComments": false,
+   "threadsReviewed": false
   }
  },
  {
   "id": "67c8822b000000000e006a9e",
   "category": "回怼",
-  "scene": "公司提出共渡难关，要求下班时间从六点推迟到八点",
+  "scene": "公司想把下班时间从六点推到八点",
   "question": "公司亏损，大家一起承担一下？",
   "replies": [
    {
@@ -2402,7 +3290,8 @@ window.cards = [
    "saves": "4029",
    "views": null,
    "archivedLikes": false,
-   "archivedComments": false
+   "archivedComments": false,
+   "threadsReviewed": false
   }
  },
  {
@@ -2436,7 +3325,8 @@ window.cards = [
    "saves": "1900",
    "views": null,
    "archivedLikes": false,
-   "archivedComments": false
+   "archivedComments": false,
+   "threadsReviewed": false
   }
  },
  {
@@ -2462,7 +3352,8 @@ window.cards = [
    "saves": "7176",
    "views": null,
    "archivedLikes": false,
-   "archivedComments": false
+   "archivedComments": false,
+   "threadsReviewed": false
   }
  },
  {
@@ -2473,9 +3364,9 @@ window.cards = [
   "replies": [
    {
     "id": "1",
-    "kind": "laugh",
-    "text": "只要给够加班费。当牛做马无所谓",
-    "likes": "211",
+    "kind": "calm",
+    "text": "加班可以，免费加班不行",
+    "likes": null,
     "excerpt": false,
     "thousand": false
    },
@@ -2485,6 +3376,22 @@ window.cards = [
     "text": "你能接受不加班的同事吗？",
     "likes": "204",
     "excerpt": true,
+    "thousand": false
+   },
+   {
+    "id": "3",
+    "kind": "laugh",
+    "text": "只要给够加班费。当牛做马无所谓",
+    "likes": "211",
+    "excerpt": false,
+    "thousand": false
+   },
+   {
+    "id": "4",
+    "kind": "laugh",
+    "text": "你能接受我早退吗",
+    "likes": null,
+    "excerpt": false,
     "thousand": false
    }
   ],
@@ -2496,7 +3403,8 @@ window.cards = [
    "saves": "5916",
    "views": null,
    "archivedLikes": false,
-   "archivedComments": false
+   "archivedComments": false,
+   "threadsReviewed": false
   }
  },
  {
@@ -2522,7 +3430,8 @@ window.cards = [
    "saves": "3万",
    "views": null,
    "archivedLikes": false,
-   "archivedComments": false
+   "archivedComments": false,
+   "threadsReviewed": false
   }
  },
  {
@@ -2535,6 +3444,14 @@ window.cards = [
     "id": "1",
     "kind": "calm",
     "text": "我想先了解一下，公司对这个岗位的应届生通常有固定的薪资结构吗？",
+    "likes": "8",
+    "excerpt": true,
+    "thousand": false
+   },
+   {
+    "id": "2",
+    "kind": "calm",
+    "text": "根据我对市场行情的了解，以及我在实习期间的项目经验，结合咱们公司所在的行业水平，我的期望薪资范围是 10k-12k 每月。",
     "likes": "134",
     "excerpt": true,
     "thousand": false
@@ -2548,7 +3465,8 @@ window.cards = [
    "saves": "6854",
    "views": null,
    "archivedLikes": false,
-   "archivedComments": false
+   "archivedComments": false,
+   "threadsReviewed": false
   }
  },
  {
@@ -2568,6 +3486,14 @@ window.cards = [
    {
     "id": "2",
     "kind": "calm",
+    "text": "我尝试过和你接触，但接触下来还是没有感觉，感情不能勉强。",
+    "likes": "132",
+    "excerpt": true,
+    "thousand": false
+   },
+   {
+    "id": "3",
+    "kind": "calm",
     "text": "但我没有想要继续发展的想法，我觉得还是说清楚比较好，希望你能理解，祝你早日找到对的人",
     "likes": "249",
     "excerpt": true,
@@ -2582,7 +3508,8 @@ window.cards = [
    "saves": "8416",
    "views": null,
    "archivedLikes": false,
-   "archivedComments": false
+   "archivedComments": false,
+   "threadsReviewed": false
   }
  },
  {
@@ -2608,7 +3535,8 @@ window.cards = [
    "saves": "3.4万",
    "views": null,
    "archivedLikes": false,
-   "archivedComments": false
+   "archivedComments": false,
+   "threadsReviewed": false
   }
  },
  {
@@ -2619,26 +3547,34 @@ window.cards = [
   "replies": [
    {
     "id": "1",
-    "kind": "laugh",
-    "text": "反正你不是第一个，想不想成为最后一个要看你本事了",
-    "likes": "4746",
-    "excerpt": false,
+    "kind": "calm",
+    "text": "你是想知道一个数字还是想了解我的过去",
+    "likes": "2086",
+    "excerpt": true,
     "thousand": true
    },
    {
     "id": "2",
     "kind": "laugh",
-    "text": "社会上的事儿少打听",
-    "likes": "3684",
+    "text": "你是初恋 其他都是排练.",
+    "likes": "2",
     "excerpt": false,
-    "thousand": true
+    "thousand": false
    },
    {
     "id": "3",
-    "kind": "calm",
-    "text": "你是想知道一个数字还是想了解我的过去",
-    "likes": "2086",
-    "excerpt": true,
+    "kind": "laugh",
+    "text": "你希望有几段？我给你编",
+    "likes": "38",
+    "excerpt": false,
+    "thousand": false
+   },
+   {
+    "id": "4",
+    "kind": "laugh",
+    "text": "反正你不是第一个，想不想成为最后一个要看你本事了",
+    "likes": "4746",
+    "excerpt": false,
     "thousand": true
    }
   ],
@@ -2650,7 +3586,8 @@ window.cards = [
    "saves": "2.5万",
    "views": null,
    "archivedLikes": false,
-   "archivedComments": false
+   "archivedComments": false,
+   "threadsReviewed": false
   }
  },
  {
@@ -2666,6 +3603,30 @@ window.cards = [
     "likes": "1747",
     "excerpt": false,
     "thousand": true
+   },
+   {
+    "id": "2",
+    "kind": "laugh",
+    "text": "没办法 眼光太高了 一般的我看不上",
+    "likes": null,
+    "excerpt": true,
+    "thousand": false
+   },
+   {
+    "id": "3",
+    "kind": "calm",
+    "text": "心动是事发突然到日渐加深",
+    "likes": "1",
+    "excerpt": false,
+    "thousand": false
+   },
+   {
+    "id": "4",
+    "kind": "laugh",
+    "text": "那是你的福分，哪来那么多为什么",
+    "likes": "42",
+    "excerpt": false,
+    "thousand": false
    }
   ],
   "source": {
@@ -2676,7 +3637,8 @@ window.cards = [
    "saves": "2万",
    "views": null,
    "archivedLikes": false,
-   "archivedComments": false
+   "archivedComments": false,
+   "threadsReviewed": false
   }
  },
  {
@@ -2688,10 +3650,10 @@ window.cards = [
    {
     "id": "1",
     "kind": "laugh",
-    "text": "你们几个当中你是最不安分的一个。",
-    "likes": "3987",
+    "text": "撤回去，换我说",
+    "likes": "611",
     "excerpt": false,
-    "thousand": true
+    "thousand": false
    },
    {
     "id": "2",
@@ -2704,26 +3666,26 @@ window.cards = [
    {
     "id": "3",
     "kind": "laugh",
-    "text": "你怎么也要分",
-    "likes": "2276",
-    "excerpt": false,
-    "thousand": true
-   },
-   {
-    "id": "4",
-    "kind": "laugh",
     "text": "明天分行吗，今天刚分一个，让我缓一缓",
     "likes": "1988",
     "excerpt": false,
     "thousand": true
    },
    {
-    "id": "5",
+    "id": "4",
     "kind": "laugh",
-    "text": "撤回去，换我说",
-    "likes": "611",
+    "text": "早说嘛，害我憋了那么久",
+    "likes": null,
     "excerpt": false,
     "thousand": false
+   },
+   {
+    "id": "5",
+    "kind": "laugh",
+    "text": "你们几个当中你是最不安分的一个。",
+    "likes": "3987",
+    "excerpt": false,
+    "thousand": true
    }
   ],
   "source": {
@@ -2734,7 +3696,8 @@ window.cards = [
    "saves": "1022",
    "views": null,
    "archivedLikes": false,
-   "archivedComments": false
+   "archivedComments": false,
+   "threadsReviewed": false
   }
  },
  {
@@ -2745,11 +3708,11 @@ window.cards = [
   "replies": [
    {
     "id": "1",
-    "kind": "laugh",
-    "text": "画饼的时候刷点酱谢谢",
-    "likes": "1784",
+    "kind": "calm",
+    "text": "我谢谢你，一起努力吧",
+    "likes": "5",
     "excerpt": false,
-    "thousand": true
+    "thousand": false
    },
    {
     "id": "2",
@@ -2761,10 +3724,26 @@ window.cards = [
    },
    {
     "id": "3",
+    "kind": "laugh",
+    "text": "画饼的时候刷点酱谢谢",
+    "likes": "1784",
+    "excerpt": false,
+    "thousand": true
+   },
+   {
+    "id": "4",
     "kind": "calm",
     "text": "认识你之前我自立自强，怎么遇见你之后我就不能吗？",
     "likes": "322",
     "excerpt": true,
+    "thousand": false
+   },
+   {
+    "id": "5",
+    "kind": "laugh",
+    "text": "圈养吗？还是拿鱼缸养？",
+    "likes": "3",
+    "excerpt": false,
     "thousand": false
    }
   ],
@@ -2776,33 +3755,18 @@ window.cards = [
    "saves": "8428",
    "views": null,
    "archivedLikes": false,
-   "archivedComments": false
+   "archivedComments": false,
+   "threadsReviewed": false
   }
  },
  {
   "id": "6788dad00000000021001b0b",
   "category": "职场",
-  "scene": "你是新调来的班主任，家长发来长消息批评你的做法",
+  "scene": "你刚接班，家长发长消息批评你",
   "question": "无意冒犯，只是客观建议。",
   "replies": [
    {
     "id": "1",
-    "kind": "calm",
-    "text": "感谢你提的建议。你是一个认真负责的家长。给你点赞。",
-    "likes": "6068",
-    "excerpt": false,
-    "thousand": true
-   },
-   {
-    "id": "2",
-    "kind": "laugh",
-    "text": "还是你懂教育",
-    "likes": "2162",
-    "excerpt": true,
-    "thousand": true
-   },
-   {
-    "id": "3",
     "kind": "calm",
     "text": "好的",
     "likes": "1215",
@@ -2810,7 +3774,15 @@ window.cards = [
     "thousand": true
    },
    {
-    "id": "4",
+    "id": "2",
+    "kind": "calm",
+    "text": "感谢你提的建议。你是一个认真负责的家长。给你点赞。",
+    "likes": "6068",
+    "excerpt": false,
+    "thousand": true
+   },
+   {
+    "id": "3",
     "kind": "laugh",
     "text": "收到，领导",
     "likes": "185",
@@ -2826,17 +3798,26 @@ window.cards = [
    "saves": "1018",
    "views": null,
    "archivedLikes": false,
-   "archivedComments": false
+   "archivedComments": false,
+   "threadsReviewed": false
   }
  },
  {
   "id": "6864c475000000001001079b",
   "category": "职场",
-  "scene": "你在班级群里表扬满分学生，一位家长提出异议",
+  "scene": "你在群里表扬满分学生，家长问",
   "question": "怎么只表扬优秀生？也要多关注后进生。",
   "replies": [
    {
     "id": "1",
+    "kind": "calm",
+    "text": "孩子不能被定义，更不应该被贴标签，我们班里每一位孩子大家都是努力进步发展中的孩子！",
+    "likes": "383",
+    "excerpt": true,
+    "thousand": false
+   },
+   {
+    "id": "2",
     "kind": "calm",
     "text": "作为老师，我希望此次获奖的同学勿骄傲，今后的学习能更上一层楼；此次未获奖的同学也勿灰心，向获奖的同学看齐，学习上能更进一步。",
     "likes": "6522",
@@ -2844,10 +3825,10 @@ window.cards = [
     "thousand": true
    },
    {
-    "id": "2",
+    "id": "3",
     "kind": "calm",
-    "text": "孩子不能被定义，更不应该被贴标签，我们班里每一位孩子大家都是努力进步发展中的孩子！",
-    "likes": "383",
+    "text": "家长们，我就这个意思，谁都不是天生的优秀，一起努力，多关注孩子",
+    "likes": "26",
     "excerpt": true,
     "thousand": false
    }
@@ -2860,7 +3841,8 @@ window.cards = [
    "saves": "1487",
    "views": null,
    "archivedLikes": false,
-   "archivedComments": false
+   "archivedComments": false,
+   "threadsReviewed": false
   }
  },
  {
@@ -2871,6 +3853,38 @@ window.cards = [
   "replies": [
    {
     "id": "1",
+    "kind": "calm",
+    "text": "累坏了没，需不需要一个爱的抱抱",
+    "likes": "5",
+    "excerpt": false,
+    "thousand": false
+   },
+   {
+    "id": "2",
+    "kind": "laugh",
+    "text": "帅气的你已经下班 漂亮的我还在加班",
+    "likes": "3",
+    "excerpt": false,
+    "thousand": false
+   },
+   {
+    "id": "3",
+    "kind": "calm",
+    "text": "你老板可算把你还我了",
+    "likes": "1",
+    "excerpt": true,
+    "thousand": false
+   },
+   {
+    "id": "4",
+    "kind": "laugh",
+    "text": "那现在是甜甜腻歪的时间啦 请问客官想要那种甜度 五分糖还是全糖",
+    "likes": "1",
+    "excerpt": false,
+    "thousand": false
+   },
+   {
+    "id": "5",
     "kind": "laugh",
     "text": "牛马归栏",
     "likes": "417",
@@ -2886,7 +3900,8 @@ window.cards = [
    "saves": "7877",
    "views": null,
    "archivedLikes": false,
-   "archivedComments": false
+   "archivedComments": false,
+   "threadsReviewed": false
   }
  },
  {
@@ -2912,13 +3927,14 @@ window.cards = [
    "saves": "5608",
    "views": null,
    "archivedLikes": false,
-   "archivedComments": false
+   "archivedComments": false,
+   "threadsReviewed": false
   }
  },
  {
   "id": "69facd95000000003502676e",
   "category": "职场",
-  "scene": "饭局上你感谢领导照顾，他客气地推辞",
+  "scene": "你感谢领导照顾，他却摆摆手",
   "question": "怎么把谢意说得更具体？",
   "replies": [
    {
@@ -2931,9 +3947,25 @@ window.cards = [
    },
    {
     "id": "2",
+    "kind": "laugh",
+    "text": "我还没说领导是谁啊",
+    "likes": null,
+    "excerpt": false,
+    "thousand": false
+   },
+   {
+    "id": "3",
     "kind": "calm",
     "text": "一言一行皆是指引，一举一动皆是榜样",
     "likes": "844",
+    "excerpt": false,
+    "thousand": false
+   },
+   {
+    "id": "4",
+    "kind": "laugh",
+    "text": "哈哈哈那我收回这句感谢",
+    "likes": null,
     "excerpt": false,
     "thousand": false
    }
@@ -2946,25 +3978,34 @@ window.cards = [
    "saves": "1069",
    "views": null,
    "archivedLikes": false,
-   "archivedComments": false
+   "archivedComments": false,
+   "threadsReviewed": false
   }
  },
  {
   "id": "646f3e160000000013014ea5",
   "category": "回怼",
-  "scene": "有人拿你的香味开玩笑，扯到了蝴蝶",
+  "scene": "有人说你闻起来像蝴蝶",
   "question": "被这样调侃，怎么接？",
   "replies": [
    {
     "id": "1",
-    "kind": "laugh",
-    "text": "你是属狗的嘛，鼻子这么灵",
-    "likes": "3010",
-    "excerpt": true,
-    "thousand": true
+    "kind": "calm",
+    "text": "多亏了我们公司，我才能破茧而出啊",
+    "likes": "12",
+    "excerpt": false,
+    "thousand": false
    },
    {
     "id": "2",
+    "kind": "laugh",
+    "text": "蝴蝶是什么味道， 我真没闻过",
+    "likes": "1",
+    "excerpt": true,
+    "thousand": false
+   },
+   {
+    "id": "3",
     "kind": "laugh",
     "text": "对啊 因为我是你蝶",
     "likes": "396",
@@ -2980,7 +4021,8 @@ window.cards = [
    "saves": "2209",
    "views": null,
    "archivedLikes": false,
-   "archivedComments": false
+   "archivedComments": false,
+   "threadsReviewed": false
   }
  },
  {
@@ -2992,10 +4034,10 @@ window.cards = [
    {
     "id": "1",
     "kind": "laugh",
-    "text": "姐姐你嘴巴好臭，离我远点",
-    "likes": "2040",
+    "text": "你牙上有菜",
+    "likes": "386",
     "excerpt": true,
-    "thousand": true
+    "thousand": false
    },
    {
     "id": "2",
@@ -3008,9 +4050,9 @@ window.cards = [
    {
     "id": "3",
     "kind": "laugh",
-    "text": "你牙上有菜",
-    "likes": "386",
-    "excerpt": true,
+    "text": "那咋了",
+    "likes": "1",
+    "excerpt": false,
     "thousand": false
    }
   ],
@@ -3022,13 +4064,14 @@ window.cards = [
    "saves": "1063",
    "views": null,
    "archivedLikes": false,
-   "archivedComments": false
+   "archivedComments": false,
+   "threadsReviewed": false
   }
  },
  {
   "id": "65e6f26b0000000003035e60",
   "category": "职场",
-  "scene": "答应清早送领导去机场，上车时递上一杯热饮",
+  "scene": "清早送领导去机场，你递上热饮",
   "question": "怎么招呼一句，让对方安心休息？",
   "replies": [
    {
@@ -3038,6 +4081,14 @@ window.cards = [
     "likes": "493",
     "excerpt": true,
     "thousand": false
+   },
+   {
+    "id": "2",
+    "kind": "calm",
+    "text": "领导 你稍微穿厚些",
+    "likes": "2376",
+    "excerpt": false,
+    "thousand": true
    }
   ],
   "source": {
@@ -3048,7 +4099,8 @@ window.cards = [
    "saves": "1159",
    "views": null,
    "archivedLikes": false,
-   "archivedComments": false
+   "archivedComments": false,
+   "threadsReviewed": false
   }
  },
  {
@@ -3074,7 +4126,8 @@ window.cards = [
    "saves": "4404",
    "views": null,
    "archivedLikes": false,
-   "archivedComments": false
+   "archivedComments": false,
+   "threadsReviewed": false
   }
  },
  {
@@ -3090,6 +4143,14 @@ window.cards = [
     "likes": "248",
     "excerpt": true,
     "thousand": false
+   },
+   {
+    "id": "2",
+    "kind": "calm",
+    "text": "改天能吃饭咱们再聚",
+    "likes": null,
+    "excerpt": true,
+    "thousand": false
    }
   ],
   "source": {
@@ -3100,7 +4161,8 @@ window.cards = [
    "saves": "1185",
    "views": null,
    "archivedLikes": false,
-   "archivedComments": false
+   "archivedComments": false,
+   "threadsReviewed": false
   }
  },
  {
@@ -3116,6 +4178,14 @@ window.cards = [
     "likes": "2365",
     "excerpt": true,
     "thousand": true
+   },
+   {
+    "id": "2",
+    "kind": "laugh",
+    "text": "我会复活",
+    "likes": null,
+    "excerpt": false,
+    "thousand": false
    }
   ],
   "source": {
@@ -3126,13 +4196,14 @@ window.cards = [
    "saves": "1999",
    "views": null,
    "archivedLikes": false,
-   "archivedComments": false
+   "archivedComments": false,
+   "threadsReviewed": false
   }
  },
  {
   "id": "678a1cd1000000000a006cbb",
   "category": "恋爱",
-  "scene": "对方早上七点多发来早安，你快到中午才看到",
+  "scene": "早上七点的消息，你快中午才看到",
   "question": "隔了半天，怎么回早安？",
   "replies": [
    {
@@ -3140,6 +4211,14 @@ window.cards = [
     "kind": "laugh",
     "text": "午安",
     "likes": "130",
+    "excerpt": true,
+    "thousand": false
+   },
+   {
+    "id": "2",
+    "kind": "laugh",
+    "text": "感谢老铁送来的早安",
+    "likes": null,
     "excerpt": true,
     "thousand": false
    }
@@ -3152,7 +4231,8 @@ window.cards = [
    "saves": "3186",
    "views": null,
    "archivedLikes": false,
-   "archivedComments": false
+   "archivedComments": false,
+   "threadsReviewed": false
   }
  },
  {
@@ -3163,6 +4243,30 @@ window.cards = [
   "replies": [
    {
     "id": "1",
+    "kind": "calm",
+    "text": "谢谢，你有一双发现美的眼睛哦",
+    "likes": null,
+    "excerpt": true,
+    "thousand": false
+   },
+   {
+    "id": "2",
+    "kind": "calm",
+    "text": "你喜欢我的样子，那你喜欢我嘛",
+    "likes": null,
+    "excerpt": false,
+    "thousand": false
+   },
+   {
+    "id": "3",
+    "kind": "laugh",
+    "text": "谢谢啊 爱上了就直接说",
+    "likes": "2",
+    "excerpt": true,
+    "thousand": false
+   },
+   {
+    "id": "4",
     "kind": "laugh",
     "text": "那必须的！",
     "likes": "105",
@@ -3178,7 +4282,8 @@ window.cards = [
    "saves": "3578",
    "views": null,
    "archivedLikes": false,
-   "archivedComments": false
+   "archivedComments": false,
+   "threadsReviewed": false
   }
  },
  {
@@ -3194,6 +4299,14 @@ window.cards = [
     "likes": "389",
     "excerpt": false,
     "thousand": false
+   },
+   {
+    "id": "2",
+    "kind": "calm",
+    "text": "你开口很难 我拒绝也很难",
+    "likes": null,
+    "excerpt": true,
+    "thousand": false
    }
   ],
   "source": {
@@ -3204,7 +4317,8 @@ window.cards = [
    "saves": "2734",
    "views": null,
    "archivedLikes": false,
-   "archivedComments": false
+   "archivedComments": false,
+   "threadsReviewed": false
   }
  },
  {
@@ -3230,13 +4344,14 @@ window.cards = [
    "saves": "4万",
    "views": null,
    "archivedLikes": false,
-   "archivedComments": false
+   "archivedComments": false,
+   "threadsReviewed": false
   }
  },
  {
   "id": "68e6d4630000000004002fb0",
   "category": "日常",
-  "scene": "朋友理性地接受了分手，心里还是很难过",
+  "scene": "朋友理智地分了手，心里还很难过",
   "question": "怎么安慰刚分手的朋友？",
   "replies": [
    {
@@ -3256,13 +4371,14 @@ window.cards = [
    "saves": "1184",
    "views": null,
    "archivedLikes": false,
-   "archivedComments": false
+   "archivedComments": false,
+   "threadsReviewed": false
   }
  },
  {
   "id": "62ef81e70000000012037cb7",
   "category": "恋爱",
-  "scene": "相亲对象说要负担你的生活费，让你开价",
+  "scene": "相亲对象要负担生活费，让你开价",
   "question": "你说个数，只要我有。",
   "replies": [
    {
@@ -3270,6 +4386,22 @@ window.cards = [
     "kind": "calm",
     "text": "你觉得多少能养得起我",
     "likes": "528",
+    "excerpt": true,
+    "thousand": false
+   },
+   {
+    "id": "2",
+    "kind": "calm",
+    "text": "带我吃饭就行了",
+    "likes": "13",
+    "excerpt": true,
+    "thousand": false
+   },
+   {
+    "id": "3",
+    "kind": "laugh",
+    "text": "不用，我自己会捡垃圾",
+    "likes": "15",
     "excerpt": true,
     "thousand": false
    }
@@ -3282,7 +4414,63 @@ window.cards = [
    "saves": "9953",
    "views": null,
    "archivedLikes": false,
-   "archivedComments": false
+   "archivedComments": false,
+   "threadsReviewed": false
+  }
+ },
+ {
+  "id": "6b090a090000000024031f7f",
+  "category": "职场",
+  "scene": "饭局上，领导拿年龄跟你们比",
+  "question": "我都老了，不像你们这么年轻。",
+  "replies": [
+   {
+    "id": "1",
+    "kind": "calm",
+    "text": "等我们到您这个年纪能有您一半的眼光和水平我们也就满足了",
+    "likes": "3087",
+    "excerpt": true,
+    "thousand": true,
+    "discussions": "45"
+   },
+   {
+    "id": "2",
+    "kind": "laugh",
+    "text": "您体验过年轻 但是我没体验过当领导",
+    "likes": "477",
+    "excerpt": false,
+    "thousand": false,
+    "discussions": "12"
+   },
+   {
+    "id": "3",
+    "kind": "calm",
+    "text": "年龄只是数字，经验才是财富",
+    "likes": "3993",
+    "excerpt": true,
+    "thousand": true,
+    "discussions": "54"
+   },
+   {
+    "id": "4",
+    "kind": "laugh",
+    "text": "您一点也不老，和我们比您还嫩点",
+    "likes": "4336",
+    "excerpt": false,
+    "thousand": true,
+    "discussions": "137"
+   }
+  ],
+  "source": {
+   "url": "https://www.xiaohongshu.com/explore/6b090a090000000024031f7f",
+   "title": "抽象➕顶级 你想怎么回？",
+   "date": "2026-12-26",
+   "likes": "4250",
+   "saves": "2246",
+   "views": null,
+   "archivedLikes": false,
+   "archivedComments": false,
+   "threadsReviewed": true
   }
  }
 ];

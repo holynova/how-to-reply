@@ -29,23 +29,24 @@
     stats[high?'highAnswers':'answers']+=replies.length
     const test=(ok,name)=>check(ok,(high?'high':'all')+(idx+1)+' '+name)
     test(navigation().every((y,i)=>y===baseline[i]),'navigation moved')
-    for(const btn of all('.expand'))btn.click()
+    test(!one('#line span,#line br,.answers [hidden],.expand'),'forced break or hidden reply')
     settle()
-    test(navigation().every((y,i)=>y===baseline[i]),'navigation moved on expand')
+    test(navigation().every((y,i)=>y===baseline[i]),'navigation moved on render')
     test(one('#index').textContent===String(idx+1).padStart(2,'0')+' / '+cards.length,'counter')
     test(one('#line').textContent==='“'+c.question+'”'&&one('#scene').textContent===c.scene,'question')
     test(one('#source').href===c.source.url,'url')
     test(one('#postLikes').textContent===c.source.likes && one('#postSaves').textContent===c.source.saves && one('.post-stats').textContent.includes('浏览未显示'),'post')
     test(all('.answers p').length===replies.length,'count')
-    for(const kind of ['calm','laugh']){
-      const target=replies.filter(r=>r.kind===kind)
-      const lines=all('.'+kind+' p'), likes=all('.'+kind+' .likes'), buttons=all('.'+kind+' button:not(.expand)')
-      test(target.length===lines.length&&lines.length===buttons.length,'lines')
-      for(const [k,r] of target.entries()){
-        test(lines[k].textContent===r.text&&likes[k].textContent===r.likes&&lines[k].offsetHeight>0,'answer')
-        buttons[k].click()
-        test(copies.at(-1)===r.text,'copy')
-      }
+    test(one('#replyCount').textContent===replies.length+' 条回复','reply count')
+    for(const [k,entry] of replies.entries()){
+      const row=all('.answer')[k]
+      const line=row.querySelector('p')
+      test(row.classList.contains(entry.kind)&&line.textContent===entry.text&&line.offsetHeight>0,'editorial order')
+      test((row.querySelector('.likes')?.textContent??null)===entry.likes,'likes')
+      test(row.querySelector('.discussion')?.textContent===entry.discussions,'discussions')
+      test(!!row.querySelector('.nested')===!!entry.nested,'source level')
+      row.querySelector('button').click()
+      test(copies.at(-1)===entry.text,'copy')
     }
     test(document.documentElement.scrollWidth<=innerWidth,'page')
     for(const el of all('header,#topics,.post-stats,.row,.controls,footer,.answer p')){
@@ -56,7 +57,7 @@
     for(const el of all('#scene,#line')){
       const r=document.createRange()
       r.selectNodeContents(el)
-      test(!Array.from(r.getClientRects()).some(b=>b.right>duck.left+1&&b.bottom>duck.top),'duck')
+      test(!Array.from(r.getClientRects()).some(b=>b.right>duck.left+1&&b.left<duck.right&&b.bottom>duck.top&&b.top<duck.bottom-1),'duck')
     }
     click('#forward')
    }
@@ -79,7 +80,7 @@
   click('#find');search('背锅')
   check(one('#matches small')?.textContent.includes('背锅'),'hit')
   click('#matches button')
-  check(all('.extra p').some(p=>p.textContent.includes('背锅')&&p.offsetHeight>0),'show more')
+  check(all('.answer p.match').some(p=>p.textContent.includes('背锅')&&p.offsetHeight>0),'search target')
   check(rect('.answer .match').bottom<=rect('.controls').top,'search result obscured')
   click('#catalog')
   if (window.reading.length) {

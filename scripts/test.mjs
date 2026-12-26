@@ -20,7 +20,8 @@ const verify=readFileSync('scripts/verify.js','utf8')
 function checkCardPositions(){
   const one=selector=>document.querySelector(selector)
   const anchors=['#index','#scene','#line','.duck','.post-stats','.post-stats span:nth-of-type(2)',
-    '.answers > :first-child','.primary .actions button:last-child','.answers > :nth-child(2)','footer','#forward']
+    '.answers','.answer:first-child','.answer:first-child button','.answer:first-child p',
+    '#back','#random','#forward']
   const positions=()=>anchors.map(s=>one(s).getBoundingClientRect())
   const initial=positions()
   const problems=new Set()
@@ -59,7 +60,9 @@ try {
     Object.defineProperty(navigator,'canShare',{configurable:true,value:()=>false})
     const putText=CanvasRenderingContext2D.prototype.fillText
     window.overruns=[]
+    window.renderedReplies=0
     CanvasRenderingContext2D.prototype.fillText=function(s,x,y,...args){
+      if(/^(Tactful|Playful|高情商回复|搞笑神回复)/.test(s)&&this.font.includes('41px'))window.renderedReplies++
       const width=this.measureText(s).width
       if((this.textAlign==='right'?x-width<0:x+width>this.canvas.width)||y>this.canvas.height)window.overruns.push([x,y,width])
       return putText.call(this,s,x,y,...args)
@@ -82,7 +85,9 @@ try {
       const top=()=>document.querySelector('#forward').getBoundingClientRect().top
       const initial=top()
       for(const q of window.cards){
-        document.querySelectorAll('.expand').forEach(el=>el.click())
+        const card=window.cards.find(item=>item.id===location.hash.slice(1))||window.cards[0]
+        const lines=Array.from(document.querySelectorAll('.answer p'),p=>p.textContent)
+        if(JSON.stringify(lines)!==JSON.stringify(window.words.en[card.id].replies))fail.push('translations')
         document.getAnimations().forEach(a=>a.finish())
         for(const el of document.querySelectorAll('header,#topics,.post-stats,footer,.row,.answer p,.controls,.filters')){
           if(el.scrollWidth>el.clientWidth+1)fail.push(el.id||el.className||el.tagName)
@@ -96,6 +101,20 @@ try {
     })
     assert.deepEqual(clipped,[],JSON.stringify({width,clipped}))
   }
+  for(const lang of ['','?lang=en']){
+    await page.goto(entry+lang)
+    for(const width of [320,390,768]){
+      await page.setViewportSize({width,height:844})
+      for(const size of [20,24,32]){
+        const errors=await page.evaluate(size=>{
+          document.documentElement.style.fontSize=size+'px'
+          return Array.from(document.querySelectorAll('body,header,.gold,.post-stats,.qtop,.row,.controls,.filters,.answer p'))
+            .filter(el=>el.scrollWidth>el.clientWidth+1).map(el=>el.className||el.localName)
+        },size)
+        assert.deepEqual(errors,[],JSON.stringify({lang,width,size,errors}))
+      }
+    }
+  }
   console.log('Both languages, seven widths, all prompts, stable card positions, counts, filters, search and copy passed')
   // Exercise actual hit targets and scrolling, including short and landscape screens.
   const buttons=()=>page.locator('.controls button').evaluateAll(items=>items.map(el=>{
@@ -108,13 +127,14 @@ try {
     const fixed=await buttons()
     assert.equal(fixed.length,3)
     assert.ok(fixed.every(([,y,w,h])=>w>=44 && h>=44 && y+h<=height && y>height-100))
-    await page.locator('.expand').first().click()
+    assert.equal(await page.locator('.answer p:visible').count(),await page.evaluate(()=>window.cards[0].replies.length))
+    await page.locator('.answer button').first().click()
     assert.deepEqual(await buttons(),fixed)
-    await page.locator('.expand').last().click()
     await page.evaluate(()=>scrollTo(0,document.body.scrollHeight))
     assert.ok(await page.evaluate(()=>scrollY>0))
     assert.deepEqual(await buttons(),fixed)
     for(const selector of ['.answers .answer:last-child button:last-of-type','#catalog','#source','#about','#language','#repo']){
+      await page.locator(selector).last().evaluate(el=>el.scrollIntoView({block:'nearest'}))
       const reachable=await page.locator(selector).last().evaluate(el=>{
         const r=el.getBoundingClientRect()
         const hit=document.elementFromPoint(r.left+r.width/2,r.top+r.height/2)
@@ -122,6 +142,7 @@ try {
       })
       assert.ok(reachable,selector+' hidden at '+width)
     }
+    await page.locator('.answer button').last().evaluate(el=>el.scrollIntoView({block:'center'}))
     await page.locator('.answer button').last().click()
     await page.locator('#toast.show').waitFor()
     assert.ok(await page.evaluate(()=>document.querySelector('#toast').getBoundingClientRect().bottom<=document.querySelector('.controls').getBoundingClientRect().top))
@@ -137,16 +158,20 @@ try {
     await page.click('#dismiss')
     assert.deepEqual(await buttons(),fixed)
   }
-  console.log('Navigation stayed fixed on scroll, expand, copy and card changes. Footer hit tests passed.')
+  console.log('Navigation stayed fixed on scroll, full-list copy and card changes. Footer hit tests passed.')
   const cards=await page.evaluate(()=>window.cards)
+  await page.bringToFront()
   for(const en of [false,true]){
     const lang=en?'?lang=en':''
     await page.setViewportSize(en?{width:1440,height:900}:{width:390,height:844})
     await page.goto(offline+lang)
     for(const [i,c] of cards.entries()){
       const target=home+lang+'#'+c.id
+      await page.evaluate(()=>{window.renderedReplies=0})
       await page.locator('#share').click()
-      await page.locator('#poster[src]').waitFor()
+      await page.locator('#poster[src]').waitFor({timeout:10000}).catch(async error=>{
+        throw new Error('Share preview '+(en?'en':'zh')+' '+(i+1)+' '+await page.innerText('#shareStatus'),{cause:error})
+      })
       const data=await page.evaluate(async()=>{
         const img=document.querySelector('#poster')
         await img.decode()
@@ -155,6 +180,7 @@ try {
         if(tag.scrollWidth>tag.clientWidth+1)throw Error('share overflow')
         return await new Promise(resolve=>{const r=new FileReader();r.onload=()=>resolve(r.result.split(',')[1]);r.readAsDataURL(b)})
       })
+      assert.equal(await page.evaluate(()=>window.renderedReplies),c.replies.length)
       assert.equal(qrOf(Buffer.from(data,'base64'),true),target)
       assert.equal(await page.inputValue('#shareUrl'),target)
       if(!i){

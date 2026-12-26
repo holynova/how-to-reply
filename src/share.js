@@ -35,7 +35,7 @@
     const wrap=(text,n,w)=>{face(n,750);return lineBreak(c,text,w)}
     const title=wrap('“'+card.question+'”',66,848)
     const scene=wrap(card.scene,39,850)
-    const blocks=['calm','laugh'].map(k=>replies.find(r=>r.kind===k)).filter(Boolean).map(r=>{
+    const blocks=replies.map(r=>{
       const lines=wrap(r.text,48,850)
       return {r,lines,h:151+lines.length*68}
     })
@@ -73,10 +73,10 @@
       const name=calm?(en?'Tactful':'高情商回复'):(en?'Playful':'搞笑神回复')
       face(41,800)
       rect(109,y+60,c.measureText(name).width+22,26,calm?'#b7e0ff':'#ffcab2')
-      label(name,119,y+78,41,800)
+      label(name+(r.nested?(en?' · In thread':' · 楼中楼'):''),119,y+78,41,800)
       c.textAlign='right'
-      const score=en?r.likes.replace(/([\d.]+)万/,(_,n)=>Math.round(Number(n)*10)+'k'):r.likes
-      label('♥ '+score+(en?' likes':' 赞'),951,y+78,36,750,'#a33827')
+      const score=en?r.likes?.replace(/([\d.]+)万/,(_,n)=>Math.round(Number(n)*10)+'k'):r.likes
+      if(score)label('♥ '+score+(en?' likes':' 赞'),951,y+78,36,750,'#a33827')
       c.textAlign='left'
       lines.forEach((s,i)=>label(s,115,y+155+i*68,48,650))
       y+=h+38
@@ -84,7 +84,7 @@
     drawQR(c,url,64,foot+20,256)
     label(en?'Scan for the full conversation':'扫码看这道题的全部回法',354,foot+102,40,800)
     label(en?'Translated from Xiaohongshu':'选自小红书评论区 · 赞数为采集时记录',354,foot+173,33)
-    label(en?'Likes on the original comments':'接话小抄 · 高赞版',354,foot+231,32,550,'#565048')
+    label(en?'Likes on the original comments':'接话小抄 · 精选版',354,foot+231,32,550,'#565048')
     label(url,68,foot+322,29,620)
     return new Promise((resolve,reject)=>canvas.toBlob(b=>b?resolve(b):reject(Error('PNG')),'image/png'))
   }
@@ -94,12 +94,15 @@
     const box=dialog.getBoundingClientRect()
     if(e.clientX<box.left||e.clientX>box.right||e.clientY<box.top||e.clientY>box.bottom)dialog.close()
   }
-  dialog.onclose=()=>{
+  function clearPreview(){
     serial++
     $('#poster').removeAttribute('src')
     if(previewUrl)URL.revokeObjectURL(previewUrl)
   }
+  // A queued close event must not discard a newly opened prompt's image.
+  dialog.onclose=()=>{if(!dialog.open)clearPreview()}
   window.openShare=async(card,replies,en,track)=>{
+    clearPreview()
     const t=(a,b)=>en?b:a
     const url='https://reply.xiaosang.cc/'+(en?'?lang=en':'')+'#'+card.id
     const active=++serial

@@ -37,7 +37,7 @@ const deck = !en?window.cards:window.cards.map(item=>{
 if(en){
   document.documentElement.lang='en'
   document.title='Reply Deck · Top picks'
-  for(const [id,text] of Object.entries({'header h1':'Reply Deck','.stamp':'Top picks','#saved':'Saved','#popular':'1k+ likes','#back':'Prev','#random':'Shuffle','#forward':'Next','#catalog':'Index','#source':'Source','#about':'Notes','#language':'中文','.post-stats strong':'Post','.post-stats span:nth-of-type(1)':' likes','.post-stats span:nth-of-type(2)':' saves','.post-stats span:nth-of-type(3)':'Views hidden'}))label(id,text)
+  for(const [id,text] of Object.entries({'header h1':'Reply Deck','.stamp':'Picks','#tipLabel':'Tip','#saved':'Saved','#popular':'1k+ likes','#back':'Prev','#random':'Shuffle','#forward':'Next','#catalog':'Index','#source':'Source','#about':'Notes','#language':'中文','.post-stats strong':'Post','.post-stats span:nth-of-type(1)':' likes','.post-stats span:nth-of-type(2)':' saves','.post-stats span:nth-of-type(3)':'Views hidden'}))label(id,text)
   $('#language').lang='zh-CN'
   const info=document.createElement('span')
   info.className='gloss'
@@ -53,7 +53,6 @@ $('#language').onclick=()=>{
   location.assign(url.href)
 }
 const categories = [t('全部','All'), ...new Set(deck.map(c=>c.category))]
-const kinds = [['calm',t('高情商回复','Tactful')],['laugh',t('搞笑神回复','Playful')]]
 const byId = new Map(deck.map(item=>[item.id,item]))
 const key = 'jiehua:hot:v2'
 let favorites = new Set()
@@ -141,95 +140,54 @@ $('#popular').onclick=()=>{
   toast(popular?t('只显示原评论获赞至少 1,000 的回法','Only comments with 1,000+ likes'):t('已显示全部入选回复','Showing all selected replies'))
 }
 
-function likes(entry) {
+function metric(symbol, value, name) {
   const count=document.createElement('span')
-  count.className='likes'
-  count.innerHTML=icon('heart')
-  count.append(numberLabel(entry.likes))
-  count.setAttribute('aria-label',t('原评论获赞 ','Original comment likes ')+numberLabel(entry.likes))
+  count.className=symbol==='heart'?'likes':'discussion'
+  count.innerHTML=icon(symbol)
+  count.append(numberLabel(value))
+  count.setAttribute('aria-label',name+numberLabel(value))
+  count.title=name+numberLabel(value)
   return count
 }
 
-function replyLine(entry, label, targetId) {
-  const text=document.createElement('p')
-  text.textContent=entry.text
-  if(entry.id===targetId)text.className='match'
-  const copy=document.createElement('button')
-  copy.setAttribute('aria-label',t('复制','Copy ')+label)
-  copy.innerHTML=icon('copy')+t('复制','Copy')
-  copy.onclick=()=>{track('copy_reply');copyReply(text)}
-  return {text,copy}
-}
-
 function renderAnswers(item, targetId) {
-  const panels=document.createDocumentFragment()
+  const rows=document.createDocumentFragment()
   const replies=visibleReplies(item)
-  for(const [type,label] of kinds) {
-    const entries=replies.filter(r=>r.kind===type)
-    if(!entries.length)continue
-    const panel=document.createElement('article')
-    panel.className='answer box '+type
-    const row=document.createElement('div')
-    row.className='row'
+  $('#replyCount').textContent=replies.length+t(' 条回复',replies.length===1?' reply':' replies')
+  for(const [index,entry] of replies.entries()){
+    const row=document.createElement('article')
+    row.className='answer '+entry.kind
+    const meta=document.createElement('div')
+    meta.className='row'
     const img=document.createElement('img')
-    img.src=type==='calm'?'calm.svg':'laugh.svg'
-    img.alt=''
-    const title=document.createElement('h3')
-    title.textContent=label
-    row.append(img,title,likes(entries[0]))
-    const line=replyLine(entries[0],label,targetId)
-    const actions=document.createElement('div')
-    actions.className='actions'
-    const primary=document.createElement('div')
-    primary.className='primary'
-    if(entries[0].text.length>(en?96:46))primary.classList.add('verbose')
-    primary.append(row,line.text,actions)
-    panel.append(primary)
-    if(entries.length>1){
-      const more=document.createElement('button')
-      more.className='expand'
-      const rest=document.createElement('div')
-      rest.id=type+'-more'
-      more.setAttribute('aria-controls',rest.id)
-      const open=flag=>{
-        rest.hidden=!flag
-        more.setAttribute('aria-expanded',flag)
-        more.innerHTML=(flag?t('收起','Less'):t('还有 '+(entries.length-1)+' 条', (entries.length-1)+' more'))+icon('chev')
-      }
-      more.onclick=()=>open(rest.hidden)
-      actions.append(more)
-      for(const [index,entry] of entries.slice(1).entries()){
-        const block=document.createElement('div')
-        block.className='extra'
-        const reply=replyLine(entry,label+' '+(index+2),targetId)
-        const tools=document.createElement('div')
-        tools.className='tools'
-        tools.append(likes(entry),reply.copy)
-        block.append(reply.text,tools)
-        rest.append(block)
-      }
-      open(entries.slice(1).some(r=>r.id===targetId))
-      panel.append(rest)
-    }
-    actions.append(line.copy)
-    panels.append(panel)
-  }
-  if(panels.childElementCount===1){
-    // Use the existing editorial note in the second slot, separate from sourced replies.
-    const tip=document.createElement('aside')
-    tip.className='advice box'
-    const row=document.createElement('div')
-    row.className='row'
-    const img=document.createElement('img')
-    img.src='logo.svg'
+    img.src=entry.kind==='calm'?'calm.svg':'laugh.svg'
     img.alt=''
     const heading=document.createElement('h3')
-    heading.textContent=popular?t('整题提示','Tip for the full prompt'):t('接话提示','Conversation tip')
-    row.append(img,heading)
-    tip.append(row,window.words.en[item.id].advice[en?1:0])
-    panels.append(tip)
+    heading.textContent=entry.kind==='calm'?t('高情商','Tactful'):t('搞笑','Playful')
+    meta.append(img,heading)
+    if(entry.nested){
+      const sub=document.createElement('span')
+      sub.className='nested'
+      sub.textContent=t('楼中楼','In thread')
+      meta.append(sub)
+    }
+    const counts=document.createElement('div')
+    counts.className='counts'
+    if(entry.likes)counts.append(metric('heart',entry.likes,t('原评论获赞 ','Comment likes ')))
+    if(entry.discussions)counts.append(metric('chat',entry.discussions,t('原评论下的回复数 ','Thread replies ')))
+    const text=document.createElement('p')
+    text.textContent=entry.text
+    if(entry.id===targetId)text.className='match'
+    const copy=document.createElement('button')
+    copy.setAttribute('aria-label',t('复制第 '+(index+1)+' 条回复','Copy reply '+(index+1)))
+    copy.innerHTML=icon('copy')+'<span>'+t('复制','Copy')+'</span>'
+    copy.onclick=()=>{track('copy_reply');copyReply(text)}
+    meta.append(counts,copy)
+    row.append(meta,text)
+    rows.append(row)
   }
-  $('.answers').replaceChildren(panels)
+  $('.answers').replaceChildren(rows)
+  $('#advice').textContent=window.words.en[item.id].advice[en?1:0]
 }
 
 function show(item, initial=false, targetId=null) {
@@ -237,15 +195,7 @@ function show(item, initial=false, targetId=null) {
   $('#tag').textContent=item.category
   $('#index').textContent=String(list.indexOf(item)+1).padStart(2,'0')+' / '+list.length
   $('#scene').textContent=item.scene
-  const line=$('#line')
-  const quote='“'+item.question+'”'
-  const clauses=quote.match(/^(“.{2,5}，)(.{5,9})$/u)
-  if(clauses){
-    const tail=document.createElement('span')
-    tail.textContent=clauses[2]
-    line.replaceChildren(clauses[1],tail)
-  } else line.textContent=quote
-  $('.question').classList.toggle('long',item.question.length>(en?42:15))
+  $('#line').textContent='“'+item.question+'”'
   $('#source').href=item.source.url
   $('#source').title=item.source.title || t('查看原帖','View post')
   $('#postLikes').textContent=numberLabel(item.source.likes)
@@ -255,7 +205,7 @@ function show(item, initial=false, targetId=null) {
   if (!initial) {
     try { history.replaceState(null,'','#'+item.id) } catch {}
     if(window.scrollY) window.scrollTo(0,0)
-    // Search can open a reply below several expanded answers.
+    // Search can open a reply near the end of a long list.
     if(targetId) $('.answer .match')?.scrollIntoView({block:'nearest'})
   }
 }
@@ -358,16 +308,17 @@ function openDialog(name) {
     const paragraphs=en?[
       'This collection has '+deck.length+' prompts and '+total.length+' replies. '+total.filter(r=>r.thousand).length+' reached 1,000 likes. Switch to Chinese to see the original wording.',
       'Each post had more than 1,000 likes and more than 1,000 saves. Views were unavailable. Hearts on replies count likes on the original Chinese comments.',
-      'We chose relevant top-level comments with at least 100 likes, prioritizing those with 1,000 or more. Some are excerpts. English versions are editorial translations. Jokes may be sharp.',
+      'AI reviewed how each reply fits the situation, softens a difficult moment or builds on a joke. Likes and discussion are signals. There is no minimum like count. Some lines are excerpts. English translations adapt wordplay.',
+      source.threadsReviewed?'For this prompt, we also sampled replies within threads. The speech bubble counts replies to the original comment.':'Only top-level comments were available for review on this prompt.',
       'Recorded on '+source.date+'. These figures are a snapshot. Some sources require sign-in. If a link fails, search Xiaohongshu for the original Chinese wording below.',
       source.title||window.cards[deck.indexOf(current)].question,
       'Posts and comments belong to their authors. Bookmarks stay in this browser. The live site uses Umami for visits and button counts. Search text is never sent.'
     ]:[
       '收录 '+deck.length+' 道题、'+total.length+' 条回复，其中 '+total.filter(r=>r.thousand).length+' 条至少有 1,000 赞。点「只看千赞」可以筛出这些评论。',
       '每篇原帖点赞和收藏都超过 1,000。小红书页面未显示浏览量。黄色题卡下方是帖子数据，白色答卡上的爱心是单条评论的赞数。',
-      '优先选千赞以上且贴合题目的回复，补充百赞以上的好答案。每类按赞数降序排列。只找到一种合适回法时，就只展示这一种。玩笑有时带刺，请按场合使用。',
-      '题面根据原帖或评论中的对话整理，部分回复节选了原句或省略表情。每条都出自本题的原帖。只核对了可读的一级评论，赞数沿用采集时页面的显示方式。',
-      '本题采于 '+source.date+'。收藏来自本轮检索，点赞来自'+(source.archivedLikes?'同日首轮':'本轮')+'，评论来自'+(source.archivedComments?'同日首轮保存的记录。':'本轮采集。'),
+      'AI 逐题选评，先看能不能接住对方的话。高情商看能否给人留余地、把界限说清，搞笑看双关、反转和接梗。点赞和讨论热度供参考，回复没有点赞门槛，也不限条数。',
+      source.threadsReviewed?'这题还抽读了楼中楼。「楼中楼」标出跟帖，气泡旁是原评论下的回复数。':'这题目前只核对了一级评论，尚未复核楼中楼。',
+      '题面根据原帖或评论中的对话整理，回复来自同一篇笔记，部分做了节选或省略表情。数据采于 '+source.date+'，没显示的数字留空。',
       (source.title?'原帖《'+source.title+'》。':'未显示原帖标题，可尝试搜索题面“'+current.question+'”。')+'回看原帖需要联网，部分链接需要登录。',
       '笔记、评论归原作者所有。收藏留在当前浏览器。正式站使用 Umami 统计访问和按钮点击，不上传搜索词。'
     ]

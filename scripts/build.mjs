@@ -8,6 +8,14 @@ globalThis.window={}
 await import('../dist/cards.js')
 await import('../dist/words.js')
 for(const card of window.cards){
+  // Editorial order and public, per-prompt ordinals must survive the build.
+  const {replies,source}=card
+  if(!replies.length || source.views!==null || typeof source.threadsReviewed!=='boolean')throw Error('Missing source context '+card.id)
+  for(const [i,r] of replies.entries()){
+    if(r.id!==String(i+1)||!['calm','laugh'].includes(r.kind)||!r.text.trim()||/[\r\n]/.test(r.text))throw Error('Invalid reply '+card.id)
+    if(r.nested&&!source.threadsReviewed)throw Error('Unverified thread '+card.id)
+    if(r.likes===null&&r.thousand)throw Error('Missing like count '+card.id)
+  }
   const translation=window.words.en[card.id]
   if(!translation || !translation.scene || !translation.question || translation.advice?.length!==2 || translation.replies.some(reply=>!reply.trim()) || translation.replies.length!==card.replies.length) throw Error('Translation mismatch '+card.id)
 }
