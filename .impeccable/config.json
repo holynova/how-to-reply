@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "cream-palette",
+        "value": "*",
+        "files": [
+          "src/index.html"
+        ],
+        "createdAt": "2026-12-26T13:03:56.368Z",
+        "reason": "Agent review. Since the original release 2f5b47c, the dotted paper in the hand-drawn deck has matched the #fbf9f2 paper in its share artwork and theme color."
+      }
+    ]
+  }
+}

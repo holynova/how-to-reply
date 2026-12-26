@@ -83,6 +83,8 @@ try {
   for (const width of [320,360,375,390,430,768,1440]){
     await page.setViewportSize({width,height:width>=768?900:844})
     await page.goto(entry)
+    const badgeSize=await page.locator('.stamp').evaluate(el=>el.offsetWidth?parseFloat(getComputedStyle(el).fontSize):null)
+    assert.ok(badgeSize===null||badgeSize>=11,'Unreadable edition label at '+width)
     const stats=await page.evaluate(verify)
     assert.deepEqual(stats.issues,[],JSON.stringify([width,stats.issues]))
     assert.equal(stats.copies,stats.answers+stats.highAnswers)
@@ -95,6 +97,8 @@ try {
       const fail=[]
       const top=()=>document.querySelector('#forward').getBoundingClientRect().top
       const initial=top()
+      const metadata=document.querySelector('.post-stats')
+      if(parseFloat(getComputedStyle(metadata).fontSize)<11)fail.push('post stats type')
       for(const q of window.cards){
         const card=window.cards.find(item=>item.id===location.hash.slice(1))||window.cards[0]
         const lines=Array.from(document.querySelectorAll('.answer p'),p=>p.textContent)

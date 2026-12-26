@@ -213,13 +213,12 @@ dialog .note p:first-child{margin-top:3px}
   #topics{flex:1;justify-content:space-between}
   #topics button{padding:0 clamp(7px,1.95vw,11px);font-size:.92rem}
   #popular{padding:0 9px;font-size:.84rem;gap:3px}
-  .stamp{font-size:.73rem;line-height:1.28;padding:3px 5px;transform:rotate(6deg)}
+  .stamp{font-size:.75rem;line-height:1.28;padding:3px 5px;transform:rotate(6deg)}
   .post-stats{gap:clamp(7px,calc(25vw - 86px),12px);padding:10px 15px;font-size:.81rem}
   .post-stats span{gap:3px}
   .post-stats strong{font-size:.8rem;white-space:nowrap}
 }
 @media(max-width:374px){
-  .stamp{font-size:.68rem}
   #topics button{font-size:.86rem;padding:0 5px}
   #popular{font-size:.79rem;padding:0 7px}
   .post-stats{gap:8px;font-size:.76rem;padding:9px 11px}
@@ -306,13 +305,13 @@ html:lang(en) .post-stats span:first-of-type{min-width:7.5em}
   h1{font-size:1.3rem;gap:5px}
   h1 img{width:32px}
   #saved{padding-inline:7px;font-size:.85rem}
-  html:lang(en) .post-stats{gap:6px;font-size:.72rem;padding-inline:9px}
+  html:lang(en) .post-stats{gap:6px;font-size:.75rem;padding-inline:9px}
   html:lang(en) #topics button{font-size:.75rem;padding-inline:4px}
 }
 @media(max-width:349px){
   h1{font-size:1.15rem;gap:4px}
   h1 img{width:30px}
-  html:lang(en) .post-stats{font-size:.66rem}
+  html:lang(en) .post-stats span:first-of-type{min-width:6.75em}
   #shareSheet{padding:0 11px 12px}
   .sends{gap:6px}
 }
