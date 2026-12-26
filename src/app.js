@@ -410,6 +410,7 @@ function openDialog(name) {
   $('#pending').hidden=!window.reading.length
   $('#pending').textContent=t('待核对 ','Pending ')+window.reading.length
   $('#lookup').hidden=name==='选评说明'
+  $('#release').hidden=name!=='选评说明'
   input.value=''
   if(name==='选评说明') {
     const note=document.createElement('div')

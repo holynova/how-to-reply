@@ -99,6 +99,7 @@
   }
   click('#dismiss')
   click('#about')
+  check(one('#release').offsetWidth>0&&/^v\d+\.\d+\.\d+$/.test(one('#release').textContent),'visible version')
   check(one('.guide').textContent===window.words.en[window.cards[0].id].advice[0],'prompt tip')
   check(one('#matches').textContent.includes('未显示')&&one('#lookup').hidden,'method')
   click('#dismiss')
