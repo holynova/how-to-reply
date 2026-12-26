@@ -1,6 +1,6 @@
 # Reply Deck
 
-[中文](README.md) · [Live demo](https://reply.xiaosang.cc/) (pending verification) · [GitHub](https://github.com/holynova/how-to-reply)
+[中文](README.md) · [Live demo](https://reply.xiaosang.cc/) · [GitHub](https://github.com/holynova/how-to-reply)
 
 The printer jams on your first day. A colleague says, “Funny how the printer broke just as you got here.” What would you say?
 

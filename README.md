@@ -1,6 +1,6 @@
 # 接话小抄 · 高赞版
 
-[English](README.en.md) · [打开网站](https://reply.xiaosang.cc/)（待上线验证） · [GitHub](https://github.com/holynova/how-to-reply)
+[English](README.en.md) · [打开网站](https://reply.xiaosang.cc/) · [GitHub](https://github.com/holynova/how-to-reply)
 
 刚到新公司，打印机就坏了。同事来一句「真奇怪，你一来它就坏了。」这句话怎么接？
 
