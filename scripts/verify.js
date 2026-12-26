@@ -22,7 +22,10 @@
   check(baseline.length===3 && rect('.controls').bottom===innerHeight,'bottom navigation')
   for(const high of [false,true]){
    const cards=window.cards.filter(c=>!high||c.replies.some(r=>r.thousand))
-   if(high)click('#popular')
+   if(high){
+     click('#popular')
+     check(!one('#toast.show'),'redundant filter message')
+   }
    for(const [idx,c] of cards.entries()){
     const replies=c.replies.filter(r=>!high||r.thousand)
     stats[high?'highCards':'cards']++
@@ -35,9 +38,11 @@
     test(one('#index').textContent===String(idx+1).padStart(2,'0')+' / '+cards.length,'counter')
     test(one('#line').textContent==='“'+c.question+'”'&&one('#scene').textContent===c.scene,'question')
     test(one('#source').href===c.source.url,'url')
+    test(one('#source').getAttribute('aria-label').includes(c.source.likes+' 赞，'+c.source.saves+' 收藏'),'post labels')
+    test(one('#catalog').getAttribute('aria-label').includes(one('#index').textContent),'index label')
     test(one('#postLikes').textContent===c.source.likes && one('#postSaves').textContent===c.source.saves && one('.post-stats').textContent.includes('浏览未显示'),'post')
     test(all('.answers p').length===replies.length,'count')
-    test(one('#replyCount').textContent===replies.length+' 条回复','reply count')
+    test(one('.answers').getAttribute('aria-label')===replies.length+' 条回复','reply count')
     for(const [k,entry] of replies.entries()){
       const row=all('.answer')[k]
       const line=row.querySelector('p')
@@ -45,6 +50,7 @@
       test((row.querySelector('.likes')?.textContent??null)===entry.likes,'likes')
       test(row.querySelector('.discussion')?.textContent===entry.discussions,'discussions')
       test(!!row.querySelector('.nested')===!!entry.nested,'source level')
+      test(row.querySelector('button').getAttribute('aria-label')==='复制第 '+(k+1)+' 条回复','copy label')
       row.querySelector('button').click()
       test(copies.at(-1)===entry.text,'copy')
     }
@@ -93,6 +99,7 @@
   }
   click('#dismiss')
   click('#about')
+  check(one('.guide').textContent===window.words.en[window.cards[0].id].advice[0],'prompt tip')
   check(one('#matches').textContent.includes('未显示')&&one('#lookup').hidden,'method')
   click('#dismiss')
   if(special){

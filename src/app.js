@@ -37,13 +37,15 @@ const deck = !en?window.cards:window.cards.map(item=>{
 if(en){
   document.documentElement.lang='en'
   document.title='Reply Deck · Top picks'
-  for(const [id,text] of Object.entries({'header h1':'Reply Deck','.stamp':'Picks','#tipLabel':'Tip','#saved':'Saved','#popular':'1k+ likes','#back':'Prev','#random':'Shuffle','#forward':'Next','#catalog':'Index','#source':'Source','#about':'Notes','#language':'中文','.post-stats strong':'Post','.post-stats span:nth-of-type(1)':' likes','.post-stats span:nth-of-type(2)':' saves','.post-stats span:nth-of-type(3)':'Views hidden'}))label(id,text)
+  for(const [id,text] of Object.entries({
+    'header h1':'Reply Deck','#saved':'Saved','#popular':'1k+','#back':'Prev','#random':'Shuffle',
+    '#forward':'Next','#about':'Notes','#language':'中文','.post-stats strong':'Post ↗',
+    '.post-stats span:nth-of-type(3)':'Views hidden'
+  }))label(id,text)
   $('#language').lang='zh-CN'
-  const info=document.createElement('span')
-  info.className='gloss'
-  info.textContent='Translated from Chinese'
-  $('#popular').before(info)
-  for(const [id,text] of Object.entries({'#find':'Search','#saved':'Saved prompts','#topics':'Topics','#sheet':'Replies','.post-stats':'Post stats','#dismiss':'Close','#share':'Share prompt','.controls':'Browse prompts','#switcher':'Index sections'}))$(id).setAttribute('aria-label',text)
+  $('#catalog').title='Index'
+  $('#popular').setAttribute('aria-label','1k+ likes')
+  for(const [id,text] of Object.entries({'#find':'Search','#saved':'Saved prompts','#topics':'Topics','#sheet':'Replies','#dismiss':'Close','#share':'Share prompt','.controls':'Browse prompts','#switcher':'Index sections'}))$(id).setAttribute('aria-label',text)
 }
 $('#language').onclick=()=>{
   const url=new URL(location.href)
@@ -126,11 +128,29 @@ $('#star').onclick=()=>{
   toast(t('无法保存到浏览器，收藏变更仅在本页有效','Storage unavailable. Changes last only on this page.'),3600)
 }
 
-async function copyReply(reply) {
+let copyTimer
+function clearCopy() {
+  clearTimeout(copyTimer)
+  const button=$('.answer .copied')
+  if(button){
+    button.classList.remove('copied')
+    button.querySelector('use').setAttribute('href','#copy')
+  }
+  $('#copyStatus').textContent=''
+}
+function confirmCopy(button,index) {
+  button.classList.add('copied')
+  button.querySelector('use').setAttribute('href','#check')
+  $('#copyStatus').textContent=t('已复制第 '+index+' 条回复','Copied reply '+index)
+  copyTimer=setTimeout(clearCopy,1600)
+}
+async function copyReply(reply,button,index) {
+  clearCopy()
+  $('#toast').classList.remove('show')
   const request=++feedback
   try {
     await navigator.clipboard.writeText(reply.textContent)
-    if(request===feedback)toast(t('已复制回复','Reply copied'))
+    if(request===feedback)confirmCopy(button,index)
   } catch {
     if(request!==feedback)return
     const range = document.createRange()
@@ -141,7 +161,7 @@ async function copyReply(reply) {
     try {
       if (document.execCommand('copy')) {
         selection.removeAllRanges()
-        toast(t('已复制回复','Reply copied'))
+        confirmCopy(button,index)
         return
       }
     } catch {}
@@ -178,7 +198,6 @@ $('#popular').onclick=()=>{
   popular=!popular
   setTopic(topic)
   show(list.includes(current)?current:list[0])
-  toast(popular?t('只显示原评论获赞至少 1,000 的回法','Only comments with 1,000+ likes'):t('已显示全部入选回复','Showing all selected replies'))
 }
 
 function metric(symbol, value, name) {
@@ -194,7 +213,7 @@ function metric(symbol, value, name) {
 function renderAnswers(item, targetId) {
   const rows=document.createDocumentFragment()
   const replies=visibleReplies(item)
-  $('#replyCount').textContent=replies.length+t(' 条回复',replies.length===1?' reply':' replies')
+  $('.answers').setAttribute('aria-label',replies.length+t(' 条回复',replies.length===1?' reply':' replies'))
   for(const [index,entry] of replies.entries()){
     const row=document.createElement('article')
     row.className='answer '+entry.kind
@@ -221,14 +240,14 @@ function renderAnswers(item, targetId) {
     if(entry.id===targetId)text.className='match'
     const copy=document.createElement('button')
     copy.setAttribute('aria-label',t('复制第 '+(index+1)+' 条回复','Copy reply '+(index+1)))
-    copy.innerHTML=icon('copy')+'<span>'+t('复制','Copy')+'</span>'
-    copy.onclick=()=>{track('copy_reply');copyReply(text)}
+    copy.title=t('复制','Copy')
+    copy.innerHTML=icon('copy')
+    copy.onclick=()=>{track('copy_reply');copyReply(text,copy,index+1)}
     meta.append(counts,copy)
     row.append(meta,text)
     rows.append(row)
   }
   $('.answers').replaceChildren(rows)
-  $('#advice').textContent=window.words.en[item.id].advice[en?1:0]
 }
 
 function rememberView() {
@@ -237,15 +256,22 @@ function rememberView() {
 function show(item, initial=false, targetId=null) {
   feedback++
   $('#toast').classList.remove('show')
+  clearCopy()
   current=item
   $('#tag').textContent=item.category
   $('#index').textContent=String(list.indexOf(item)+1).padStart(2,'0')+' / '+list.length
+  $('#catalog').setAttribute('aria-label',$('#catalog').title+t('，',', ')+$('#index').textContent)
   $('#scene').textContent=item.scene
   $('#line').textContent='“'+item.question+'”'
   $('#source').href=item.source.url
   $('#source').title=item.source.title || t('查看原帖','View post')
-  $('#postLikes').textContent=numberLabel(item.source.likes)
-  $('#postSaves').textContent=numberLabel(item.source.saves)
+  const likes=numberLabel(item.source.likes),saves=numberLabel(item.source.saves)
+  $('#postLikes').textContent=likes
+  $('#postSaves').textContent=saves
+  $('#source').setAttribute('aria-label',t(
+    '查看小红书原帖，'+likes+' 赞，'+saves+' 收藏，浏览未显示',
+    'View post on Xiaohongshu, '+likes+' likes, '+saves+' saves, views hidden'
+  ))
   renderAnswers(item,targetId)
   updateStar()
   if (!initial) {
@@ -280,10 +306,8 @@ for(const button of $('#switcher').children)button.onclick=()=>switchCatalog(but
 
 function showReading(query) {
   const items=window.reading.map(r=>({...r,title:en?window.words.titles[r.id]:r.title})).filter(r=>r.title.toLowerCase().includes(query))
-  const hint=document.createElement('p')
-  hint.className='hint'
-  hint.textContent=items.length?t('原帖赞和收藏都超过 1,000，浏览量未显示。评论待核对，暂未收录。点标题去小红书查看。','Each post has over 1,000 likes and saves. Views were unavailable. Replies have yet to be checked. Open a post on Xiaohongshu.'):t('没有匹配的原帖，换个词试试。','No matching posts. Try another word.')
-  results.replaceChildren(hint)
+  results.replaceChildren()
+  if(!items.length)emptyResults(t('没有匹配的原帖','No matching posts'))
   for(const item of items){
     const link=document.createElement('a')
     link.href=item.url
@@ -330,6 +354,14 @@ function openMatch(item,answer) {
   if(copy.getBoundingClientRect().top<0)copy.scrollIntoView({block:'start'})
 }
 
+function emptyResults(message) {
+  const empty=document.createElement('p')
+  empty.className='empty'
+  empty.setAttribute('role','status')
+  empty.textContent=message
+  results.replaceChildren(empty)
+}
+
 function updateMatches() {
   const query=input.value.trim().toLowerCase()
   if(section==='pending')return showReading(query)
@@ -348,29 +380,21 @@ function updateMatches() {
     const row=document.createElement('button')
     row.dataset.id=item.id
     if(catalog&&item===current)row.setAttribute('aria-current','true')
-    const meta=document.createElement('span')
-    const count=replies.length+t(' 条',replies.length===1?' reply':' replies')
-    const details=catalog?[String(index+1).padStart(2,'0'),item.category,count]:[item.category]
-    meta.textContent=[...details,item.scene].join(' · ')
-    row.append(meta,document.createTextNode(item.question))
-    if(answer){
+    if(catalog)row.dataset.number=String(index+1).padStart(2,'0')
+    row.append(document.createTextNode(item.question))
+    // Show the matching context only when the question alone doesn't explain the hit.
+    if(answer||(query&&!matches(item.question))){
       const excerpt=document.createElement('small')
-      excerpt.textContent=answer.text
+      excerpt.textContent=answer?answer.text:matches(item.scene)?item.scene:item.category
       row.append(excerpt)
     }
     row.onclick=()=>openMatch(item,answer)
     rows.append(row)
   }
-  if (!rows.childElementCount) {
-    const empty=document.createElement('p')
-    empty.className='empty'
-    empty.setAttribute('role','status')
-    if(!pool.length)empty.textContent=t('还没有收藏。点题目右上角的书签，把喜欢的题留在这里。','Tap the bookmark on a prompt to save it here.')
-    else if(filtered&&!$('#allPrompts').hidden)empty.textContent=t('当前筛选下没有匹配。点「全部」搜整个题库。','No matches here. Select All to search the full deck.')
-    else empty.textContent=t('没找到这句话，换个词试试。','No matches. Try another word.')
-    rows.append(empty)
-  }
-  results.replaceChildren(rows)
+  if(rows.childElementCount)results.replaceChildren(rows)
+  else if(!pool.length)emptyResults(t('点题卡上的书签，收藏喜欢的题。','Tap the bookmark to save a prompt.'))
+  else if(filtered&&!$('#allPrompts').hidden)emptyResults(t('当前筛选下没有结果','No matches in this filter'))
+  else emptyResults(t('没有匹配的结果','No matches'))
   results.scrollTop=0
 }
 function openDialog(name) {
@@ -384,7 +408,7 @@ function openDialog(name) {
   $('#allPrompts').textContent=all
   $('#allPrompts').hidden=!limited
   $('#pending').hidden=!window.reading.length
-  $('#pending').textContent=t('待看原帖 ','To read ')+window.reading.length
+  $('#pending').textContent=t('待核对 ','Pending ')+window.reading.length
   $('#lookup').hidden=name==='选评说明'
   input.value=''
   if(name==='选评说明') {
@@ -396,22 +420,17 @@ function openDialog(name) {
     tip.className='guide'
     tip.textContent=window.words.en[current.id].advice[en?1:0]
     note.append(tip)
+    const popularCount=total.filter(r=>r.thousand).length
     const paragraphs=en?[
-      'This collection has '+deck.length+' prompts and '+total.length+' replies. '+total.filter(r=>r.thousand).length+' reached 1,000 likes. Switch to Chinese to see the original wording.',
-      'Each post had more than 1,000 likes and more than 1,000 saves. Views were unavailable. Hearts on replies count likes on the original Chinese comments.',
-      'AI reviewed how each reply fits the situation, softens a difficult moment or builds on a joke. Likes and discussion are signals. There is no minimum like count. Some lines are excerpts. English translations adapt wordplay.',
-      source.threadsReviewed?'For this prompt, we also sampled replies within threads. The speech bubble counts replies to the original comment.':'Only top-level comments were available for review on this prompt.',
-      'Recorded on '+source.date+'. These figures are a snapshot. Some sources require sign-in. If a link fails, search Xiaohongshu for the original Chinese wording below.',
-      source.title||window.cards[deck.indexOf(current)].question,
-      'Posts and comments belong to their authors. Bookmarks stay in this browser. The live site uses Umami for visits and button counts. Search text is never sent.'
+      deck.length+' prompts, '+total.length+' replies, '+popularCount+' with 1,000+ likes. Every post exceeded 1,000 likes and 1,000 saves. Views were unavailable.',
+      'AI selected replies for timing, tact and humor. Likes and discussion informed the selection. Some replies are excerpts, and English translations adapt Chinese wordplay.',
+      (source.threadsReviewed?'Thread replies were sampled. ':'Only top-level comments were reviewed. ')+'Recorded on '+source.date+'. Some posts require sign-in.',
+      'Posts and comments belong to their authors. Bookmarks stay in this browser. Umami counts visits and clicks on the live site. Searches stay private.'
     ]:[
-      '收录 '+deck.length+' 道题、'+total.length+' 条回复，其中 '+total.filter(r=>r.thousand).length+' 条至少有 1,000 赞。点「只看千赞」可以筛出这些评论。',
-      '每篇原帖点赞和收藏都超过 1,000。小红书页面未显示浏览量。黄色题卡下方是帖子数据，白色答卡上的爱心是单条评论的赞数。',
-      'AI 逐题选评，先看能不能接住对方的话。高情商看能否给人留余地、把界限说清，搞笑看双关、反转和接梗。点赞和讨论热度供参考，回复没有点赞门槛，也不限条数。',
-      source.threadsReviewed?'这题还抽读了楼中楼。「楼中楼」标出跟帖，气泡旁是原评论下的回复数。':'这题目前只核对了一级评论，尚未复核楼中楼。',
-      '题面根据原帖或评论中的对话整理，回复来自同一篇笔记，部分做了节选或省略表情。数据采于 '+source.date+'，没显示的数字留空。',
-      (source.title?'原帖《'+source.title+'》。':'未显示原帖标题，可尝试搜索题面“'+current.question+'”。')+'回看原帖需要联网，部分链接需要登录。',
-      '笔记、评论归原作者所有。收藏留在当前浏览器。正式站使用 Umami 统计访问和按钮点击，不上传搜索词。'
+      deck.length+' 题，'+total.length+' 条回复，其中 '+popularCount+' 条千赞。原帖点赞、收藏均超过 1,000，浏览量未显示。',
+      'AI 从同帖评论中选出能化解尴尬、说清界限或接得住梗的回复。点赞和跟帖数供参考，部分回复有节选。',
+      source.date+' 采集。'+(source.threadsReviewed?'本题抽读了楼中楼。':'本题仅核对了一级评论。')+'部分原帖需登录查看。',
+      '笔记、评论归原作者所有。收藏保存在本机，搜索词不上传。正式站用 Umami 统计访问和点击。'
     ]
     for(const text of paragraphs){
       const p=document.createElement('p')
@@ -454,7 +473,7 @@ document.addEventListener('keydown',e=>{
 let touch
 $('#sheet').addEventListener('touchstart',e=>{touch=e.touches.length===1?e.touches[0]:null},{passive:true})
 $('#sheet').addEventListener('touchend',e=>{
-  if(!touch || window.getSelection().toString() || e.target.closest('button'))return
+  if(!touch || window.getSelection().toString() || e.target.closest('a,button'))return
   const end=e.changedTouches[0]
   const dx=touch.clientX-end.clientX
   if(Math.abs(dx)>65&&Math.abs(dx)>Math.abs(touch.clientY-end.clientY)*2)move(Math.sign(dx))

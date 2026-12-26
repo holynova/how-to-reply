@@ -87,21 +87,20 @@
     for(const {r,lines,h} of blocks){
       panel(y,h,'#fff')
       const calm=r.kind==='calm'
-      const name=calm?(en?'Tactful':'高情商回复'):(en?'Playful':'搞笑神回复')
+      const name=calm?(en?'Tactful':'高情商'):(en?'Playful':'搞笑')
       face(41,800)
       rect(109,y+60,c.measureText(name).width+22,26,calm?'#b7e0ff':'#ffcab2')
       label(name+(r.nested?(en?' · In thread':' · 楼中楼'):''),119,y+78,41,800)
       c.textAlign='right'
       const score=en?r.likes?.replace(/([\d.]+)万/,(_,n)=>Math.round(Number(n)*10)+'k'):r.likes
-      if(score)label('♥ '+score+(en?' likes':' 赞'),951,y+78,36,750,'#a33827')
+      if(score)label('♥ '+score,951,y+78,36,750,'#a33827')
       c.textAlign='left'
       lines.forEach((s,i)=>label(s,115,y+155+i*68,48,650))
       y+=h+38
     }
     drawQR(c,url,64,foot+20,256)
-    label(en?'Scan for the full conversation':'扫码看这道题的全部回法',354,foot+102,40,800)
-    label(en?'Translated from Xiaohongshu':'选自小红书评论区 · 赞数为采集时记录',354,foot+173,33)
-    label(en?'Likes on the original comments':'接话小抄 · 精选版',354,foot+231,32,550,'#565048')
+    label(en?'Scan for all replies':'扫码看全部回复',354,foot+131,43,800)
+    label(en?'Translated from Xiaohongshu':'选自小红书评论区',354,foot+200,35,550,'#565048')
     label(url,68,foot+322,29,620)
     return new Promise((resolve,reject)=>canvas.toBlob(b=>b?resolve(b):reject(Error('PNG')),'image/png'))
   }
@@ -132,11 +131,8 @@
     const filtered=replies.length!==card.replies.length
     const preview=location.origin!=='https://reply.xiaosang.cc'
     const hint=filtered
-      ? t('图片只含千赞回复，链接和二维码打开整题。','Image shows 1k+ replies. Link and QR open the full prompt.')
-      : t('长按图片可保存。','Long-press the image to save it.')
-    const previewHint=filtered
-      ? t('图片只含千赞回复，链接和二维码指向线上整题。新题建议发图。','Image shows 1k+ replies. Link and QR open all online. Send new prompts as images.')
-      : t('链接和二维码指向正式站，新题建议发图。','Link and QR open the live site. Send new prompts as images.')
+      ? t('图片只含千赞回复，链接和二维码打开线上整题。','Image shows 1k+ replies. Link and QR open the full live prompt.')
+      : preview?t('新题请发图，链接和二维码指向正式站。','Link and QR open the live site. Send new prompts as images.'):''
     // Ignore completions for a dismissed prompt or an action the user superseded.
     let action=0
     const feedback=text=>{
@@ -198,12 +194,12 @@
         previewUrl=null
         error.hidden=false
         error.querySelector('p').textContent=t('图片生成失败','Image unavailable')
-        if(request===action)feedback(t('可以重试或复制链接。','Try again or copy the link.'))
+        if(request===action)feedback('')
         return
       }
       art.scrollTop=0
       save.disabled=false
-      if(request===action)feedback(preview?previewHint:hint)
+      if(request===action)feedback(hint)
       const name='reply-'+card.id+'.png'
       save.onclick=()=>{
         ++action

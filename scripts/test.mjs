@@ -72,7 +72,7 @@ try {
     window.overruns=[]
     window.renderedReplies=0
     CanvasRenderingContext2D.prototype.fillText=function(s,x,y,...args){
-      if(/^(Tactful|Playful|高情商回复|搞笑神回复)/.test(s)&&this.font.includes('41px'))window.renderedReplies++
+      if(/^(Tactful|Playful|高情商|搞笑)/.test(s)&&this.font.includes('41px'))window.renderedReplies++
       const width=this.measureText(s).width
       if((x===110||x===115)&&(x+width>980||/^[，。？！、”’）】》」.,!?:;；：)]/u.test(s)||/[“‘（《「【(]$/u.test(s)))window.overruns.push(s)
       if((this.textAlign==='right'?x-width<0:x+width>this.canvas.width)||y>this.canvas.height)window.overruns.push([x,y,width])
@@ -83,8 +83,10 @@ try {
   for (const width of [320,360,375,390,430,768,1440]){
     await page.setViewportSize({width,height:width>=768?900:844})
     await page.goto(entry)
-    const badgeSize=await page.locator('.stamp').evaluate(el=>el.offsetWidth?parseFloat(getComputedStyle(el).fontSize):null)
-    assert.ok(badgeSize===null||badgeSize>=11,'Unreadable edition label at '+width)
+    const catalog=page.getByRole('button',{name:/题目目录，01 /})
+    assert.ok((await catalog.boundingBox()).height>=44,'Small index button at '+width)
+    assert.ok(await page.locator('#index').evaluate(el=>parseFloat(getComputedStyle(el).fontSize)>=12))
+    assert.ok(await page.locator('#source').evaluate(el=>el.offsetHeight>=44))
     const stats=await page.evaluate(verify)
     assert.deepEqual(stats.issues,[],JSON.stringify([width,stats.issues]))
     assert.equal(stats.copies,stats.answers+stats.highAnswers)
@@ -143,7 +145,14 @@ try {
     assert.equal(fixed.length,3)
     assert.ok(fixed.every(([,y,w,h])=>w>=44 && h>=44 && y+h<=height && y>height-100))
     assert.equal(await page.locator('.answer p:visible').count(),await page.evaluate(()=>window.cards[0].replies.length))
-    await page.locator('.answer button').first().click()
+    const firstCopy=page.locator('.answer button').first()
+    // Short landscape screens need to scroll to the button before measuring it.
+    await firstCopy.evaluate(el=>el.scrollIntoView({block:'center'}))
+    const target=await firstCopy.boundingBox()
+    await firstCopy.click()
+    await page.locator('.answer:first-child button.copied').waitFor()
+    assert.deepEqual(await firstCopy.boundingBox(),target)
+    assert.equal(await firstCopy.locator('use').getAttribute('href'),'#check')
     assert.deepEqual(await buttons(),fixed)
     await page.evaluate(()=>scrollTo(0,document.body.scrollHeight))
     assert.ok(await page.evaluate(()=>scrollY>0))
@@ -159,12 +168,15 @@ try {
     }
     await page.locator('.answer button').last().evaluate(el=>el.scrollIntoView({block:'center'}))
     await page.locator('.answer button').last().click()
-    await page.locator('#toast.show').waitFor()
-    assert.ok(await page.evaluate(()=>document.querySelector('#toast').getBoundingClientRect().bottom<=document.querySelector('.controls').getBoundingClientRect().top))
+    await page.locator('.answer:last-child button.copied').waitFor()
+    assert.equal(await page.locator('.answer button.copied').count(),1)
+    assert.equal(await page.isVisible('#toast.show'),false)
+    assert.ok((await page.textContent('#copyStatus')).includes(String(await page.locator('.answer').count())))
     for(const action of ['#forward','#back','#random']){
       const old=await page.innerText('#index')
       await page.click(action)
       assert.notEqual(await page.innerText('#index'),old)
+      assert.equal(await page.locator('.copied').count(),0)
       assert.equal(await page.evaluate(()=>scrollY),0)
       assert.deepEqual(await buttons(),fixed)
     }
@@ -241,6 +253,11 @@ try {
     payload:window.protectMetrics('event',{url:location.href,referrer:'https://example.org/p?q=x#y'})
   }))
   assert.deepEqual(result,{events:['filter_popular'],payload:{url:home,referrer:'https://example.org'}})
+  await page.click('#popular')
+  await page.click('#share')
+  await page.waitForSelector('#poster[src]',{timeout:10000})
+  assert.equal(await page.textContent('#shareStatus'),'')
+  await page.click('#closeShare')
   assert.deepEqual(errors,[])
   console.log('Decoded '+(2*cards.length+1)+' QR targets. Desktop and mobile PNG, copied links, deep links and bookmarks passed.')
 } finally { await browser.close() }

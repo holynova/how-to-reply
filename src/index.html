@@ -38,11 +38,9 @@
 <symbol id="prev" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol>
 <symbol id="next" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
 <symbol id="dice" viewBox="0 0 24 24"><g transform="rotate(14 12 12)"><rect x="3.5" y="3.5" width="17" height="17" rx="4"/><path d="M8 8h.1m3.9 4h.1m3.9 4h.1" stroke-width="3.1"/></g></symbol>
-<symbol id="chain" viewBox="0 0 24 24"><path d="m10.5 6.5 2.2-2.2a5 5 0 0 1 7 7l-2.2 2.2m-4 4-2.2 2.2a5 5 0 0 1-7-7l2.2-2.2m2.1 4.9 6.8-6.8"/></symbol>
 <symbol id="info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.1"/></symbol>
-<symbol id="chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+<symbol id="check" viewBox="0 0 24 24"><path d="m4 12 5 5 11-11" stroke-width="2.6"/></symbol>
 <symbol id="starIcon" viewBox="0 0 24 24"><path d="m12 2 3 6.4 7 1-5.1 5 1.3 7.1-6.2-3.4-6.2 3.4 1.3-7.1-5.1-5 7-1z"/></symbol>
-<symbol id="eye" viewBox="0 0 24 24"><path d="M2 12Q12-3 22 12 12 27 2 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
 <symbol id="send" viewBox="0 0 24 24"><path d="M12 15V3m-4 4 4-4 4 4M5 11H3v10h18V11h-2"/></symbol>
 <symbol id="fire" viewBox="0 0 24 24"><path d="M9 2c6 1 8 6 7 10 2-1 3-2 3-4 5 7 1 14-7 14S1 15 5 9c0 2 1 3 2 3C10 9 11 6 9 2Z"/><path d="M12 15c-5 5-2 7 0 7s5-3 0-7Z" fill="#ffdb5a"/></symbol>
 </defs></svg>
@@ -55,7 +53,7 @@
 </section>
 <div id="app" class="shell" hidden>
 <header>
-  <h1><img src="logo.svg" alt="">接话小抄<span class="stamp">精选版</span></h1>
+  <h1><img src="logo.svg" alt="">接话小抄</h1>
   <div class="tools">
     <button id="share" aria-label="分享本题"><svg><use href="#send"/></svg></button>
     <button id="find" aria-label="搜索题目和回复"><svg><use href="#search"/></svg></button>
@@ -70,19 +68,22 @@
   <section id="sheet" aria-label="问题和精选回复">
     <article class="question box">
       <div class="gold">
-      <div class="qtop"><span id="tag"></span><span id="index"></span><span id="replyCount"></span><img src="duck.svg" alt="" class="duck"></div>
+      <div class="qtop">
+        <span id="tag"></span>
+        <button id="catalog" aria-haspopup="dialog" title="题目目录"><svg aria-hidden="true"><use href="#list"/></svg><span id="index"></span></button>
+        <img src="duck.svg" alt="" class="duck">
+      </div>
       <div class="prompt"><p id="scene"></p><h2 id="line" aria-live="polite"></h2></div>
       <button id="star" aria-label="收藏本题"><svg><use href="#mark"/></svg></button>
       </div>
-      <div class="post-stats" aria-label="原帖数据">
-        <strong>原帖</strong>
-        <span><svg aria-hidden="true"><use href="#heart"/></svg><b id="postLikes"></b> 赞</span>
-        <span><svg aria-hidden="true"><use href="#starIcon"/></svg><b id="postSaves"></b> 收藏</span>
-        <span><svg aria-hidden="true"><use href="#eye"/></svg>浏览未显示</span>
-      </div>
+      <a class="post-stats" id="source" target="_blank" rel="noopener noreferrer">
+        <strong>原帖 ↗</strong>
+        <span><svg aria-hidden="true"><use href="#heart"/></svg><b id="postLikes"></b></span>
+        <span><svg aria-hidden="true"><use href="#starIcon"/></svg><b id="postSaves"></b></span>
+        <span>浏览未显示</span>
+      </a>
     </article>
-    <div class="answers box"></div>
-    <aside class="advice"><strong id="tipLabel">接话提示</strong><span id="advice"></span></aside>
+    <section class="answers box"></section>
   </section>
   <nav class="controls" aria-label="换题">
     <button id="back" class="box"><svg><use href="#prev"/></svg>上一题</button>
@@ -90,21 +91,17 @@
     <button id="forward" class="box">下一题<svg><use href="#next"/></svg></button>
   </nav>
   <footer>
-    <button id="catalog"><svg><use href="#list"/></svg>题目目录</button>
-    <a id="source" target="_blank" rel="noopener noreferrer"><svg><use href="#chain"/></svg>小红书原帖</a>
-    <button id="about"><svg><use href="#info"/></svg>选评说明</button>
-    <div class="under">
-      <button id="language" lang="en">English</button>
-      <a id="repo" href="https://github.com/holynova/how-to-reply" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-      <span id="release">v2.1.1</span>
-    </div>
+    <button id="about" aria-haspopup="dialog"><svg aria-hidden="true"><use href="#info"/></svg>选评说明</button>
+    <button id="language" lang="en">English</button>
+    <a id="repo" href="https://github.com/holynova/how-to-reply" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+    <span hidden id="release">v2.1.2</span>
   </footer>
 </main>
 </div>
 <dialog id="modal" aria-labelledby="dialog-title">
   <div class="head"><h2 id="dialog-title"></h2><button id="dismiss" aria-label="关闭"><svg><use href="#close"/></svg></button></div>
   <div id="switcher" role="group" aria-label="目录范围" hidden>
-    <button id="ready">已选问答</button><button id="allPrompts" hidden>全部</button><button id="pending">待看原帖</button>
+    <button id="ready">已选问答</button><button id="allPrompts" hidden>全部</button><button id="pending">待核对</button>
   </div>
   <div id="lookup"><svg><use href="#search"/></svg><input type="search" aria-label="搜索题目和回复" placeholder="搜题目、场景或回复" enterkeyhint="search"></div>
   <div id="matches"></div>
@@ -120,6 +117,7 @@
   </div>
   <div class="sends"><button id="native">分享</button><button id="savePNG">保存图片</button><button id="copyLink">复制链接</button></div>
 </dialog>
+<div id="copyStatus" role="status"></div>
 <div id="toast" role="status"></div>
 </body>
 </html>
