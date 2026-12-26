@@ -1,0 +1,21 @@
+{
+  "name": "how-to-reply",
+  "version": "2.0.1",
+  "private": true,
+  "license": "UNLICENSED",
+  "description": "接话小抄 · 高赞版 | A mobile collection of Chinese conversation prompts and replies",
+  "packageManager": "pnpm@10.33.0",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node scripts/test.mjs",
+    "preview": "python3 -m http.server 5187 --bind 127.0.0.1 --directory dist"
+  },
+  "devDependencies": {
+    "jsqr": "1.4.0",
+    "marked": "17.0.1",
+    "playwright": "1.56.1",
+    "pngjs": "7.0.0",
+    "qrcode": "1.5.4",
+    "wrangler": "4.128.0"
+  }
+}

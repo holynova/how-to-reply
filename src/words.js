@@ -1,0 +1,854 @@
+window.words = {
+  "en": {
+    "68ece687000000000301a464": {
+      "scene": "A coworker blames the new hire",
+      "question": "Funny how the printer broke just as you got here.",
+      "replies": [
+        "Pat the printer and say, “Looks like this old thing only picks on new hires.”",
+        "Did you turn nasty when I got here, too?",
+        "Guess it doesn’t like me. You’ll have to handle the printing. It only listens to you.",
+        "Funny how I get the blame as soon as you open your mouth.",
+        "What a passive-aggressive printer.",
+        "Do you mean you think I broke it? (Ask with a straight face.)"
+      ],
+      "advice": [
+        "把话题引回打印机，既能解围，也不必认下没做过的事。",
+        "Blame the printer and you can defuse the moment without taking the blame."
+      ]
+    },
+    "6729dd95000000003c01d766": {
+      "scene": "A stranger in the lift demands",
+      "question": "Press eight for me.",
+      "replies": [
+        "Just press it for them.",
+        "Sure. There’s an eight-in-ten chance he likes me.",
+        "Lower your voice and ask, “How can you see me?”",
+        "Look puzzled and mutter, “Wow, lifts have voice control now?”"
+      ],
+      "advice": [
+        "对方只想按个楼层时，顺手帮忙最省心。玩笑要看气氛。",
+        "A quick favor may be enough. Save the jokes for someone who will enjoy them."
+      ]
+    },
+    "6417e6c60000000013034656": {
+      "scene": "A coworker calls you out on payday",
+      "question": "You make so much. Dinner’s on you, right?",
+      "replies": [
+        "No dinner. I’m saving up to buy each of you a house.",
+        "With that much reach, why don’t you build us a road?",
+        "I have plenty of work too. Want me to share that around?",
+        "With what you earn, how can you even think about dinner?"
+      ],
+      "advice": [
+        "借“分工作”接住“分工资”的玩笑，顺势把请客的决定权留给自己。",
+        "Offer to share the workload and keep the dinner invitation optional."
+      ]
+    },
+    "65fa619e00000000130258f8": {
+      "scene": "Your boss finds out you have a vehicle",
+      "question": "Give me a ride to the airport at six tomorrow.",
+      "replies": [
+        "I’ll charge it tonight. Do you have a helmet? I’d hate to get pulled over.",
+        "Let’s agree up front. You pedal on the way there, I’ll pedal on the way back.",
+        "Of course. I’ll be downstairs on time tomorrow."
+      ],
+      "advice": [
+        "先想清楚自己是否方便。答应接送的回复只适合确实愿意帮忙时。",
+        "Only promise a ride if you actually want to give one."
+      ]
+    },
+    "6900411d00000000030119a6": {
+      "scene": "An older passenger on the subway asks",
+      "question": "Didn’t your mom teach you to give up your seat for elders?",
+      "replies": [
+        "But you don’t look a day over eighteen.",
+        "My mom always gives me her seat."
+      ],
+      "advice": [
+        "这句夸奖能缓和气氛。需要座位时，也可以直接说明自己的需要。",
+        "The compliment softens the exchange. You can also say you need the seat."
+      ]
+    },
+    "6922fd73000000000d00ffe1": {
+      "scene": "Your manager makes an observation",
+      "question": "You seem pretty quiet.",
+      "replies": [
+        "Give a shy little chuckle.",
+        "I’m an introvert, but that doesn’t define how I work. Listening helps me understand what people need and respond precisely.",
+        "You can trust me with anything, boss. I can keep a secret.",
+        "Depends who I’m with."
+      ],
+      "advice": [
+        "把性格和工作表现分开，再举一个倾听能解决问题的例子。",
+        "Separate temperament from performance and give an example of how listening helps."
+      ]
+    },
+    "6a3274f0000000001c027353": {
+      "scene": "Your crush texts you",
+      "question": "I’m crying.",
+      "replies": [
+        "No need to report your emotions to me.",
+        "(Says lots of comforting things.)",
+        "If there’s any part of crying you need help with, ask me.",
+        "I really love you. What made you cry?"
+      ],
+      "advice": [
+        "先确认对方是否真的难过。需要安慰时，请别用冷笑话。",
+        "Check whether they’re actually upset. Skip the deadpan jokes if they need comfort."
+      ]
+    },
+    "691be3f600000000190270cb": {
+      "scene": "A coworker assigns you a chore",
+      "question": "The office is dirty. Mop it if you’re free.",
+      "replies": [
+        "It is a little dirty. Start with your area. I’ll do mine when I finish up.",
+        "I thought you were on the phone with the cleaners.",
+        "It’ll be clean once you leave.",
+        "My mind’s even dirtier. I caught myself thinking you were bullying me at work, picking on me and pushing me around."
+      ],
+      "advice": [
+        "明确各自的区域和时间，比争论谁更闲更容易收场。",
+        "Agree on who handles which area and when."
+      ]
+    },
+    "65fe58e20000000014004229": {
+      "scene": "An interviewer poses a puzzle",
+      "question": "How would you get a glass of milk back out of the ocean?",
+      "replies": [
+        "I wouldn’t try. The effort would far outweigh the return.",
+        "Throw the glass in too. Now the whole ocean is in the glass.",
+        "Press Ctrl+Z to undo the milk."
+      ],
+      "advice": [
+        "一道题有几种思路，面试时可以先解释自己的判断依据。",
+        "In an interview, explain why you chose that approach."
+      ]
+    },
+    "66235c57000000001c00489a": {
+      "scene": "A coworker comments on your body",
+      "question": "Big hips! You’ll have an easy time having kids.",
+      "replies": [
+        "Having kids is easy. Raising them well is hard. Otherwise they grow up cracking jokes about people’s backsides.",
+        "Is it insecurity that makes everything look big to you? Ha!"
+      ],
+      "advice": [
+        "身材和生育都很私密。直接说不接受这种评论也完全合理。",
+        "Body and fertility are private. You can ask them to stop."
+      ]
+    },
+    "6a980562000000001001d7a7": {
+      "scene": "Someone you just met asks",
+      "question": "How old are you?",
+      "replies": [
+        "How old would you like me to be?"
+      ],
+      "advice": [
+        "调侃适合双方都轻松的场合。年龄也可以不透露。",
+        "Keep it playful only if you both feel comfortable. You can keep your age private."
+      ]
+    },
+    "6631e5ad000000001e018b66": {
+      "scene": "After you bring your boss a gift",
+      "question": "No more gifts next time. We’re practically family!",
+      "replies": [
+        "That’s why I brought my best wishes. I wouldn’t do it for a stranger.",
+        "If you see me as family, it’s only right to bring family a gift.",
+        "You’re my boss and an elder I respect. This gift carries my good wishes. Shouldn’t I bring them when visiting an elder?"
+      ],
+      "advice": [
+        "如果对方明确希望不再送礼，感谢对方并尊重这个要求。",
+        "If they ask you to stop bringing gifts, respect their request."
+      ]
+    },
+    "65f3c9d70000000012034b68": {
+      "scene": "A coworker sees you and exclaims",
+      "question": "Oh wow, you’re so fat!",
+      "replies": [
+        "Ha, like you, I can’t keep my mouth shut.",
+        "“You’re so fat.” “It’s because of you.” “What’s it got to do with me?” “Exactly. What’s it got to do with you?”"
+      ],
+      "advice": [
+        "这两条都带刺。若想维持工作关系，直接请对方别评价身材更稳妥。",
+        "Both are sharp. A direct request to stop may work better with colleagues."
+      ]
+    },
+    "6af98959000000001802680b": {
+      "scene": "Your crush texts mid-conversation",
+      "question": "I’m off to take a shower.",
+      "replies": [
+        "I said, “Video call?” And they actually called."
+      ],
+      "advice": [
+        "这条是网友讲的经历。视频通话需要双方事先同意。",
+        "This is an anecdote. Ask for consent before any video call."
+      ]
+    },
+    "65f7be340000000012035698": {
+      "scene": "An interviewer looks at your CV",
+      "question": "Your qualifications are a little light.",
+      "replies": [
+        "If I’ve made it this far, your company clearly considers more than academic credentials."
+      ],
+      "advice": [
+        "接下来用项目成果具体说明你能为岗位带来什么。",
+        "Follow up with a concrete result from your work."
+      ]
+    },
+    "6aeef07a00000000150136fe": {
+      "scene": "After criticizing you, a colleague adds",
+      "question": "I’m not singling you out.",
+      "replies": [
+        "Thanks for that. Let’s not single anyone else out either."
+      ],
+      "advice": [
+        "这句有反讽意味。要解决问题，可以请对方说清具体是哪件事。",
+        "This is ironic. Ask for specifics if you want to resolve the issue."
+      ]
+    },
+    "6af84a220000000016018b9f": {
+      "scene": "Your crush tests the waters",
+      "question": "Is there someone you like?",
+      "replies": [
+        "Did you lose a dare?"
+      ],
+      "advice": [
+        "一句反问把试探抛回去，适合熟悉的朋友。认真表白时别急着开玩笑。",
+        "A teasing question works with friends. Take a sincere confession seriously."
+      ]
+    },
+    "67fc8da9000000000f03260a": {
+      "scene": "After you finish a project",
+      "question": "How do you respond when your boss praises you?",
+      "replies": [
+        "It was hard work, for sure, but well worth it."
+      ],
+      "advice": [
+        "接住肯定，再点出最值得的一件事，让回应更具体。",
+        "Accept the praise and name one thing that made the effort worthwhile."
+      ]
+    },
+    "69364e3c000000001b0303d2": {
+      "scene": "They make you the butt of a joke",
+      "question": "I was only joking. Why take it so seriously?",
+      "replies": [
+        "You don’t need to crack a joke. You’re funny enough already."
+      ],
+      "advice": [
+        "这句能顶回去，也容易升级争执。想止住玩笑，可以直接说明自己不喜欢。",
+        "This comeback bites. If you want the jokes to stop, say you don’t enjoy them."
+      ]
+    },
+    "6a3cf1f70000000016025bea": {
+      "scene": "A coworker sizes you up",
+      "question": "My bag costs more than your entire outfit.",
+      "replies": [
+        "Oh, sweetie. What are we going to do about that?",
+        "And yet here we are, working the exact same job.",
+        "What kind of bag? The one under your eyes?",
+        "In that case, can you support me too?"
+      ],
+      "advice": [
+        "转到两人共同的工作上，能打断攀比。最后两句只适合熟人互损。",
+        "A reminder that you work together can cut the comparison short. The last two are for close friends."
+      ]
+    },
+    "6a24f0d500000000170094ff": {
+      "scene": "Your crush sends a morning text",
+      "question": "I just woke up.",
+      "replies": [
+        "Wish I could wake up like you.",
+        "Is texting me the first thing you do in the morning?",
+        "A guy who knows how to wake up? Huge green flag.",
+        "If you need any help waking up, just ask."
+      ],
+      "advice": [
+        "顺着“第一件事”接话，给对方一个表达好感的机会。",
+        "Ask whether you were their first thought of the day to leave room for flirting."
+      ]
+    },
+    "69f446b8000000001a036510": {
+      "scene": "Your late-night chat winds down",
+      "question": "I’m going to sleep.",
+      "replies": [
+        "Zz…Zzz…ZZz……"
+      ],
+      "advice": [
+        "用呼噜声模仿对方，轻松结束聊天。",
+        "A mock snore can be a playful way to end the conversation."
+      ]
+    },
+    "6b210fba000000000e003ab5": {
+      "scene": "Your partner’s mother asks",
+      "question": "How much do you expect as a bride price?",
+      "replies": [
+        "Let the couple agree first. Once they’re both happy, the parents can handle the formalities."
+      ],
+      "advice": [
+        "先确认两个人的意愿，别在没商量好时替对方做主。",
+        "Talk it through as a couple before making promises on your partner’s behalf."
+      ]
+    },
+    "6a2551950000000016025013": {
+      "scene": "A colleague says to your face",
+      "question": "I really dislike you.",
+      "replies": [
+        "Please keep personal feelings out of work.",
+        "Noted.",
+        "Every action has an equal and opposite reaction."
+      ],
+      "advice": [
+        "先分清工作和私人情绪。如果只想结束对话，两个字也够了。",
+        "Keep work and personal feelings separate. A short acknowledgment can end the exchange."
+      ]
+    },
+    "6453cbcd0000000027013294": {
+      "scene": "A coworker points to your lipstick",
+      "question": "That looks just like the lipstick I lost the other day.",
+      "replies": [
+        "Then don’t steal mine.",
+        "Who stole her lipstick? Whoever it was, please leave mine alone!",
+        "Really? I hope mine doesn’t disappear just as yours turns up.",
+        "Really? You’ve got great taste. We like the same things!",
+        "Watch what you say. I’m practicing my comebacks."
+      ],
+      "advice": [
+        "把“相似”解释成眼光一致，既能接住话，又不必替对方的暗示辩解。",
+        "Frame the resemblance as shared taste without getting drawn into a defense."
+      ]
+    },
+    "64e098800000000003022d5b": {
+      "scene": "A new coworker asks",
+      "question": "Did you get in through connections?",
+      "replies": [
+        "That’s right! How did you know? Thanks. Don’t tell anyone or I’ll fire you.",
+        "No. Why, did you?",
+        "I took the subway."
+      ],
+      "advice": [
+        "“坐地铁”把来历偷换成上班路线，避开了对方的预设。",
+        "A subway joke turns a question about your background into a question about your commute."
+      ]
+    },
+    "6685307f000000001e012780": {
+      "scene": "Your boss sighs",
+      "question": "I’m getting old.",
+      "replies": [
+        "Anyone can grow older. Few people reach your level of wisdom.",
+        "I’m terrible at tact. Don’t put me on the spot like that!",
+        "Give you a plow and I bet you could still till half an acre!"
+      ],
+      "advice": [
+        "比起硬说“不老”，说出你从对方身上学到的经验，会显得更真诚。",
+        "Mention something you learned from them to make the compliment specific."
+      ]
+    },
+    "6613fde80000000004018607": {
+      "scene": "Your boyfriend sets a rule for gifts",
+      "question": "I can buy it for you, but you can’t ask for it.",
+      "replies": [
+        "If you offered on your own, would I have to ask?",
+        "Isn’t love about caring and being generous? Or is it a contest to see who can type faster?"
+      ],
+      "advice": [
+        "先把表达需要和对方是否答应分开。说出愿望并不等于要求对方照做。",
+        "You can express a wish and still leave room for a no."
+      ]
+    },
+    "67992340000000001801a1a5": {
+      "scene": "Your crush finds an excuse for a date",
+      "question": "I accidentally bought two movie tickets. Are you free?",
+      "replies": [
+        "I’m free. I just accidentally canceled my other plans.",
+        "Be more careful next time."
+      ],
+      "advice": [
+        "想赴约，就顺着“不小心”接住。想婉拒，第二句可能会被误读成嫌弃。",
+        "Echo the word “accidentally” to say yes. The second line may sound dismissive."
+      ]
+    },
+    "697ae081000000001a02d75e": {
+      "scene": "Your crush breaks the silence",
+      "question": "What are you up to?",
+      "replies": [
+        "I’ve been thinking about something.",
+        "Polishing our chat window."
+      ],
+      "advice": [
+        "故意留半句话，给对方一个自然的追问机会。",
+        "An unfinished thought gives them a natural follow-up."
+      ]
+    },
+    "63eb28710000000013001427": {
+      "scene": "You tell a family friend she looks young",
+      "question": "I’m already 53. I’m getting old!",
+      "replies": [
+        "Fifty-three? I’d never have guessed. Time hasn’t left a trace.",
+        "Heroes need no pedigree and beauties need no birth date.",
+        "Time really does play favorites with you.",
+        "If I’m doing as well as you at 53, I’ll be delighted."
+      ],
+      "advice": [
+        "说出你欣赏的状态，往往比反复猜年龄更贴心。",
+        "Say what you admire about her rather than guessing her age."
+      ]
+    },
+    "6423b2d7000000001300b936": {
+      "scene": "Your crush pinches your cheek",
+      "question": "You’re pretty cute.",
+      "replies": [
+        "Please don’t say that! I haven’t practiced my comebacks enough to know what to say!",
+        "Only because you love me.",
+        "Did you wash your hands?"
+      ],
+      "advice": [
+        "喜欢这个互动才接梗。如果不喜欢被碰，先说出自己的边界。",
+        "Only flirt if the touch is welcome. You can ask them to stop."
+      ]
+    },
+    "63dfaba000000000180115ac": {
+      "scene": "A senior colleague asks at dinner",
+      "question": "Liu’s not very fair. What do you think?",
+      "replies": [
+        "I’m even worse.",
+        "Which Liu do you mean?"
+      ],
+      "advice": [
+        "把评价转回自己，免得跟着议论不在场的人。",
+        "Make yourself the punchline to avoid gossiping about an absent colleague."
+      ]
+    },
+    "63f965f50000000027028b8a": {
+      "scene": "You arrive late to someone else’s dinner",
+      "question": "You’re so reliable. Skipped the food and came straight to pay!",
+      "replies": [
+        "It’s someone else’s night to host. I won’t steal their thunder. Let me treat you all another time.",
+        "I’m trying to think of a tactful reply, so don’t push your luck.",
+        "I wouldn’t dare take the credit. Everyone came because of you!"
+      ],
+      "advice": [
+        "把主场还给原本请客的人，也可以另外约一次。",
+        "Give the host credit and suggest taking a turn another day."
+      ]
+    },
+    "64b9d477000000000c035af6": {
+      "scene": "Someone replies with slang for “impressive”",
+      "question": "6!",
+      "replies": [
+        "6 = 5+2+0−1−3−1+4. Is that a coded declaration of love? I politely decline.",
+        "Even the kid next door can count to ten."
+      ],
+      "advice": [
+        "“6”可能是佩服，也可能是调侃。熟人之间才适合拿数字继续接梗。",
+        "The number can signal praise or sarcasm. These number jokes work best with friends."
+      ]
+    },
+    "6527d4c2000000001d01643c": {
+      "scene": "Your supervisor sees you claim a group cash gift",
+      "question": "Why is an intern taking a share?!",
+      "replies": [
+        "Once I’m permanent, I’ll pay everyone back double. Thanks for the guidance!",
+        "Sorry. I was so busy collecting the cash I forgot to deal with you.",
+        "I wouldn’t be so lucky without your generosity."
+      ],
+      "advice": [
+        "先感谢对方，顺势表达想留下来的意愿。第二种回法适合当段子看。",
+        "Thank them and hint that you hope to stay on. Treat the sharp comeback as a joke."
+      ]
+    },
+    "67850762000000001903617c": {
+      "scene": "Someone changes the subject during a debate",
+      "question": "You’re getting emotional. Calm down.",
+      "replies": [
+        "You’ve avoided the subject and called me emotional. Let’s get back to the point.",
+        "Before judging my emotions, try understanding what I’m saying."
+      ],
+      "advice": [
+        "先指出话题发生了变化，再邀请对方回到问题本身。",
+        "Name the change of subject and bring the discussion back to the issue."
+      ]
+    },
+    "64ce2a3d000000000c037476": {
+      "scene": "A friend of your partner compares you to an ex",
+      "question": "His ex was better than you.",
+      "replies": [
+        "Don’t be upset, babe. He’s not as good as my ex’s friends. They’d never say that."
+      ],
+      "advice": [
+        "这句借用对方的比较方式，点出被比较的尴尬。也可以直说你不接受这种玩笑。",
+        "Turning the comparison around shows why it hurts. You can also simply ask them to stop."
+      ]
+    },
+    "694fb11b000000001e0012cc": {
+      "scene": "A roommate insults you as you come in",
+      "question": "You walk in and suddenly the whole room stinks.",
+      "replies": [
+        "No clue. But I do look fabulous, thank you.",
+        "Yes, because you just opened your mouth."
+      ],
+      "advice": [
+        "可以用押韵转移话题。若对方持续羞辱你，优先离开冲突现场，找可信任的人帮忙。",
+        "A rhyme can deflect the insult. Get support if this keeps happening."
+      ]
+    },
+    "66167245000000001b01004f": {
+      "scene": "You serve your boss a generous bowl of rice",
+      "question": "That much? Are you feeding a pig?",
+      "replies": [
+        "Silly, of course I am. You’re my adorable little piglet!",
+        "I wouldn’t flatter myself. Have you seen what pig farmers earn compared with me?",
+        "Someone as big-hearted as you deserves a big serving!"
+      ],
+      "advice": [
+        "“大量”既夸气度，又解释了分量。另两句是戏谑，工作场合别照搬。",
+        "A Chinese pun praises the boss’s generosity while explaining the generous portion. Keep the jokes for friends."
+      ]
+    },
+    "6b1d743c0000000013004e0b": {
+      "scene": "Your partner sends you money",
+      "question": "How do you acknowledge the transfer?",
+      "replies": [
+        "Good things come in pairs. Send another!",
+        "Thank you. I’ll spend it carefully.",
+        "Thanks, honey. I’m choosing you again in my next life."
+      ],
+      "advice": [
+        "真诚说声谢谢就够了。“再来一个”只适合彼此都懂的玩笑。",
+        "A sincere thank-you goes a long way. Only ask for a second gift if the joke is mutual."
+      ]
+    },
+    "68fafabe000000000301ec8e": {
+      "scene": "When you object, they shrug",
+      "question": "Just take it.",
+      "replies": [
+        "You take it. I’ll dish it out."
+      ],
+      "advice": [
+        "这句玩的是“攻”和“受”的双关，可能让人尴尬。严肃场合直接表达拒绝更清楚。",
+        "The joke plays on two meanings of “take it” in Chinese. A direct no works better in a serious situation."
+      ]
+    },
+    "68817126000000002001a462": {
+      "scene": "You invite your boss to dinner",
+      "question": "Who else have you invited?",
+      "replies": [
+        "I wanted to check your schedule first, so I haven’t asked anyone else yet. How many will be coming with you? I can invite anyone you’d like to include."
+      ],
+      "advice": [
+        "先说清邀请进度，再把加人的安排接过来。",
+        "Say who has been invited, then offer to handle any extra invitations."
+      ]
+    },
+    "66e9280c000000000c0182f5": {
+      "scene": "Someone asks about your income",
+      "question": "How much do you make a year?",
+      "replies": [
+        "Why, do you need a loan?",
+        "Would you mind if I kept that to myself?"
+      ],
+      "advice": [
+        "反问能把话题带开。想留点余地，就用第二句轻轻谢绝。",
+        "A cheeky question changes the subject. The second answer offers a gentler way out."
+      ]
+    },
+    "69e5fb2f000000002300761a": {
+      "scene": "A relative worries about your future",
+      "question": "If you never marry, who will look after you when you’re old?",
+      "replies": [
+        "Who knows which of us would end up looking after the other?"
+      ],
+      "advice": [
+        "一句反问提醒对方，照顾是双向的。",
+        "A small question reminds them that care goes both ways."
+      ]
+    },
+    "65d7e2e90000000007025785": {
+      "scene": "A message from your crush",
+      "question": "I miss you.",
+      "replies": [
+        "Of all my admirers, you’re the neediest."
+      ],
+      "advice": [
+        "故意装作追求者很多，适合平常就会互相调侃的两个人。",
+        "Pretending to have a whole fan club works if you already tease each other."
+      ]
+    },
+    "67f90184000000001c000383": {
+      "scene": "Mid-argument, they try to get a rise out of you",
+      "question": "Getting worked up, are we?",
+      "replies": [
+        "A dog just bit me. Of course I’m in a hurry. I’ve got to get a rabies shot!"
+      ],
+      "advice": [
+        "这句把着急偷换成赶时间，攻击性很强，适合当段子看。",
+        "The pun switches from being upset to being in a hurry. It’s a sharp insult, best read as a joke."
+      ]
+    },
+    "69e229190000000023010a86": {
+      "scene": "Your crush vents after a long day",
+      "question": "I’m exhausted.",
+      "replies": [
+        "Have the people complained about being tired?"
+      ],
+      "advice": [
+        "这是假装在开动员会。要是对方真的很辛苦，先听听发生了什么。",
+        "The line mimics a rallying cry. If they sound genuinely worn out, listen first."
+      ]
+    },
+    "62cd4c4d0000000001026398": {
+      "scene": "Someone who rarely texts first sends a greeting",
+      "question": "Morning!",
+      "replies": [
+        "Well, well, a rare visitor! Is it finally my turn today?",
+        "It’s getting late. When are we getting together?"
+      ],
+      "advice": [
+        "第一句调侃对方难得主动，第二句借“不早了”试探心意。",
+        "Tease them for finally texting first, or use the time of day to ask them out."
+      ]
+    },
+    "642bb0ab0000000013012f15": {
+      "scene": "A guy you just met asks",
+      "question": "Do you have a boyfriend?",
+      "replies": [
+        "Never mind the others. You can jump the queue."
+      ],
+      "advice": [
+        "用“插队”暗示自己对他也有兴趣。想认真发展，还是要说清关系状态。",
+        "Letting him skip the line signals interest. If this is going somewhere, be clear about your relationship status."
+      ]
+    },
+    "62adaabb000000000f001298": {
+      "scene": "You feel like teasing them at bedtime",
+      "question": "Good night.",
+      "replies": [
+        "Sleep tight. I’ll go chat with someone else."
+      ],
+      "advice": [
+        "这句故意激将，容易惹误会。只在彼此都知道是玩笑时用。",
+        "They could read this as a bid to make them jealous. Make sure you both know it’s a joke."
+      ]
+    },
+    "627b94590000000001026f28": {
+      "scene": "Someone you like makes the first move",
+      "question": "I like you.",
+      "replies": [
+        "You have excellent taste. Just like me."
+      ],
+      "advice": [
+        "夸他眼光好，顺便用“一样”告诉他你也喜欢他。",
+        "Matching their good taste tells them you feel the same way."
+      ]
+    },
+    "627654ff00000000210342d0": {
+      "scene": "Your phone lights up just as you’re drifting off",
+      "question": "Asleep yet?",
+      "replies": [
+        "Yep. Almost. Then your notification woke me up."
+      ],
+      "advice": [
+        "想早点休息时，开完玩笑可以直接约好明天再聊。",
+        "If you need sleep, follow the joke with a plan to chat tomorrow."
+      ]
+    },
+    "626fbd74000000000102b9c4": {
+      "scene": "Your crush wants to know",
+      "question": "What’s your type?",
+      "replies": [
+        "How can I know my type until you tell me what type you are?",
+        "Someone I click with. A perfectly round head helps.",
+        "I like people who ignore me.",
+        "Someone committed and loyal who makes me feel special. Kind, good-natured and emotionally steady."
+      ],
+      "advice": [
+        "用第一句暗示好感。真想谈择偶标准，就挑几条你在乎的说。",
+        "The top reply signals interest. If you want a real conversation, name a few things you value."
+      ]
+    },
+    "640a96010000000013013659": {
+      "scene": "A new acquaintance gets personal",
+      "question": "How much do you weigh?",
+      "replies": [
+        "How big are you?"
+      ],
+      "advice": [
+        "你可以不报数字。反问也会让对方尴尬，想结束话题时直接说不想聊就好。",
+        "You can keep that number private. Turning the question around can be awkward, so a simple refusal works too."
+      ]
+    },
+    "6956ab65000000002202fe1f": {
+      "scene": "A friend leaves a compliment on your post",
+      "question": "How do you return the compliment?",
+      "replies": [
+        "Not many celebrities still reply to their fans.",
+        "♡ Friendship level +5",
+        "Sweetie, that’s because beautiful eyes see beauty everywhere.",
+        "I looked like this OvO before your compliment. Now I look like this ♡v♡"
+      ],
+      "advice": [
+        "把朋友当明星，或顺势夸对方眼睛漂亮。关系够熟还可以用颜文字演一遍心情。",
+        "Treat your friend like a celebrity, compliment their eyes or let a pair of emoticons show how it feels."
+      ]
+    },
+    "636c70aa000000001b00c989": {
+      "scene": "A guy you just met asks your name",
+      "question": "What’s your name?",
+      "replies": [
+        "Wǒ Sī Ní Dié."
+      ],
+      "advice": [
+        "这几个字读起来像“我是你爹”。只在懂梗的朋友之间玩。",
+        "In Mandarin this fake name sounds like “I’m your dad.” Save it for friends who are in on the joke."
+      ]
+    },
+    "6b100a83000000002400c2a0": {
+      "scene": "Someone thanks you for a small favor",
+      "question": "Thank you!",
+      "replies": [
+        "No problem!",
+        "I appreciate your thanks.",
+        "You’re too kind."
+      ],
+      "advice": [
+        "顺手帮的小忙，一句“没事儿”就很自然。想认真回应时，可以明确接住对方的感谢。",
+        "For a small favor, keep it easy. A more explicit acknowledgment works when the thanks are heartfelt."
+      ]
+    },
+    "637db9d90000000022037cc3": {
+      "scene": "They hurt you and you’re not ready to forgive",
+      "question": "I’m sorry.",
+      "replies": [
+        "You’ve already done the sorry part. You can skip saying it."
+      ],
+      "advice": [
+        "这句话会把话说得很重。需要时间消化时，可以先暂停对话。",
+        "This reply can sound final. You can also pause and take time to think."
+      ]
+    },
+    "620c63cf000000000102ee49": {
+      "scene": "After a long shift your boss says",
+      "question": "Thanks for all your hard work!",
+      "replies": [
+        "The work isn’t hard. Life is.",
+        "It’s fine. I had it coming.",
+        "Don’t just stand there. Get me a glass of water!",
+        "Your humble servant is only doing their duty."
+      ],
+      "advice": [
+        "这些都是打工人自嘲。尤其是让领导倒水那句，留给熟悉的同事当段子。",
+        "These are workplace jokes. Save the request for a glass of water for a coworker you know well."
+      ]
+    },
+    "68aa8773000000001c00ad86": {
+      "scene": "A friend sends birthday wishes",
+      "question": "Happy birthday!",
+      "replies": [
+        "Hehe, I hope you’re happy too!"
+      ],
+      "advice": [
+        "把“快乐”也送给祝福你的人，简单又亲近。",
+        "Send a little happiness right back to your friend."
+      ]
+    },
+    "62022ce9000000000102baad": {
+      "scene": "An acquaintance asks for a loan",
+      "question": "I’m a bit short. Could you lend me some money?",
+      "replies": [
+        "Thanks. You’re the first person who thinks I have money to lend.",
+        "I don’t lend money to anyone, no matter who it is."
+      ],
+      "advice": [
+        "第一句先用玩笑缓冲。若对方继续追问，直接说出一贯的原则。",
+        "Start with humor if you like. If they press, state your usual rule."
+      ]
+    },
+    "686dcf85000000001301314b": {
+      "scene": "A coworker keeps sending you on errands",
+      "question": "Pick up my parcel for me.",
+      "replies": [
+        "I’ve been swamped. Just saw this."
+      ],
+      "advice": [
+        "如果确实在忙，等空下来再回。不需要为每一条临时消息停下手里的事。",
+        "If you really are busy, reply when you’re free. A message doesn’t have to interrupt your work."
+      ]
+    },
+    "64f72f42000000001f005465": {
+      "scene": "A coworker spots a chance to get a ride",
+      "question": "Let’s go out this weekend. You’ve got a car.",
+      "replies": [
+        "……………………No."
+      ],
+      "advice": [
+        "评论里那串长长的省略号就是包袱。想委婉一点，可以直接说这次不去。",
+        "The long pause does the comic work. For a gentler answer, simply pass this time."
+      ]
+    },
+    "652d1d65000000001d03aad9": {
+      "scene": "Someone from another team wants you to take over the meeting minutes",
+      "question": "Could you write these up for me?",
+      "replies": [
+        "Sorry, you’ll need to ask someone else.",
+        "I’ve got too much on my plate to fit that in."
+      ],
+      "advice": [
+        "说清做不了，再把安排交还给对方。无需编理由。",
+        "Be clear that you can’t take this on and let them make other arrangements."
+      ]
+    },
+    "67515596000000000202ae73": {
+      "scene": "Your boss sends ¥50 and says the change is for coffee",
+      "question": "Can you bring me breakfast for the whole week?",
+      "replies": [
+        "Hold on to the money for now. I’ll bring you a sample tomorrow. If you like it, I’ll send the menu so you can pick each day.",
+        "Thanks, boss. I’ve already had a ¥35 coffee on you today. That leaves enough for one egg a day for you.",
+        "Fifty per breakfast is too much, boss. Twenty will do."
+      ],
+      "advice": [
+        "先拿菜单确认价格，避免自己贴钱。后两句故意把预算算歪了。",
+        "Check the menu and agree on a budget first. The jokes take creative liberties with the math."
+      ]
+    },
+    "67c8822b000000000e006a9e": {
+      "scene": "Management wants two more hours of work every day",
+      "question": "The company’s losing money. Can everyone share the burden?",
+      "replies": [
+        "You hired me as an employee. I’m not a business partner.",
+        "How come nobody thought of the staff when the company was making money?"
+      ],
+      "advice": [
+        "把分担风险和分享收益放在一起说，能点出不公平的地方。真要沟通，记得说清自己的工时底线。",
+        "Pairing risk with reward highlights the imbalance. In a real discussion, spell out what hours you can work."
+      ]
+    },
+    "6a07ca3900000000360332bc": {
+      "scene": "Your boss sent you work over the weekend and follows up",
+      "question": "Why didn’t you reply over the weekend?",
+      "replies": [
+        "I was asleep.",
+        "My phone broke. It was in the shop all weekend. I got it back first thing Monday."
+      ],
+      "advice": [
+        "两句都在夸张地演示失联。遇到真实的工作安排，直接说明自己何时有空。",
+        "These jokes play up being unreachable. For an actual work request, give your next available time."
+      ]
+    }
+  },
+  "titles": {
+    "690192040000000003019761": "How to respond to “So what?”",
+    "69364e3c000000001b0303d2": "“I was only joking. Why so serious?”",
+    "6a97cf7b000000002802f94e": "“Who are you editing your photos for?”",
+    "6a3cf1f70000000016025bea": "“My bag costs more than your entire outfit.”",
+    "69f446b8000000001a036510": "When your crush says they’re going to sleep",
+    "6a24f0d500000000170094ff": "When your crush says they just woke up",
+    "693ce54d000000000d03e260": "How to reply to “Nobody cares”",
+    "67d587d9000000000d017843": "When your boss thanks you for working hard",
+    "6b210fba000000000e003ab5": "When your partner’s mother asks about a bride price",
+    "697b2cb0000000002202f12c": "Absurd replies to “What are you doing?”",
+    "6871cf84000000000b01c670": "Responding to compliments on your looks and talent",
+    "6995cd4e00000000280238ea": "Playful replies to “I like you”",
+    "65d7e2e90000000007025785": "Flirting back after “I miss you”",
+    "676d8733000000000b00c9c4": "Practicing conversations with relatives over New Year",
+    "69ec77750000000023005837": "How to return a compliment",
+    "690829c5000000000302ffa0": "How to respond to a guilt trip"
+  }
+};

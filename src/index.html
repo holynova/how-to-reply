@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#fbf9f2">
+<title>接话小抄 · 高赞版</title>
+<meta name="description" content="小红书点赞和收藏都超过一千的笔记里，大家都怎么接话？">
+<meta name="referrer" content="no-referrer">
+<link rel="canonical" href="https://reply.xiaosang.cc/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="接话小抄 · 高赞版">
+<meta property="og:description" content="遇到难接的话，看看大家怎么化解，或怎么接个梗。">
+<meta property="og:url" content="https://reply.xiaosang.cc/">
+<meta property="og:image" content="https://reply.xiaosang.cc/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="接话小抄，高情商回复和搞笑神回复">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="logo.svg">
+<link rel="stylesheet" href="style.css">
+<script defer src="cards.js"></script>
+<script defer src="words.js"></script>
+<script defer src="qr.js"></script>
+<script defer src="share.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="defs"><defs>
+<symbol id="search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.4"/><path d="m16 16 5 5"/></symbol>
+<symbol id="mark" viewBox="0 0 24 24"><path d="M6 3h12a1.5 1.5 0 0 1 1.5 1.5V21L12 16l-7.5 5V4.5A1.5 1.5 0 0 1 6 3Z"/></symbol>
+<symbol id="list" viewBox="0 0 24 24"><path d="M9 5h12M9 12h12M9 19h12M3 5h1M3 12h1M3 19h1"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+<symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12.5" height="13" rx="2.5"/><path d="M15.5 5V4.5a2 2 0 0 0-2-2h-8a2.5 2.5 0 0 0-2.5 2.5V14q0 2 2 2"/></symbol>
+<symbol id="heart" viewBox="0 0 24 24"><path d="M12 21C7.5 18 2 14 2 8.7 2 3.1 8.1 1.5 12 6c3.7-4.5 10-2.9 10 2.7C22 14 16 18.3 12 21Z"/></symbol>
+<symbol id="prev" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol>
+<symbol id="next" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+<symbol id="dice" viewBox="0 0 24 24"><g transform="rotate(14 12 12)"><rect x="3.5" y="3.5" width="17" height="17" rx="4"/><path d="M8 8h.1m3.9 4h.1m3.9 4h.1" stroke-width="3.1"/></g></symbol>
+<symbol id="chain" viewBox="0 0 24 24"><path d="m10.5 6.5 2.2-2.2a5 5 0 0 1 7 7l-2.2 2.2m-4 4-2.2 2.2a5 5 0 0 1-7-7l2.2-2.2m2.1 4.9 6.8-6.8"/></symbol>
+<symbol id="info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.1"/></symbol>
+<symbol id="chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+<symbol id="starIcon" viewBox="0 0 24 24"><path d="m12 2 3 6.4 7 1-5.1 5 1.3 7.1-6.2-3.4-6.2 3.4 1.3-7.1-5.1-5 7-1z"/></symbol>
+<symbol id="eye" viewBox="0 0 24 24"><path d="M2 12Q12-3 22 12 12 27 2 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
+<symbol id="send" viewBox="0 0 24 24"><path d="M12 15V3m-4 4 4-4 4 4M5 11H3v10h18V11h-2"/></symbol>
+<symbol id="fire" viewBox="0 0 24 24"><path d="M9 2c6 1 8 6 7 10 2-1 3-2 3-4 5 7 1 14-7 14S1 15 5 9c0 2 1 3 2 3C10 9 11 6 9 2Z"/><path d="M12 15c-5 5-2 7 0 7s5-3 0-7Z" fill="#ffdb5a"/></symbol>
+</defs></svg>
+<template id="analytics"><script defer src="https://cloud.umami.is/script.js" data-website-id="e01c9f78-4607-4e60-b01c-77c8190b12b4" data-domains="reply.xiaosang.cc" data-exclude-search="true" data-exclude-hash="true" data-before-send="protectMetrics"></script></template>
+<section class="lost shell" id="loadError" role="alert"><img src="duck.svg" alt=""><h1>接话小抄</h1><p>题库未能载入，请刷新重试。<br>Couldn't load the deck. Please reload.</p><a href="">重新加载 · Reload</a><noscript>请启用 JavaScript · Enable JavaScript</noscript></section>
+<div id="app" class="shell" hidden>
+<header>
+  <h1><img src="logo.svg" alt="">接话小抄<span class="stamp">高赞版</span></h1>
+  <div class="tools">
+    <button id="share" aria-label="分享本题"><svg><use href="#send"/></svg></button>
+    <button id="find" aria-label="搜索题目和回复"><svg><use href="#search"/></svg></button>
+    <button id="saved" aria-label="我的收藏"><svg><use href="#mark"/></svg>收藏</button>
+  </div>
+</header>
+<main>
+  <div class="filters">
+    <nav aria-label="按场景浏览" id="topics"></nav>
+    <button id="popular" aria-pressed="false"><svg aria-hidden="true"><use href="#fire"/></svg>只看千赞</button>
+  </div>
+  <section id="sheet" aria-label="问题和高赞回复">
+    <article class="question box">
+      <div class="gold">
+      <img src="duck.svg" alt="" class="duck">
+      <div class="qtop"><span id="tag"></span><span id="index"></span></div>
+      <div class="prompt"><p id="scene"></p><h2 id="line" aria-live="polite"></h2></div>
+      <button id="star" aria-label="收藏本题"><svg><use href="#mark"/></svg></button>
+      </div>
+      <div class="post-stats" aria-label="原帖数据">
+        <strong>原帖</strong>
+        <span><svg aria-hidden="true"><use href="#heart"/></svg><b id="postLikes"></b> 赞</span>
+        <span><svg aria-hidden="true"><use href="#starIcon"/></svg><b id="postSaves"></b> 收藏</span>
+        <span><svg aria-hidden="true"><use href="#eye"/></svg>浏览未显示</span>
+      </div>
+    </article>
+    <div class="answers"></div>
+  </section>
+  <div class="controls">
+    <button id="back" class="box"><svg><use href="#prev"/></svg>上一题</button>
+    <button id="random" class="box"><svg><use href="#dice"/></svg>随机</button>
+    <button id="forward" class="box">下一题<svg><use href="#next"/></svg></button>
+  </div>
+  <footer>
+    <button id="catalog"><svg><use href="#list"/></svg>题目目录</button>
+    <a id="source" target="_blank" rel="noopener noreferrer"><svg><use href="#chain"/></svg>小红书原帖</a>
+    <button id="about"><svg><use href="#info"/></svg>选评说明</button>
+  </footer>
+  <div class="under">
+    <button id="language" lang="en">English</button>
+    <a id="repo" href="https://github.com/holynova/how-to-reply" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+    <span id="release">v2.0.1</span>
+  </div>
+</main>
+</div>
+<dialog id="modal" aria-labelledby="dialog-title">
+  <div class="head"><h2 id="dialog-title"></h2><button id="dismiss" aria-label="关闭"><svg><use href="#close"/></svg></button></div>
+  <div id="switcher" role="group" aria-label="目录范围" hidden>
+    <button id="ready">已选问答</button><button id="pending">待看原帖</button>
+  </div>
+  <div id="lookup"><svg><use href="#search"/></svg><input type="search" aria-label="搜索题目和回复" placeholder="搜题目、场景或回复" enterkeyhint="search"></div>
+  <div id="matches"></div>
+</dialog>
+<dialog id="shareSheet" aria-labelledby="shareTitle">
+  <div class="head"><h2 id="shareTitle">分享本题</h2><button id="closeShare" aria-label="关闭"><svg><use href="#close"/></svg></button></div>
+  <div class="art"><img loading="lazy" id="poster" alt="本题分享图"></div>
+  <p role="status" id="shareStatus"></p>
+  <input id="shareUrl" readonly aria-label="分享链接">
+  <div class="sends"><button id="native">分享</button><button id="savePNG">保存图片</button><button id="copyLink">复制链接</button></div>
+</dialog>
+<div id="toast" role="status"></div>
+</body>
+</html>
