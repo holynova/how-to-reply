@@ -43,7 +43,7 @@ if(en){
   info.className='gloss'
   info.textContent='Translated from Chinese'
   $('#popular').before(info)
-  for(const [id,text] of Object.entries({'#find':'Search','#saved':'Saved prompts','#topics':'Topics','#sheet':'Replies','.post-stats':'Post stats','#dismiss':'Close','#share':'Share prompt'}))$(id).setAttribute('aria-label',text)
+  for(const [id,text] of Object.entries({'#find':'Search','#saved':'Saved prompts','#topics':'Topics','#sheet':'Replies','.post-stats':'Post stats','#dismiss':'Close','#share':'Share prompt','.controls':'Browse prompts','#switcher':'Index sections'}))$(id).setAttribute('aria-label',text)
 }
 $('#language').onclick=()=>{
   const url=new URL(location.href)
@@ -146,13 +146,14 @@ function likes(entry) {
   count.className='likes'
   count.innerHTML=icon('heart')
   count.append(numberLabel(entry.likes))
-  count.setAttribute('aria-label',t('原评论获赞 ','Original comment likes ')+entry.likes)
+  count.setAttribute('aria-label',t('原评论获赞 ','Original comment likes ')+numberLabel(entry.likes))
   return count
 }
 
-function replyLine(entry, label) {
+function replyLine(entry, label, targetId) {
   const text=document.createElement('p')
   text.textContent=entry.text
+  if(entry.id===targetId)text.className='match'
   const copy=document.createElement('button')
   copy.setAttribute('aria-label',t('复制','Copy ')+label)
   copy.innerHTML=icon('copy')+t('复制','Copy')
@@ -176,7 +177,7 @@ function renderAnswers(item, targetId) {
     const title=document.createElement('h3')
     title.textContent=label
     row.append(img,title,likes(entries[0]))
-    const line=replyLine(entries[0],label)
+    const line=replyLine(entries[0],label,targetId)
     const actions=document.createElement('div')
     actions.className='actions'
     panel.append(row,line.text,actions)
@@ -196,7 +197,7 @@ function renderAnswers(item, targetId) {
       for(const [index,entry] of entries.slice(1).entries()){
         const block=document.createElement('div')
         block.className='extra'
-        const reply=replyLine(entry,label+' '+(index+2))
+        const reply=replyLine(entry,label+' '+(index+2),targetId)
         const tools=document.createElement('div')
         tools.className='tools'
         tools.append(likes(entry),reply.copy)
@@ -236,7 +237,9 @@ function show(item, initial=false, targetId=null) {
     if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
       $('#sheet').animate([{opacity:0.55,transform:'translateY(5px)'},{opacity:1,transform:'none'}],{duration:175,easing:'ease-out'})
     }
-    if($('.filters').getBoundingClientRect().top<0) $('.filters').scrollIntoView({block:'start'})
+    window.scrollTo(0,0)
+    // Search can open a reply below several expanded answers.
+    if(targetId) $('.answer .match')?.scrollIntoView({block:'nearest'})
   }
 }
 
@@ -367,7 +370,7 @@ function openDialog(name) {
     results.scrollTop=0
   } else switchCatalog(false)
   modal.showModal()
-  if(name==='搜索') input.focus()
+  if(name==='搜索') input.focus({preventScroll:true})
   else $('#dismiss').focus()
 }
 input.oninput=updateMatches
@@ -399,6 +402,7 @@ $('#sheet').addEventListener('touchend',e=>{
 window.addEventListener('hashchange',()=>{
   const item=byId.get(location.hash.slice(1))
   popular=false;setTopic(t('全部','All'));show(item||deck[0],true)
+  window.scrollTo(0,0)
 })
 setTopic(t('全部','All'))
 show(current,true)

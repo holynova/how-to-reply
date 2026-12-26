@@ -17,6 +17,9 @@
   if(one('#popular').getAttribute('aria-pressed')==='true')click('#popular')
   click('#topics button')
   click('#catalog');click('#matches button')
+  const navigation=()=>all('.controls button').map(el=>el.getBoundingClientRect().top)
+  const baseline=navigation()
+  check(baseline.length===3 && rect('.controls').bottom===innerHeight,'bottom navigation')
   for(const high of [false,true]){
    const cards=window.cards.filter(c=>!high||c.replies.some(r=>r.thousand))
    if(high)click('#popular')
@@ -25,8 +28,10 @@
     stats[high?'highCards':'cards']++
     stats[high?'highAnswers':'answers']+=replies.length
     const test=(ok,name)=>check(ok,(high?'high':'all')+(idx+1)+' '+name)
+    test(navigation().every((y,i)=>y===baseline[i]),'navigation moved')
     for(const btn of all('.expand'))btn.click()
     settle()
+    test(navigation().every((y,i)=>y===baseline[i]),'navigation moved on expand')
     test(one('#index').textContent===String(idx+1).padStart(2,'0')+' / '+cards.length,'counter')
     test(one('#line').textContent==='“'+c.question+'”'&&one('#scene').textContent===c.scene,'question')
     test(one('#source').href===c.source.url,'url')
@@ -46,7 +51,7 @@
     for(const el of all('header,#topics,.post-stats,.row,.controls,footer,.answer p')){
        test(el.scrollWidth<=el.clientWidth+1,el.id||el.className||el.nodeName)
     }
-    test(rect('h1').right<=rect('#find').left,'header')
+    test(rect('header h1').right<=rect('#share').left,'header')
     const duck=rect('.duck')
     for(const el of all('#scene,#line')){
       const r=document.createRange()
@@ -75,6 +80,7 @@
   check(one('#matches small')?.textContent.includes('背锅'),'hit')
   click('#matches button')
   check(all('.extra p').some(p=>p.textContent.includes('背锅')&&p.offsetHeight>0),'show more')
+  check(rect('.answer .match').bottom<=rect('.controls').top,'search result obscured')
   click('#catalog')
   if (window.reading.length) {
   click('#pending')

@@ -16,7 +16,7 @@ That reply earned **over 100,000 likes** in Chinese. It turns the printer into t
 
 <img src="assets/qr.png" width="144" alt="QR code for Reply Deck">
 
-Choose a topic or swipe through the cards. Search looks inside replies, including collapsed ones. The 1k+ filter narrows both the prompts and their answers. Use the bookmark on a card to save it in this browser. Share a direct link or download an illustrated PNG with a QR code for that prompt. The language switch keeps your place.
+Choose a topic or swipe through the cards. Prev, Shuffle and Next stay at the bottom of the screen as you scroll through longer replies. Search looks inside replies, including collapsed ones. The 1k+ filter narrows both the prompts and their answers. Use the bookmark on a card to save it in this browser. Share a direct link or download an illustrated PNG with a QR code for that prompt. The language switch keeps your place.
 
 <details>
 <summary>Watch the nine-second walkthrough in Chinese</summary>

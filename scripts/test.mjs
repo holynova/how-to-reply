@@ -52,6 +52,8 @@ try {
     await page.goto(entry+'?lang=en')
     const clipped=await page.evaluate(()=>{
       const fail=[]
+      const top=()=>document.querySelector('#forward').getBoundingClientRect().top
+      const initial=top()
       for(const q of window.cards){
         document.querySelectorAll('.expand').forEach(el=>el.click())
         document.getAnimations().forEach(a=>a.finish())
@@ -59,6 +61,7 @@ try {
           if(el.scrollWidth>el.clientWidth+1)fail.push(el.id||el.className||el.tagName)
         }
         if(document.documentElement.scrollWidth>innerWidth)fail.push('page')
+        if(top()!==initial)fail.push('navigation moved')
         if(document.querySelector('header h1').getBoundingClientRect().right>document.querySelector('#share').getBoundingClientRect().left)fail.push('header')
         document.querySelector('#forward').click()
       }
@@ -67,6 +70,47 @@ try {
     assert.deepEqual(clipped,[],JSON.stringify({width,clipped}))
   }
   console.log('Both languages, seven widths, all prompts, counts, filters, search and copy passed')
+  // Exercise actual hit targets and scrolling, including short and landscape screens.
+  const buttons=()=>page.locator('.controls button').evaluateAll(items=>items.map(el=>{
+    const {x,y,width,height}=el.getBoundingClientRect()
+    return [x,y,width,height]
+  }))
+  for(const [width,height,url] of [[320,568,entry],[390,844,offline],[740,320,entry+'?lang=en'],[1280,820,entry]]){
+    await page.setViewportSize({width,height})
+    await page.goto(url)
+    const fixed=await buttons()
+    assert.equal(fixed.length,3)
+    assert.ok(fixed.every(([,y,w,h])=>w>=44 && h>=44 && y+h<=height && y>height-100))
+    await page.locator('.expand').first().click()
+    assert.deepEqual(await buttons(),fixed)
+    await page.locator('.expand').last().click()
+    await page.evaluate(()=>scrollTo(0,document.body.scrollHeight))
+    assert.ok(await page.evaluate(()=>scrollY>0))
+    assert.deepEqual(await buttons(),fixed)
+    for(const selector of ['.answers .answer:last-child button:last-of-type','#catalog','#source','#about','#language','#repo']){
+      const reachable=await page.locator(selector).last().evaluate(el=>{
+        const r=el.getBoundingClientRect()
+        const hit=document.elementFromPoint(r.left+r.width/2,r.top+r.height/2)
+        return r.top>=0 && r.bottom<=document.querySelector('.controls').getBoundingClientRect().top && el.contains(hit)
+      })
+      assert.ok(reachable,selector+' hidden at '+width)
+    }
+    await page.locator('.answer button').last().click()
+    await page.locator('#toast.show').waitFor()
+    assert.ok(await page.evaluate(()=>document.querySelector('#toast').getBoundingClientRect().bottom<=document.querySelector('.controls').getBoundingClientRect().top))
+    for(const action of ['#forward','#back','#random']){
+      const old=await page.innerText('#index')
+      await page.click(action)
+      assert.notEqual(await page.innerText('#index'),old)
+      assert.equal(await page.evaluate(()=>scrollY),0)
+      assert.deepEqual(await buttons(),fixed)
+    }
+    await page.click('#catalog')
+    assert.ok(await page.evaluate(()=>document.querySelector('#matches').clientHeight>=60))
+    await page.click('#dismiss')
+    assert.deepEqual(await buttons(),fixed)
+  }
+  console.log('Navigation stayed fixed on scroll, expand, copy and card changes. Footer hit tests passed.')
   const cards=await page.evaluate(()=>window.cards)
   for(const en of [false,true]){
     const lang=en?'?lang=en':''
